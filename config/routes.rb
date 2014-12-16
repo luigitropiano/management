@@ -1,4 +1,8 @@
 Rails.application.routes.draw do
+  resources :slides do
+      resources :hotels
+  end
+
   resources :hotels
 
   get 'hotel/new'

@@ -10,13 +10,5 @@ class Hotel
   field :sito, type: String
   field :lingua_default_informazioni, type: String
   field :lingua_default_slide, type: String
-  embeds_one :slide, class_name: Slide_class 
-end
-
-class Slide_class
-    include Mongoid::Document
-    field :numero, type: Integer
-    field :lingua, type: String
-    field :link_slide, type: String
-    embedded_in :hotel
+  embeds_one :slidetag
 end
