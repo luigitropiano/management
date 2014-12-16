@@ -57,7 +57,7 @@ class SlidesController < ApplicationController
   def destroy
     @slide.destroy
     respond_to do |format|
-      format.html { redirect_to post_comments_url(@hotel) }
+      format.html { redirect_to hotel_slides_url(@hotel) }
       format.json { head :no_content }
     end
   end
