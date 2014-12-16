@@ -1,1 +1,1 @@
-json.extract! @slide, :id, :array_slide, :created_at, :updated_at
+json.extract! @slide, :id, :numero, :lingua, :link_slide, :created_at, :updated_at
