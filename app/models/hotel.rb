@@ -10,5 +10,5 @@ class Hotel
   field :sito, type: String
   field :lingua_default_informazioni, type: String
   field :lingua_default_slide, type: String
-  embeds_one :slides
+  embeds_many :slides
 end
