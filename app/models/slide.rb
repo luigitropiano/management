@@ -1,5 +1,7 @@
 class Slide
   include Mongoid::Document
   embedded_in :hotel, inverse_of: :slides
-  field :array_slide, type: Array
+  field :numero, type: Integer
+  field :lingua, type: String
+  field :link_slide, type:String
 end
