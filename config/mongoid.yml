@@ -1,0 +1,6 @@
+development:
+  sessions:
+    default:
+      database: navigatoria
+      hosts:
+        - localhost:27017
