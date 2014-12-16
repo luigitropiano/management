@@ -12,9 +12,9 @@
     <% @slides.each do |slide| %>
       <tr>
         <td><%= slide.array_slide %></td>
-        <td><%= link_to 'Show', slide %></td>
-        <td><%= link_to 'Edit', edit_slide_path(slide) %></td>
-        <td><%= link_to 'Destroy', slide, method: :delete, data: { confirm: 'Are you sure?' } %></td>
+        <td><%= link_to 'Show', hotel_slide_path(@hotel,  slide) %></td>
+        <td><%= link_to 'Edit', edit_hotel_slide_path(@hotel, slide) %></td>
+        <td><%= link_to 'Destroy', [@hotel, slide], method: :delete, data: { confirm: 'Are you sure?' } %></td>
       </tr>
     <% end %>
   </tbody>
@@ -22,4 +22,4 @@
 
 <br>
 
-<%= link_to 'New Slide', new_slide_path %>
+<%= link_to 'New Slide', new_hotel_slide_path(@hotel) %>
