@@ -1,4 +1,12 @@
 Rails.application.routes.draw do
+  get 'hotel/new'
+
+  get 'hotel/edit'
+
+  get 'hotel/delete'
+
+  get 'hotel/show'
+
   # The priority is based upon order of creation: first created -> highest priority.
   # See how all your routes lay out with "rake routes".
 
