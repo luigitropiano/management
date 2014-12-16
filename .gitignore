@@ -19,3 +19,6 @@
 /db/mongod.lock
 /db/journal
 /db/local.*
+
+# Ignore vim .swp
+*.swp
