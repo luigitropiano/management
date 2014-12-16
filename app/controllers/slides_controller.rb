@@ -5,7 +5,7 @@ class SlidesController < ApplicationController
   # GET /slides
   # GET /slides.json
   def index
-    @slides = @hotel.slide
+    @slides = @hotel.slides
   end
 
   # GET /slides/1
@@ -43,7 +43,7 @@ class SlidesController < ApplicationController
   def update
     respond_to do |format|
       if @slide.update_attributes(slide_params)
-        format.html { redirect_to [@hotel, @slide] notice: 'Slide was successfully updated.' }
+        format.html { redirect_to [@hotel, @slide], notice: 'Slide was successfully updated.' }
         format.json { head :no_content }
       else
         format.html { render :edit }

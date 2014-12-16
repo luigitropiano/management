@@ -1,6 +1,6 @@
 Rails.application.routes.draw do
-  resources :slides do
-      resources :hotels
+  resources :hotels do
+      resources :slides
   end
 
   resources :hotels
