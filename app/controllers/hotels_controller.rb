@@ -41,11 +41,11 @@ class HotelsController < ApplicationController
   # PATCH/PUT /hotels/1.json
   def update
     respond_to do |format|
-      if @hotel.update(hotel_params)
+      if @hotel.update_attributes(hotel_params)
         format.html { redirect_to @hotel, notice: 'Hotel was successfully updated.' }
-        format.json { render :show, status: :ok, location: @hotel }
+        format.json { head :no_content }
       else
-        format.html { render :edit }
+        format.html { render action :edit }
         format.json { render json: @hotel.errors, status: :unprocessable_entity }
       end
     end
