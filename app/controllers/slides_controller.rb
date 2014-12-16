@@ -1,10 +1,11 @@
 class SlidesController < ApplicationController
+  before_action :load_hotel
   before_action :set_slide, only: [:show, :edit, :update, :destroy]
 
   # GET /slides
   # GET /slides.json
   def index
-    @slides = Slide.all
+    @slides = @hotel.slide
   end
 
   # GET /slides/1
@@ -14,7 +15,7 @@ class SlidesController < ApplicationController
 
   # GET /slides/new
   def new
-    @slide = Slide.new
+    @slide = @hotel.slides.build
   end
 
   # GET /slides/1/edit
@@ -24,11 +25,11 @@ class SlidesController < ApplicationController
   # POST /slides
   # POST /slides.json
   def create
-    @slide = Slide.new(slide_params)
+    @slide = @hotel.slides.build(slide_params)
 
     respond_to do |format|
       if @slide.save
-        format.html { redirect_to @slide, notice: 'Slide was successfully created.' }
+        format.html { redirect_to [@hotel, @slide], notice: 'Slide was successfully created.' }
         format.json { render :show, status: :created, location: @slide }
       else
         format.html { render :new }
@@ -41,9 +42,9 @@ class SlidesController < ApplicationController
   # PATCH/PUT /slides/1.json
   def update
     respond_to do |format|
-      if @slide.update(slide_params)
-        format.html { redirect_to @slide, notice: 'Slide was successfully updated.' }
-        format.json { render :show, status: :ok, location: @slide }
+      if @slide.update_attributes(slide_params)
+        format.html { redirect_to [@hotel, @slide] notice: 'Slide was successfully updated.' }
+        format.json { head :no_content }
       else
         format.html { render :edit }
         format.json { render json: @slide.errors, status: :unprocessable_entity }
@@ -56,7 +57,7 @@ class SlidesController < ApplicationController
   def destroy
     @slide.destroy
     respond_to do |format|
-      format.html { redirect_to slides_url, notice: 'Slide was successfully destroyed.' }
+      format.html { redirect_to post_comments_url(@hotel) }
       format.json { head :no_content }
     end
   end
@@ -64,11 +65,15 @@ class SlidesController < ApplicationController
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_slide
-      @slide = Slide.find(params[:id])
+      @slide = @hotel.slides.find(params[:id])
     end
-
+    
     # Never trust parameters from the scary internet, only allow the white list through.
     def slide_params
       params.require(:slide).permit(:array_slide)
+    end
+    
+    def load_hotel
+        @hotel = Hotel.find(params[:hotel_id])
     end
 end
