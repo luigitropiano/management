@@ -5,7 +5,7 @@ class SlidesController < ApplicationController
   # GET /slides
   # GET /slides.json
   def index
-    @slides = @hotel.slidetag
+    @slides = @hotel.slides
   end
 
   # GET /slides/1
@@ -15,7 +15,7 @@ class SlidesController < ApplicationController
 
   # GET /slides/new
   def new
-    @slide = @hotel.slidetag.build
+    @slide = @hotel.slides.build
   end
 
   # GET /slides/1/edit
@@ -25,7 +25,7 @@ class SlidesController < ApplicationController
   # POST /slides
   # POST /slides.json
   def create
-    @slide = @hotel.slidetag.build(slide_params)
+    @slide = @hotel.slides.build(slide_params)
 
     respond_to do |format|
       if @slide.save
@@ -65,7 +65,7 @@ class SlidesController < ApplicationController
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_slide
-      @slide = @hotel.slidetag.find(params[:id])
+      @slide = @hotel.slides.find(params[:id])
     end
     
     # Never trust parameters from the scary internet, only allow the white list through.
