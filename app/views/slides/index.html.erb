@@ -3,7 +3,9 @@
 <table>
   <thead>
     <tr>
-      <th>Array slide</th>
+      <th>Numero Slide</th>
+      <th>Lingua Slide</th>
+      <th>Link Immagine</th>
       <th colspan="3"></th>
     </tr>
   </thead>
@@ -11,7 +13,9 @@
   <tbody>
     <% @slides.each do |slide| %>
       <tr>
-        <td><%= slide.array_slide %></td>
+        <td><%= slide.numero %></td>
+        <td><%= slide.lingua %></td>
+        <td><%= slide.link_slide %></td>
         <td><%= link_to 'Show', hotel_slide_path(@hotel,  slide) %></td>
         <td><%= link_to 'Edit', edit_hotel_slide_path(@hotel, slide) %></td>
         <td><%= link_to 'Destroy', [@hotel, slide], method: :delete, data: { confirm: 'Are you sure?' } %></td>
