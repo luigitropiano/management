@@ -1,4 +1,6 @@
 Rails.application.routes.draw do
+  resources :hotels
+
   get 'hotel/new'
 
   get 'hotel/edit'

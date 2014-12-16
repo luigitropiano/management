@@ -1,0 +1,61 @@
+<%= form_for(@hotel) do |f| %>
+  <% if @hotel.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(@hotel.errors.count, "error") %> prohibited this hotel from being saved:</h2>
+
+      <ul>
+      <% @hotel.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= f.label :id_hotel %><br>
+    <%= f.text_field :id_hotel %>
+  </div>
+  <div class="field">
+    <%= f.label :codice_tema %><br>
+    <%= f.text_field :codice_tema %>
+  </div>
+  <div class="field">
+    <%= f.label :link_cover %><br>
+    <%= f.text_field :link_cover %>
+  </div>
+  <div class="field">
+    <%= f.label :latitudine %><br>
+    <%= f.text_field :latitudine %>
+  </div>
+  <div class="field">
+    <%= f.label :longitudine %><br>
+    <%= f.text_field :longitudine %>
+  </div>
+  <div class="field">
+    <%= f.label :telefono %><br>
+    <%= f.text_field :telefono %>
+  </div>
+  <div class="field">
+    <%= f.label :mail %><br>
+    <%= f.text_field :mail %>
+  </div>
+  <div class="field">
+    <%= f.label :sito %><br>
+    <%= f.text_field :sito %>
+  </div>
+  <div class="field">
+    <%= f.label :lingua_default_informazioni %><br>
+    <%= f.text_field :lingua_default_informazioni %>
+  </div>
+  <div class="field">
+    <%= f.label :%><br>
+    <%= f.text_field :lingua_default_slide %>
+  </div>
+  <div class="field">
+    <%= f.label :lingua_default_slide %><br>
+    <%= f.text_field :lingua_default_slide %>
+  </div>
+  <div class="actions">
+    <%= f.submit %>
+  </div>
+<% end %>

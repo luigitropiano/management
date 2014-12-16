@@ -1,0 +1,54 @@
+<p id="notice"><%= notice %></p>
+
+<p>
+  <strong>Id hotel:</strong>
+  <%= @hotel.id_hotel %>
+</p>
+
+<p>
+  <strong>Codice tema:</strong>
+  <%= @hotel.codice_tema %>
+</p>
+
+<p>
+  <strong>Link cover:</strong>
+  <%= @hotel.link_cover %>
+</p>
+
+<p>
+  <strong>Latitudine:</strong>
+  <%= @hotel.latitudine %>
+</p>
+
+<p>
+  <strong>Longitudine:</strong>
+  <%= @hotel.longitudine %>
+</p>
+
+<p>
+  <strong>Telefono:</strong>
+  <%= @hotel.telefono %>
+</p>
+
+<p>
+  <strong>Mail:</strong>
+  <%= @hotel.mail %>
+</p>
+
+<p>
+  <strong>Sito:</strong>
+  <%= @hotel.sito %>
+</p>
+
+<p>
+  <strong>Lingua default informazioni:</strong>
+  <%= @hotel.lingua_default_informazioni %>
+</p>
+
+<p>
+  <strong>Lingua default slide:</strong>
+  <%= @hotel.lingua_default_slide %>
+</p>
+
+<%= link_to 'Edit', edit_hotel_path(@hotel) %> |
+<%= link_to 'Back', hotels_path %>
