@@ -5,7 +5,7 @@ class SottomenusController < ApplicationController
   # GET /sottomenus
   # GET /sottomenus.json
   def index
-    @sottomenus = @hotel.sottomenus
+    @sottomenus = @menu.sottomenus
   end
 
   # GET /sottomenus/1
@@ -74,7 +74,10 @@ class SottomenusController < ApplicationController
       params.require(:sottomenu).permit(:id_luogo, :posizione_sottomenu, :partner_hotel, :mostra_sconti)
     end
     def load_hotel
-        @hotel = Hotel.where("menus.menu_id" => params[:menu_id])
+       # @hotel = Hotel.menus_attributes = {
+        #      "0" => { menu_id: params[:menu_id] }
+       # }
+        @hotel = Hotel.where('menus.sottomenus' => params[:menu_id])
     end
 
 
