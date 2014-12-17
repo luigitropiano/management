@@ -1,0 +1,29 @@
+<p id="notice"><%= notice %></p>
+
+<p>
+  <strong>Lingua:</strong>
+  <%= @detail.lingua %>
+</p>
+
+<p>
+  <strong>Nome:</strong>
+  <%= @detail.nome %>
+</p>
+
+<p>
+  <strong>Indirizzo:</strong>
+  <%= @detail.indirizzo %>
+</p>
+
+<p>
+  <strong>Orari:</strong>
+  <%= @detail.orari %>
+</p>
+
+<p>
+  <strong>Descrizione:</strong>
+  <%= @detail.descrizione %>
+</p>
+
+<%= link_to 'Edit', edit_hotel_detail_path(@hotel, @detail) %> |
+<%= link_to 'Back', hotel_details_path(@hotel) %>

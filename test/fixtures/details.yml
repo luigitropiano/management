@@ -1,0 +1,15 @@
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  lingua: MyString
+  nome: MyString
+  indirizzo: MyString
+  orari: MyString
+  descrizione: MyString
+
+two:
+  lingua: MyString
+  nome: MyString
+  indirizzo: MyString
+  orari: MyString
+  descrizione: MyString
