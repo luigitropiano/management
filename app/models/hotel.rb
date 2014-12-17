@@ -1,5 +1,6 @@
 class Hotel
   include Mongoid::Document
+  include Mongoid::Attributes::Dynamic
   field :id_hotel, type: String
   field :codice_tema, type: String
   field :link_cover, type: String

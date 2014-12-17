@@ -1,5 +1,6 @@
 class Sottomenu
   include Mongoid::Document
+  include Mongoid::Attributes::Dynamic
   field :id_luogo, type: String
   field :posizione_sottomenu, type: Integer
   field :partner_hotel, type: Mongoid::Boolean

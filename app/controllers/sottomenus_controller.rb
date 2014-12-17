@@ -1,12 +1,11 @@
 class SottomenusController < ApplicationController
   before_action :load_hotel
-  before_action :load_menu
   before_action :set_sottomenu, only: [:show, :edit, :update, :destroy]
 
   # GET /sottomenus
   # GET /sottomenus.json
   def index
-    @sottomenus = @hotel.where(id_hotel: "f")
+    @sottomenus = @hotel.sottomenus
   end
 
   # GET /sottomenus/1
@@ -16,7 +15,8 @@ class SottomenusController < ApplicationController
 
   # GET /sottomenus/new
   def new
-    @sottomenu = @menu.sottomenus.build
+    @sottomenus = @hotel.sottomenus
+    #@sottomenu = @hotel.sottomenus.build
   end
 
   # GET /sottomenus/1/edit
@@ -73,10 +73,6 @@ class SottomenusController < ApplicationController
     def sottomenu_params
       params.require(:sottomenu).permit(:id_luogo, :posizione_sottomenu, :partner_hotel, :mostra_sconti)
     end
-    def load_menu
-        @menu = Menu.where("menu_id" => params[:menu_id])
-    end
-    
     def load_hotel
         @hotel = Hotel.where("menus.menu_id" => params[:menu_id])
     end
