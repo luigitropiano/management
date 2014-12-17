@@ -1,11 +1,12 @@
 class SottomenusController < ApplicationController
+  before_action :load_hotel
   before_action :load_menu
   before_action :set_sottomenu, only: [:show, :edit, :update, :destroy]
 
   # GET /sottomenus
   # GET /sottomenus.json
   def index
-    @sottomenus = @menu.sottomenus
+    @sottomenus = @hotel.menu.sottomenus
   end
 
   # GET /sottomenus/1
@@ -25,11 +26,11 @@ class SottomenusController < ApplicationController
   # POST /sottomenus
   # POST /sottomenus.json
   def create
-    @sottomenu = @menu.sottomenus.build(sottomenu_params)
+    @sottomenu = @hotel.menu.sottomenus.build(sottomenu_params)
 
     respond_to do |format|
       if @sottomenu.save
-        format.html { redirect_to [@menu, @sottomenu], notice: 'Sottomenu was successfully created.' }
+        format.html { redirect_to [@hotel, @menu, @sottomenu], notice: 'Sottomenu was successfully created.' }
         format.json { render :show, status: :created, location: @sottomenu }
       else
         format.html { render :new }
@@ -43,7 +44,7 @@ class SottomenusController < ApplicationController
   def update
     respond_to do |format|
       if @sottomenu.update_attributes(sottomenu_params)
-        format.html { redirect_to [@menu, @sottomenu], notice: 'Sottomenu was successfully updated.' }
+        format.html { redirect_to [@hotel, @menu, @sottomenu], notice: 'Sottomenu was successfully updated.' }
         format.json { head :no_content }
       else
         format.html { render :edit }
@@ -57,7 +58,7 @@ class SottomenusController < ApplicationController
   def destroy
     @sottomenu.destroy
     respond_to do |format|
-      format.html { redirect_to menu_sottomenus_url(@menu) }
+      format.html { redirect_to hotel_menu_sottomenus_url(@menu) }
       format.json { head :no_content }
     end
   end
@@ -65,7 +66,7 @@ class SottomenusController < ApplicationController
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_sottomenu
-      @sottomenu = @menu.sottomenus.find(params[:id])
+      @sottomenu = @hotel.menu.sottomenus.find(params[:id])
     end
 
     # Never trust parameters from the scary internet, only allow the white list through.
@@ -73,8 +74,13 @@ class SottomenusController < ApplicationController
       params.require(:sottomenu).permit(:id_luogo, :posizione_sottomenu, :partner_hotel, :mostra_sconti)
     end
     def load_menu
-        @menu = Menu.find(params[:menu_id])
+        @menu = Menu.where("menu_id" => params[:menu_id])
     end
+    
+    def load_hotel
+        @hotel = Hotel.where("menus.menu_id" => params[:menu_id])
+    end
+
 
 
 end
