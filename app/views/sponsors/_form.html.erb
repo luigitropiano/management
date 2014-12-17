@@ -1,0 +1,29 @@
+<%= form_for([@hotel, @sponsor]) do |f| %>
+  <% if @sponsor.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(@sponsor.errors.count, "error") %> prohibited this sponsor from being saved:</h2>
+
+      <ul>
+      <% @sponsor.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= f.label :id_luogo %><br>
+    <%= f.text_field :id_luogo %>
+  </div>
+  <div class="field">
+    <%= f.label :dimensione %><br>
+    <%= f.text_field :dimensione %>
+  </div>
+  <div class="field">
+    <%= f.label :posizione %><br>
+    <%= f.number_field :posizione %>
+  </div>
+  <div class="actions">
+    <%= f.submit %>
+  </div>
+<% end %>

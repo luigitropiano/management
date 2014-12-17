@@ -1,0 +1,29 @@
+<h1>Listing sponsors</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th>Id luogo</th>
+      <th>Dimensione</th>
+      <th>Posizione</th>
+      <th colspan="3"></th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% @sponsors.each do |sponsor| %>
+      <tr>
+        <td><%= sponsor.id_luogo %></td>
+        <td><%= sponsor.dimensione %></td>
+        <td><%= sponsor.posizione %></td>
+        <td><%= link_to 'Show', hotel_sponsor_path(@hotel, sponsor) %></td>
+        <td><%= link_to 'Edit', edit_hotel_sponsor_path(@hotel, sponsor) %></td>
+        <td><%= link_to 'Destroy', [@hotel, sponsor], method: :delete, data: { confirm: 'Are you sure?' } %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<br>
+
+<%= link_to 'New Sponsor', new_hotel_sponsor_path(@hotel) %>
