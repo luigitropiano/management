@@ -6,7 +6,7 @@ class SottomenusController < ApplicationController
   # GET /sottomenus
   # GET /sottomenus.json
   def index
-    @sottomenus = @hotel.menu.sottomenus
+    @sottomenus = @hotel.where(id_hotel: "f")
   end
 
   # GET /sottomenus/1
