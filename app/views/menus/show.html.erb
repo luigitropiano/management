@@ -1,0 +1,14 @@
+<p id="notice"><%= notice %></p>
+
+<p>
+  <strong>Id menu principale:</strong>
+  <%= @menu.id_menu_principale %>
+</p>
+
+<p>
+  <strong>Posizione menu principale:</strong>
+  <%= @menu.posizione_menu_principale %>
+</p>
+
+<%= link_to 'Edit', edit_hotel_menu_path(@hotel, @menu) %> |
+<%= link_to 'Back', hotel_menus_path(@hotel) %>
