@@ -5,7 +5,7 @@ class SottomenusController < ApplicationController
   # GET /sottomenus
   # GET /sottomenus.json
   def index
-    @sottomenus = @hotel.params[:menu_id].sottomenus
+    @sottomenus = @hotel.('54920706617263411f000000'.sottomenus)
   end
 
   # GET /sottomenus/1
@@ -77,7 +77,7 @@ class SottomenusController < ApplicationController
        # @hotel = Hotel.menus_attributes = {
         #      "0" => { menu_id: params[:menu_id] }
        # }
-        @hotel = Hotel.where('menus' => params[:menu_id])
+        @hotel = Hotel.where('menus' => params[:menu_id]).first
     #    @hotel = @hotel.find(params[:hotel_id])
     end
 
