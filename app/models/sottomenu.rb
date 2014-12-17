@@ -1,0 +1,8 @@
+class Sottomenu
+  include Mongoid::Document
+  field :id_luogo, type: String
+  field :posizione_sottomenu, type: Integer
+  field :partner_hotel, type: Mongoid::Boolean
+  field :mostra_sconti, type: Mongoid::Boolean
+  embedded_in :menu, inverse_of: :sottomenus
+end

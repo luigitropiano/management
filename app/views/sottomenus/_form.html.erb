@@ -1,0 +1,33 @@
+<%= form_for([@menu, @sottomenu]) do |f| %>
+  <% if @sottomenu.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(@sottomenu.errors.count, "error") %> prohibited this sottomenu from being saved:</h2>
+
+      <ul>
+      <% @sottomenu.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= f.label :id_luogo %><br>
+    <%= f.text_field :id_luogo %>
+  </div>
+  <div class="field">
+    <%= f.label :posizione_sottomenu %><br>
+    <%= f.number_field :posizione_sottomenu %>
+  </div>
+  <div class="field">
+    <%= f.label :partner_hotel %><br>
+    <%= f.check_box :partner_hotel %>
+  </div>
+  <div class="field">
+    <%= f.label :mostra_sconti %><br>
+    <%= f.check_box :mostra_sconti %>
+  </div>
+  <div class="actions">
+    <%= f.submit %>
+  </div>
+<% end %>

@@ -1,0 +1,13 @@
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  id_luogo: MyString
+  posizione_sottomenu: 1
+  partner_hotel: false
+  mostra_sconti: false
+
+two:
+  id_luogo: MyString
+  posizione_sottomenu: 1
+  partner_hotel: false
+  mostra_sconti: false

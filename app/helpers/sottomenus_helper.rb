@@ -1,0 +1,2 @@
+module SottomenusHelper
+end

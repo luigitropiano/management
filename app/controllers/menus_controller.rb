@@ -29,7 +29,7 @@ class MenusController < ApplicationController
 
     respond_to do |format|
       if @menu.save
-        format.html { redirect_to @menu, notice: 'Menu was successfully created.' }
+        format.html { redirect_to [@hotel, @menu], notice: 'Menu was successfully created.' }
         format.json { render :show, status: :created, location: @menu }
       else
         format.html { render :new }
@@ -43,7 +43,7 @@ class MenusController < ApplicationController
   def update
     respond_to do |format|
       if @menu.update_attributes(menu_params)
-        format.html { redirect_to @menu, notice: 'Menu was successfully updated.' }
+        format.html { redirect_to [@hotel, @menu], notice: 'Menu was successfully updated.' }
         format.json { head :no_content }
       else
         format.html { render :edit }

@@ -14,8 +14,8 @@
       <tr>
         <td><%= menu.id_menu_principale %></td>
         <td><%= menu.posizione_menu_principale %></td>
-        <td><%= link_to 'Show', hotel_slide_path(@hotel, menu) %></td>
-        <td><%= link_to 'Edit', edit_hotel_slide_path(@hotel, menu) %></td>
+        <td><%= link_to 'Show', hotel_menu_path(@hotel, menu) %></td>
+        <td><%= link_to 'Edit', edit_hotel_menu_path(@hotel, menu) %></td>
         <td><%= link_to 'Destroy', [@hotel, menu], method: :delete, data: { confirm: 'Are you sure?' } %></td>
       </tr>
     <% end %>
