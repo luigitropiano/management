@@ -20,5 +20,7 @@
 /db/journal
 /db/local.*
 
+#ignore db
+/db/navigatoria.*
 # Ignore vim .swp
 *.swp
