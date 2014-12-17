@@ -13,4 +13,5 @@ class Hotel
   embeds_many :slides
   embeds_many :details
   embeds_many :menus
+  embeds_many :sponsors
 end

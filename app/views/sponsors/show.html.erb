@@ -1,0 +1,19 @@
+<p id="notice"><%= notice %></p>
+
+<p>
+  <strong>Id luogo:</strong>
+  <%= @sponsor.id_luogo %>
+</p>
+
+<p>
+  <strong>Dimensione:</strong>
+  <%= @sponsor.dimensione %>
+</p>
+
+<p>
+  <strong>Posizione:</strong>
+  <%= @sponsor.posizione %>
+</p>
+
+<%= link_to 'Edit', edit_hotel_sponsor_path(@hotel, @sponsor) %> |
+<%= link_to 'Back', hotel_sponsors_path(@hotel) %>

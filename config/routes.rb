@@ -1,11 +1,14 @@
 Rails.application.routes.draw do
 
+  resources :sponsors
+
   resources :hotels do
       resources :slides
       resources :details
       resources :menus do
          resources :sottomenus
       end
+      resources :sponsors
   end
 
 #  resources :hotels
