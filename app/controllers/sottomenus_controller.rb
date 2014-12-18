@@ -30,7 +30,7 @@ class SottomenusController < ApplicationController
 
     respond_to do |format|
       if @sottomenu.save
-        format.html { redirect_to [@hotel, @sottomenu], notice: 'Sottomenu was successfully created.' }
+        format.html { redirect_to [@verohotel, @hotel, @sottomenu], notice: 'Sottomenu was successfully created.' }
         format.json { render :show, status: :created, location: @sottomenu }
       else
         format.html { render :new }
