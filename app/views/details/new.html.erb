@@ -2,7 +2,7 @@
 
 <%= render 'form' %>
 <% if @caller_type == "hotel" %>
-  <%= link_to 'Back', hotel_details_path(@hotel) %>
+  <%= link_to 'Back', hotel_details_path(@caller) %>
 <% elsif @caller_type == "botton" %>
-  <%= link_to 'Back', botton__details_path(@botton) %>
+  <%= link_to 'Back', botton__details_path(@caller) %>
 <% end %>

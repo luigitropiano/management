@@ -26,8 +26,9 @@
 </p>
 
 <% if (@caller_type == "hotel") %>
-  <%= link_to 'Edit', edit_hotel_detail_path(@hotel, @detail) %> |
-  <%= link_to 'Back', hotel_details_path(@hotel) %>
-<% elsif (@caller_type == "botton) %>
-  <%= link_to 'Edit', edit_hotel_detail_path(@botton, @detail) %> |
-  <%= link_to 'Back', hotel_details_path(@botton) %>
+  <%= link_to 'Edit', edit_hotel_detail_path(@caller, @detail) %> |
+  <%= link_to 'Back', hotel_details_path(@caller) %>
+<% elsif (@caller_type == "botton") %>
+  <%= link_to 'Edit', edit_hotel_detail_path(@caller, @detail) %> |
+  <%= link_to 'Back', hotel_details_path(@caller) %>
+<% end %>
