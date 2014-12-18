@@ -5,7 +5,7 @@ class DetailsController < ApplicationController
   # GET /details
   # GET /details.json
   def index
-    @details = @hotel.details
+    @details = @caller.details
   end
 
   # GET /details/1
@@ -15,7 +15,7 @@ class DetailsController < ApplicationController
 
   # GET /details/new
   def new
-    @detail = @hotel.details.build
+    @detail = @caller.details.build
   end
 
   # GET /details/1/edit
@@ -25,11 +25,11 @@ class DetailsController < ApplicationController
   # POST /details
   # POST /details.json
   def create
-    @detail = @hotel.details.build(detail_params)
+    @detail = @caller.details.build(detail_params)
 
     respond_to do |format|
       if @detail.save
-        format.html { redirect_to [@hotel, @detail], notice: 'Detail was successfully created.' }
+        format.html { redirect_to [@caller, @detail], notice: 'Detail was successfully created.' }
         format.json { render :show, status: :created, location: @detail }
       else
         format.html { render :new }
@@ -43,7 +43,7 @@ class DetailsController < ApplicationController
   def update
     respond_to do |format|
       if @detail.update(detail_params)
-        format.html { redirect_to [@hotel, @detail], notice: 'Detail was successfully updated.' }
+        format.html { redirect_to [@caller, @detail], notice: 'Detail was successfully updated.' }
         #format.json { render :show, status: :ok, location: @detail }
         format.json { head :no_content }
       else
@@ -59,7 +59,7 @@ class DetailsController < ApplicationController
     @detail.destroy
     respond_to do |format|
       #format.html { redirect_to details_url, notice: 'Detail was successfully destroyed.' }
-      format.html { redirect_to hotel_url(@hotel) }
+      format.html { redirect_to hotel_url(@caller) }
       format.json { head :no_content }
     end
   end
@@ -67,7 +67,7 @@ class DetailsController < ApplicationController
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_detail
-      @detail = @hotel.details.find(params[:id])
+      @detail = @caller.details.find(params[:id])
     end
 
     # Never trust parameters from the scary internet, only allow the white list through.
@@ -76,6 +76,13 @@ class DetailsController < ApplicationController
     end
 
     def load_hotel
-      @hotel = Hotel.find(params[:hotel_id])
+        if (params[:hotel_id]!=nil)
+            @caller = Hotel.find(params[:hotel_id])
+            @caller_type = "hotel"
+        end
+        else if(params[:botton_id]!=nil)
+            @caller = "cacca"
+            @caller_type = "botton"
+        end
     end
 end

@@ -20,9 +20,16 @@
         <td><%= detail.indirizzo %></td>
         <td><%= detail.orari %></td>
         <td><%= detail.descrizione %></td>
-        <td><%= link_to 'Show', hotel_detail_path(@hotel, detail) %></td>
-        <td><%= link_to 'Edit', edit_hotel_detail_path(@hotel, detail) %></td>
-        <td><%= link_to 'Destroy', [@hotel, detail], method: :delete, data: { confirm: 'Are you sure?' } %></td>
+        <%= if(@caller_type == "hotel") %>
+        <td><%= link_to 'Show', hotel_detail_path(@caller, detail) %></td>
+        <td><%= link_to 'Edit', edit_hotel_detail_path(@caller, detail) %></td>
+        <td><%= link_to 'Destroy', [@caller, detail], method: :delete, data: { confirm: 'Are you sure?' } %></td>
+        <% end %>
+        <%= else if(@caller_type == "botton") %>
+        <td><%= link_to 'Show', botton_detail_path(@caller, detail) %></td>
+        <td><%= link_to 'Edit', edit_botton_detail_path(@caller, detail) %></td>
+        <td><%= link_to 'Destroy', [@caller, detail], method: :delete, data: { confirm: 'Are you sure?' } %></td>
+        <% end %>
       </tr>
     <% end %>
   </tbody>
@@ -30,4 +37,4 @@
 
 <br>
 
-<%= link_to 'New Detail', new_hotel_detail_path(@hotel) %>
+<%= link_to 'New Detail', new_hotel_detail_path(@caller) %>
