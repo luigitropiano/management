@@ -11,47 +11,49 @@
     </div>
   <% end %>
 
-  <div class="field">
-    <%= f.label :id_hotel %><br>
-    <%= f.text_field :id_hotel %>
-  </div>
-  <div class="field">
-    <%= f.label :codice_tema %><br>
-    <%= f.text_field :codice_tema %>
-  </div>
-  <div class="field">
-    <%= f.label :link_cover %><br>
-    <%= f.text_field :link_cover %>
-  </div>
-  <div class="field">
-    <%= f.label :latitudine %><br>
-    <%= f.text_field :latitudine %>
-  </div>
-  <div class="field">
-    <%= f.label :longitudine %><br>
-    <%= f.text_field :longitudine %>
-  </div>
-  <div class="field">
-    <%= f.label :telefono %><br>
-    <%= f.text_field :telefono %>
-  </div>
-  <div class="field">
-    <%= f.label :mail %><br>
-    <%= f.text_field :mail %>
-  </div>
-  <div class="field">
-    <%= f.label :sito %><br>
-    <%= f.text_field :sito %>
-  </div>
-  <div class="field">
-    <%= f.label :lingua_default_informazioni %><br>
-    <%= f.text_field :lingua_default_informazioni %>
-  </div>
-  <div class="field">
-    <%= f.label :lingua_default_slide %><br>
-    <%= f.text_field :lingua_default_slide %>
-  </div>
-  <div class="actions">
-    <%= f.submit %>
+  <div class="form-group">
+      <div class="field">
+          <%= f.label :id_hotel %>
+          <%= f.text_field :id_hotel, :class => "form-control" %>
+      </div>
+      <div class="field">
+          <%= f.label :codice_tema %>
+          <%= f.text_field :codice_tema, :class => "form-control" %>
+      </div>
+      <div class="field">
+          <%= f.label :link_cover %>
+          <%= f.text_field :link_cover, :class => "form-control" %>
+      </div>
+      <div class="field">
+          <%= f.label :latitudine %>
+          <%= f.text_field :latitudine, :class => "form-control" %>
+      </div>
+      <div class="field">
+          <%= f.label :longitudine %>
+          <%= f.text_field :longitudine, :class => "form-control" %>
+      </div>
+      <div class="field">
+          <%= f.label :telefono %>
+          <%= f.text_field :telefono, :class => "form-control" %>
+      </div>
+      <div class="field">
+          <%= f.label :mail %>
+          <%= f.text_field :mail, :class => "form-control" %>
+      </div>
+      <div class="field">
+          <%= f.label :sito %>
+          <%= f.text_field :sito, :class => "form-control" %>
+      </div>
+      <div class="field">
+          <%= f.label :lingua_default_informazioni %>
+          <%= f.text_field :lingua_default_informazioni, :class => "form-control" %>
+      </div>
+      <div class="field">
+          <%= f.label :lingua_default_slide %>
+          <%= f.text_field :lingua_default_slide, :class => "form-control" %>
+      </div>
+      <div class="actions">
+          <%= f.submit %>
+      </div>
   </div>
 <% end %>
