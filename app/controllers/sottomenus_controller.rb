@@ -15,7 +15,7 @@ class SottomenusController < ApplicationController
 
   # GET /sottomenus/new
   def new
-    @sottomenus = @hotel.sottomenus.build
+    @sottomenu = @hotel.sottomenus.build
     #@sottomenu = @hotel.sottomenus.build
   end
 
@@ -78,6 +78,7 @@ class SottomenusController < ApplicationController
         #      "0" => { menu_id: params[:menu_id] }
        # }
         @hotel = Hotel.find(params[:hotel_id]).menus.find(params[:menu_id])
+        @verohotel = Hotel.find(params[:hotel_id])
     #    @hotel = @hotel.find(params[:hotel_id])
     end
 
