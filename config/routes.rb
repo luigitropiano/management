@@ -9,7 +9,7 @@ Rails.application.routes.draw do
     resources :sponsors
   end
   
-  resources :bottons do
+  resources :buttons do
     resources :details
   end
 
@@ -22,6 +22,16 @@ Rails.application.routes.draw do
   get 'hotel/delete'
 
   get 'hotel/show'
+
+#  resources :buttons
+
+  get 'button/new'
+
+  get 'button/edit'
+
+  get 'button/delete'
+
+  get 'button/show'
 
   # The priority is based upon order of creation: first created -> highest priority.
   # See how all your routes lay out with "rake routes".
