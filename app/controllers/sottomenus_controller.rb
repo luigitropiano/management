@@ -77,7 +77,7 @@ class SottomenusController < ApplicationController
        # @hotel = Hotel.menus_attributes = {
         #      "0" => { menu_id: params[:menu_id] }
        # }
-        @hotel = Hotel.find('5491bfaa6172632f7d000000').menus.find('5491bfc16172632f7d010000')
+        @hotel = Hotel.find(params[:hotel_id]).menus.find(params[:menu_id])
     #    @hotel = @hotel.find(params[:hotel_id])
     end
 
