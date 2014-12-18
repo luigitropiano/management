@@ -1,4 +1,4 @@
-class Botton
+class Button
   include Mongoid::Document
   
   embeds_many :details

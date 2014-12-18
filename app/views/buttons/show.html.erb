@@ -1,0 +1,19 @@
+<p id="notice"><%= notice %></p>
+
+<p>
+  <strong>Id bottone:</strong>
+  <%= @button.id_bottone %>
+</p>
+
+<p>
+  <strong>Tipo:</strong>
+  <%= @button.tipo %>
+</p>
+
+<p>
+  <strong>Link immagine:</strong>
+  <%= @button.link_immagine %>
+</p>
+
+<%= link_to 'Edit', edit_button_path(@button) %> |
+<%= link_to 'Back', buttons_path %>

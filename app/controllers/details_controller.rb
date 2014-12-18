@@ -1,5 +1,5 @@
 class DetailsController < ApplicationController
-  before_action :load_hotel
+  before_action :load_caller
   before_action :set_detail, only: [:show, :edit, :update, :destroy]
 
   # GET /details
@@ -75,14 +75,14 @@ class DetailsController < ApplicationController
       params.require(:detail).permit(:lingua, :nome, :indirizzo, :orari, :descrizione)
     end
 
-    def load_hotel
+    def load_caller
         if (params[:hotel_id]!=nil)
             @caller = Hotel.find(params[:hotel_id])
             @caller_type = "hotel"
-        #elsif (params[:botton_id]!=nil)
+        #elsif (params[:button_id]!=nil)
         else
-            @caller = Botton.find(params[:botton_id])
-            @caller_type = "botton"
+            @caller = Button.find(params[:button_id])
+            @caller_type = "button"
         end
     end
 end
