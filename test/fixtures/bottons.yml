@@ -1,0 +1,11 @@
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  id_bottone: MyString
+  tipo: MyString
+  link_immagine: MyString
+
+two:
+  id_bottone: MyString
+  tipo: MyString
+  link_immagine: MyString

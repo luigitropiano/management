@@ -1,0 +1,29 @@
+<%= form_for(@botton) do |f| %>
+  <% if @botton.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(@botton.errors.count, "error") %> prohibited this botton from being saved:</h2>
+
+      <ul>
+      <% @botton.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= f.label :id_bottone %><br>
+    <%= f.text_field :id_bottone %>
+  </div>
+  <div class="field">
+    <%= f.label :tipo %><br>
+    <%= f.text_field :tipo %>
+  </div>
+  <div class="field">
+    <%= f.label :link_immagine %><br>
+    <%= f.text_field :link_immagine %>
+  </div>
+  <div class="actions">
+    <%= f.submit %>
+  </div>
+<% end %>

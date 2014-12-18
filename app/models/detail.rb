@@ -1,6 +1,7 @@
 class Detail
   include Mongoid::Document
   embedded_in :hotel, inverse_of: :details
+  embedded_in :botton, inverse_of: :details
   field :lingua, type: String
   field :nome, type: String
   field :indirizzo, type: String

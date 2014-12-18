@@ -1,0 +1,29 @@
+<h1>Listing bottons</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th>Id bottone</th>
+      <th>Tipo</th>
+      <th>Link immagine</th>
+      <th colspan="3"></th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% @bottons.each do |botton| %>
+      <tr>
+        <td><%= botton.id_bottone %></td>
+        <td><%= botton.tipo %></td>
+        <td><%= botton.link_immagine %></td>
+        <td><%= link_to 'Show', botton %></td>
+        <td><%= link_to 'Edit', edit_botton_path(botton) %></td>
+        <td><%= link_to 'Destroy', botton, method: :delete, data: { confirm: 'Are you sure?' } %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<br>
+
+<%= link_to 'New Botton', new_botton_path %>
