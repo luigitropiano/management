@@ -79,6 +79,7 @@ class DetailsController < ApplicationController
         if (params[:hotel_id]!=nil)
             @caller = Hotel.find(params[:hotel_id])
             @caller_type = "hotel"
+            #@culo = params[:hotel_id]
         #elsif (params[:button_id]!=nil)
         else
             @caller = Button.find(params[:button_id])

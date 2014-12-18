@@ -24,9 +24,9 @@
         <td><%= link_to 'Show', hotel_detail_path(@caller, detail) %></td>
         <td><%= link_to 'Edit', edit_hotel_detail_path(@caller, detail) %></td>
         <td><%= link_to 'Destroy', [@caller, detail], method: :delete, data: { confirm: 'Are you sure?' } %></td>
-        <% elsif @caller_type == "botton" %>
-        <td><%= link_to 'Show', botton_detail_path(@caller, detail) %></td>
-        <td><%= link_to 'Edit', edit_botton_detail_path(@caller, detail) %></td>
+        <% elsif @caller_type == "button" %>
+        <td><%= link_to 'Show', button_detail_path(@caller, detail) %></td>
+        <td><%= link_to 'Edit', edit_button_detail_path(@caller, detail) %></td>
         <td><%= link_to 'Destroy', [@caller, detail], method: :delete, data: { confirm: 'Are you sure?' } %></td>
         <% end %>
       </tr>
