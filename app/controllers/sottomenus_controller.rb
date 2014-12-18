@@ -44,7 +44,7 @@ class SottomenusController < ApplicationController
   def update
     respond_to do |format|
       if @sottomenu.update_attributes(sottomenu_params)
-        format.html { redirect_to [@hotel, @sottomenu], notice: 'Sottomenu was successfully updated.' }
+        format.html { redirect_to [@verohotel, @hotel, @sottomenu], notice: 'Sottomenu was successfully updated.' }
         format.json { head :no_content }
       else
         format.html { render :edit }
@@ -58,7 +58,7 @@ class SottomenusController < ApplicationController
   def destroy
     @sottomenu.destroy
     respond_to do |format|
-      format.html { redirect_to hotel_menu_sottomenus_url(@hotel) }
+      format.html { redirect_to hotel_menu_sottomenus_url(@verohotel, @hotel) }
       format.json { head :no_content }
     end
   end
