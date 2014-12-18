@@ -1,4 +1,4 @@
-class SottomenusControllr < ApplicationController
+class SottomenusController < ApplicationController
   before_action :load_hotel
   before_action :set_sottomenu, only: [:show, :edit, :update, :destroy]
 
@@ -15,7 +15,7 @@ class SottomenusControllr < ApplicationController
 
   # GET /sottomenus/new
   def new
-    @sottomenus = @hotel.sottomenus
+    @sottomenus = @hotel.sottomenus.build
     #@sottomenu = @hotel.sottomenus.build
   end
 
