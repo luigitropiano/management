@@ -19,7 +19,7 @@
         <td><%= sottomenu.partner_hotel %></td>
         <td><%= sottomenu.mostra_sconti %></td>
         <td><%= link_to 'Show', hotel_sottomenu_path(@hotel, sottomenu) %></td>
-        <td><%= link_to 'Edit', edit_hotel__sottomenu_path(@hotel, sottomenu) %></td>
+        <td><%= link_to 'Edit', edit_hotel_sottomenu_path(@hotel, sottomenu) %></td>
         <td><%= link_to 'Destroy', [@hotel, sottomenu], method: :delete, data: { confirm: 'Are you sure?' } %></td>
       </tr>
     <% end %>
@@ -28,4 +28,4 @@
 
 <br>
 
-<%-#= link_to 'New Sottomenu', new_hotel_sottomenu_path(@hotel)-%>
+<%= link_to 'New Sottomenu', new_hotel_menu_sottomenu_path(@hotel,"5491bfc16172632f7d010000")%>
