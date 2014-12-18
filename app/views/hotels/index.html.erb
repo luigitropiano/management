@@ -1,6 +1,6 @@
 <h1>Listing hotels</h1>
 
-<table>
+<table class="table">
   <thead>
     <tr>
       <th>Id hotel</th>
@@ -30,9 +30,9 @@
         <td><%= hotel.sito %></td>
         <td><%= hotel.lingua_default_informazioni %></td>
         <td><%= hotel.lingua_default_slide %></td>
-        <td><%= link_to 'Show', hotel %></td>
-        <td><%= link_to 'Edit', edit_hotel_path(hotel) %></td>
-        <td><%= link_to 'Destroy', hotel, method: :delete, data: { confirm: 'Are you sure?' } %></td>
+        <td><%= link_to 'Show', hotel, :class => "btn btn-primary" %></td>
+        <td><%= link_to 'Edit', edit_hotel_path(hotel), :class => "btn btn-warning" %></td>
+        <td><%= link_to 'Destroy', hotel, method: :delete, data: { confirm: 'Are you sure?' }, :class => "btn btn-danger" %></td>
       </tr>
     <% end %>
   </tbody>
@@ -40,4 +40,4 @@
 
 <br>
 
-<%= link_to 'New Hotel', new_hotel_path %>
+<p><%= link_to 'New Hotel', new_hotel_path, :class => "btn btn-success" %></p>
