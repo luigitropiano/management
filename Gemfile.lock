@@ -122,7 +122,11 @@ PLATFORMS
   ruby
 
 DEPENDENCIES
+<<<<<<< HEAD
   bootstrap-sass (~> 3.3.1)
+=======
+  bootstrap-sass (= 3.2.0.0)
+>>>>>>> 44324e3c9657e53008d434c18f8de0df3ff492cf
   coffee-rails (~> 4.0.0)
   jbuilder (~> 2.0)
   jquery-rails
