@@ -2,5 +2,9 @@
 
 <%= render 'form' %>
 
-<%= link_to 'Show', hotel_detail_path(@hotel, @detail) %> |
-<%= link_to 'Back', hotel_details_path(@hotel) %>
+<% if @caller_type == "hotel" %>
+<%= link_to 'Show', hotel_detail_path(@caller, @detail) %> |
+<%= link_to 'Back', hotel_details_path(@caller) %>
+<% elsif @caller_type == "bottons" %>
+<%= link_to 'Show', botton_detail_path(@caller, @detail) %> |
+<%= link_to 'Back', botton_details_path(@caller) %>

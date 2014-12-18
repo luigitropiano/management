@@ -1,7 +1,7 @@
 class Botton
   include Mongoid::Document
   
-  embeds_many :comments
+  embeds_many :details
 
   field :id_bottone, type: String
   field :tipo, type: String

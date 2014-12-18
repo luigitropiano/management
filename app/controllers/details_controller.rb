@@ -79,9 +79,9 @@ class DetailsController < ApplicationController
         if (params[:hotel_id]!=nil)
             @caller = Hotel.find(params[:hotel_id])
             @caller_type = "hotel"
-        end
-        else if(params[:botton_id]!=nil)
-            @caller = "cacca"
+        #elsif (params[:botton_id]!=nil)
+        else
+            @caller = Botton.find(params[:botton_id])
             @caller_type = "botton"
         end
     end

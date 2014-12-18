@@ -1,5 +1,8 @@
 <h1>New detail</h1>
 
 <%= render 'form' %>
-
-<%= link_to 'Back', hotel_details_path(@hotel) %>
+<% if @caller_type == "hotel" %>
+  <%= link_to 'Back', hotel_details_path(@hotel) %>
+<% elsif @caller_type == "botton" %>
+  <%= link_to 'Back', botton__details_path(@botton) %>
+<% end %>
