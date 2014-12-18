@@ -59,7 +59,8 @@ class DetailsController < ApplicationController
     @detail.destroy
     respond_to do |format|
       #format.html { redirect_to details_url, notice: 'Detail was successfully destroyed.' }
-      format.html { redirect_to hotel_url(@caller) }
+      format.html { redirect_to hotel_url(@caller) } if @caller_type == "hotel"
+      format.html { redirect_to button_url(@caller) } if @caller_type == "button"
       format.json { head :no_content }
     end
   end
@@ -76,10 +77,9 @@ class DetailsController < ApplicationController
     end
 
     def load_caller
-        if (params[:hotel_id]!=nil)
+        if (params[:hotel_id]!= nil)
             @caller = Hotel.find(params[:hotel_id])
             @caller_type = "hotel"
-            #@culo = params[:hotel_id]
         #elsif (params[:button_id]!=nil)
         else
             @caller = Button.find(params[:button_id])
