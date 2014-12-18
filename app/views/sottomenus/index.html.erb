@@ -18,9 +18,9 @@
         <td><%= sottomenu.posizione_sottomenu %></td>
         <td><%= sottomenu.partner_hotel %></td>
         <td><%= sottomenu.mostra_sconti %></td>
-        <td><%= link_to 'Show', hotel_menu_sottomenu_path(@verohotel, @hotel, sottomenu) %></td>
-        <td><%= link_to 'Edit', edit_hotel_menu_sottomenu_path(@verohotel, @hotel, sottomenu) %></td>
-        <td><%= link_to 'Destroy', [@verohotel, @hotel, sottomenu], method: :delete, data: { confirm: 'Are you sure?' } %></td>
+        <td><%= link_to 'Show', hotel_menu_sottomenu_path(@hotel, @menu, sottomenu) %></td>
+        <td><%= link_to 'Edit', edit_hotel_menu_sottomenu_path(@hotel, @menu, sottomenu) %></td>
+        <td><%= link_to 'Destroy', [@hotel, @menu, sottomenu], method: :delete, data: { confirm: 'Are you sure?' } %></td>
       </tr>
     <% end %>
   </tbody>
