@@ -53,14 +53,13 @@
                         </tr>
                     </tbody>
                 </table>
-                    <p><%= link_to 'Mostra', hotel, :class => "btn btn-default" %>
-                      <%= link_to 'Modifica', edit_hotel_path(hotel), :class => "btn btn-primary" %>
-                      <%= link_to 'Elimina', hotel, method: :delete, data: { confirm: 'Are you sure?' }, :class => "btn btn-danger" %></p>
-                </table>
+            <p>
+                <%= link_to 'Mostra', hotel, :class => "btn btn-default" %>
+                <%= link_to 'Modifica', edit_hotel_path(hotel), :class => "btn btn-primary" %>
+                <%= link_to 'Elimina', hotel, method: :delete, data: { confirm: 'Are you sure?' }, :class => "btn btn-danger" %>
+            </p>
             </div>    
-                <% end %>
-            <%#</tbody>%>
-        <%#</table>%>
+        <% end %>
     </div>
 </div>
 
