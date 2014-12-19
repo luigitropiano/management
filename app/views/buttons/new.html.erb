@@ -1,5 +1,9 @@
-<h1>New button</h1>
+<h1>Creazione di un nuovo bottone</h1>
 
 <%= render 'form' %>
 
-<%= link_to 'Back', buttons_path %>
+<div class="row">
+    <div class="col-sm-6">
+        <%= link_to 'Torna indietro senza salvare', buttons_path, :class => "btn btn-warning" %>
+    </div>
+</div>

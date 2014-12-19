@@ -11,19 +11,25 @@
     </div>
   <% end %>
 
-  <div class="field">
-    <%= f.label :id_bottone %><br>
-    <%= f.text_field :id_bottone %>
-  </div>
-  <div class="field">
-    <%= f.label :tipo %><br>
-    <%= f.text_field :tipo %>
-  </div>
-  <div class="field">
-    <%= f.label :link_immagine %><br>
-    <%= f.text_field :link_immagine %>
-  </div>
-  <div class="actions">
-    <%= f.submit %>
+  <div class="row">
+      <div class="col-sm-6">
+          <div class="form-group">
+              <div class="field">
+                  <%= f.label :id_bottone %><br>
+                  <%= f.text_field :id_bottone, :class => "form-control" %>
+              </div>
+              <div class="field">
+                  <%= f.label :tipo %><br>
+                  <%= f.text_field :tipo, :class => "form-control" %>
+              </div>
+              <div class="field">
+                  <%= f.label :link_immagine %><br>
+                  <%= f.text_field :link_immagine, :class => "form-control" %>
+              </div>
+              <div class="actions">
+                  <%= f.submit %>
+              </div>
+          </div>
+      </div>
   </div>
 <% end %>
