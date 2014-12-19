@@ -1,6 +1,8 @@
-<h1>Pagina di modifica di un hotel</h1>
+<h1>Modifica di <%= @hotel.id_hotel %></h1>
 
 <%= render 'form' %>
+
+<hr />
 
 <%#= link_to "Mostra un'anteprima", @hotel, :class => "btn btn-default" %>
 <%= link_to 'Torna indietro senza salvare', hotels_path, :class => "btn btn-warning" %>
