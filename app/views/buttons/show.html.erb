@@ -1,19 +1,30 @@
-<p id="notice"><%= notice %></p>
+<h1>Bottone <%= @button.id_bottone %></h1>
+<p id="notice" class="alert"><%= notice %></p>
 
-<p>
-  <strong>Id bottone:</strong>
-  <%= @button.id_bottone %>
-</p>
+<div class="row">
+    <div class="col-sm-4">
+        <table class="table table-bordered table-striped">
+            <tbody>
+                <tr>
+                    <td><strong>Id bottone:</strong></td>
+                    <td><%= @button.id_bottone %></td>
+                </tr>
 
-<p>
-  <strong>Tipo:</strong>
-  <%= @button.tipo %>
-</p>
+                <tr>
+                    <td><strong>Tipo:</strong></td>
+                    <td><%= @button.tipo %></td>
+                </tr>
 
-<p>
-  <strong>Link immagine:</strong>
-  <%= @button.link_immagine %>
-</p>
+                <tr>
+                    <td><strong>Link immagine:</strong></td>
+                    <td><%= @button.link_immagine %></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
 
-<%= link_to 'Edit', edit_button_path(@button) %> |
-<%= link_to 'Back', buttons_path %>
+<div>
+<%= link_to 'Modifica', edit_button_path(@button), :class => "btn btn-primary" %>
+<%= link_to 'Torna all\'elenco dei bottoni', buttons_path, :class => "btn btn-default" %>
+</div>
