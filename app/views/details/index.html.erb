@@ -20,14 +20,19 @@
         <td><%= detail.indirizzo %></td>
         <td><%= detail.orari %></td>
         <td><%= detail.descrizione %></td>
-        <% if @caller_type == "hotel" %> 
-        <td><%= link_to 'Show', hotel_detail_path(@caller, detail) %></td>
-        <td><%= link_to 'Edit', edit_hotel_detail_path(@caller, detail) %></td>
-        <td><%= link_to 'Destroy', [@caller, detail], method: :delete, data: { confirm: 'Are you sure?' } %></td>
-        <% elsif @caller_type == "button" %>
-        <td><%= link_to 'Show', button_detail_path(@caller, detail) %></td>
-        <td><%= link_to 'Edit', edit_button_detail_path(@caller, detail) %></td>
-        <td><%= link_to 'Destroy', [@caller, detail], method: :delete, data: { confirm: 'Are you sure?' } %></td>
+        <% case @caller_type %>
+        <% when "hotel" %> 
+          <td><%= link_to 'Show', hotel_detail_path(@caller, detail) %></td>
+          <td><%= link_to 'Edit', edit_hotel_detail_path(@caller, detail) %></td>
+          <td><%= link_to 'Destroy', [@caller, detail], method: :delete, data: { confirm: 'Are you sure?' } %></td>
+        <% when "button" %>
+          <td><%= link_to 'Show', button_detail_path(@caller, detail) %></td>
+          <td><%= link_to 'Edit', edit_button_detail_path(@caller, detail) %></td>
+          <td><%= link_to 'Destroy', [@caller, detail], method: :delete, data: { confirm: 'Are you sure?' } %></td>
+        <% when "element" %>
+          <td><%= link_to 'Show', element_detail_path(@caller, detail) %></td>
+          <td><%= link_to 'Edit', edit_element_detail_path(@caller, detail) %></td>
+          <td><%= link_to 'Destroy', [@caller, detail], method: :delete, data: { confirm: 'Are you sure?' } %></td>
         <% end %>
       </tr>
     <% end %>
@@ -36,8 +41,13 @@
 
 <br>
 
-<% if @caller_type == "hotel" %>
+<% case @caller_type %>
+<% when "hotel" %>
   <%= link_to 'New Detail', new_hotel_detail_path(@caller) %>
-<% elsif @caller_type == "button" %>
+<% when "button" %>
   <%= link_to 'New Detail', new_button_detail_path(@caller) %>
+<% when "element" %>
+  <%= link_to 'New Detail', new_element_detail_path(@caller) %>
+<% else %>
+  <%= puts "I've no idea what to do" %>
 <% end %>

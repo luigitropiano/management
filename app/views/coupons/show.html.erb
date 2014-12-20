@@ -1,0 +1,14 @@
+<p id="notice"><%= notice %></p>
+
+<p>
+  <strong>Lingua:</strong>
+  <%= @coupon.lingua %>
+</p>
+
+<p>
+  <strong>Link coupon:</strong>
+  <%= @coupon.link_coupon %>
+</p>
+
+<%= link_to 'Edit', edit_element_coupon_path(@element, @coupon) %> |
+<%= link_to 'Back', element_coupons_path(@element) %>

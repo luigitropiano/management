@@ -1,0 +1,85 @@
+<%= form_for(@element) do |f| %>
+  <% if @element.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(@element.errors.count, "error") %> prohibited this element from being saved:</h2>
+
+      <ul>
+      <% @element.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= f.label :id_luogo %><br>
+    <%= f.text_field :id_luogo %>
+  </div>
+  <div class="field">
+    <%= f.label :tipo %><br>
+    <%= f.text_field :tipo %>
+  </div>
+  <div class="field">
+    <%= f.label :dimensione_visuale %><br>
+    <%= f.text_field :dimensione_visuale %>
+  </div>
+  <div class="field">
+    <%= f.label :link_cover %><br>
+    <%= f.text_field :link_cover %>
+  </div>
+  <div class="field">
+    <%= f.label :link_sponsor_small %><br>
+    <%= f.text_field :link_sponsor_small %>
+  </div>
+  <div class="field">
+    <%= f.label :link_sponsor_medium %><br>
+    <%= f.text_field :link_sponsor_medium %>
+  </div>
+  <div class="field">
+    <%= f.label :link_sponsor_big %><br>
+    <%= f.text_field :link_sponsor_big %>
+  </div>
+  <div class="field">
+    <%= f.label :link_web_qr %><br>
+    <%= f.text_field :link_web_qr %>
+  </div>
+  <div class="field">
+    <%= f.label :link_mappa_qr %><br>
+    <%= f.text_field :link_mappa_qr %>
+  </div>
+  <div class="field">
+    <%= f.label :latitudine %><br>
+    <%= f.text_field :latitudine %>
+  </div>
+  <div class="field">
+    <%= f.label :longitudine %><br>
+    <%= f.text_field :longitudine %>
+  </div>
+  <div class="field">
+    <%= f.label :telefono %><br>
+    <%= f.text_field :telefono %>
+  </div>
+  <div class="field">
+    <%= f.label :mail %><br>
+    <%= f.text_field :mail %>
+  </div>
+  <div class="field">
+    <%= f.label :sito %><br>
+    <%= f.text_field :sito %>
+  </div>
+  <div class="field">
+    <%= f.label :lingua_default_informazioni %><br>
+    <%= f.text_field :lingua_default_informazioni %>
+  </div>
+  <div class="field">
+    <%= f.label :lingua_default_slide %><br>
+    <%= f.text_field :lingua_default_slide %>
+  </div>
+  <div class="field">
+    <%= f.label :lingua_default_coupon %><br>
+    <%= f.text_field :lingua_default_coupon %>
+  </div>
+  <div class="actions">
+    <%= f.submit %>
+  </div>
+<% end %>

@@ -1,0 +1,25 @@
+<%= form_for([@element, @coupon]) do |f| %>
+  <% if @coupon.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(@coupon.errors.count, "error") %> prohibited this coupon from being saved:</h2>
+
+      <ul>
+      <% @coupon.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= f.label :lingua %><br>
+    <%= f.text_field :lingua %>
+  </div>
+  <div class="field">
+    <%= f.label :link_coupon %><br>
+    <%= f.text_field :link_coupon %>
+  </div>
+  <div class="actions">
+    <%= f.submit %>
+  </div>
+<% end %>

@@ -1,8 +1,13 @@
 <h1>New detail</h1>
 
 <%= render 'form' %>
-<% if @caller_type == "hotel" %>
+<% case @caller_type %>
+<% when "ḧotel" %>
   <%= link_to 'Back', hotel_details_path(@caller) %>
-<% elsif @caller_type == "button" %>
+<% when "button" %>
   <%= link_to 'Back', button_details_path(@caller) %>
+<% when "element" %>
+  <%= link_to 'Back', element_details_path(@caller) %>
+<% else %> 
+  <%= puts "I've no idea what to do" %> 
 <% end %>
