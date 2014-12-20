@@ -1,7 +1,5 @@
 Rails.application.routes.draw do
 
-  resources :elements
-
   resources :hotels do
     resources :slides
     resources :details
@@ -12,6 +10,10 @@ Rails.application.routes.draw do
   end
   
   resources :buttons do
+    resources :details
+  end
+  
+  resources :elements do
     resources :details
   end
 

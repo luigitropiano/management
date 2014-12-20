@@ -1,5 +1,8 @@
 class Element
   include Mongoid::Document
+
+  embeds_many :details
+
   field :id_luogo, type: String
   field :tipo, type: String
   field :dimensione_visuale, type: String
