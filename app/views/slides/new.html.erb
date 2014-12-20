@@ -2,4 +2,11 @@
 
 <%= render 'form' %>
 
-<%= link_to 'Back', hotel_slides_path(@hotel) %>
+<% case @caller_type %>
+<% when "ḧotel" %>
+  <%= link_to 'Back', hotel_slides_path(@caller) %>
+<% when "element" %>
+  <%= link_to 'Back', element_slides_path(@caller) %>
+<% else %> 
+  <%= puts "I've no idea what to do" %> 
+<% end %>

@@ -2,6 +2,7 @@ class Element
   include Mongoid::Document
 
   embeds_many :details
+  embeds_many :slides
 
   field :id_luogo, type: String
   field :tipo, type: String
