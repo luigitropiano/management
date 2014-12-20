@@ -3,6 +3,7 @@ class Element
 
   embeds_many :details
   embeds_many :slides
+  embeds_many :coupons
 
   field :id_luogo, type: String
   field :tipo, type: String
