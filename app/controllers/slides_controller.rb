@@ -55,7 +55,7 @@ class SlidesController < ApplicationController
   # DELETE /slides/1
   # DELETE /slides/1.json
   def destroy
-    @detail.destroy
+    @slide.destroy
     respond_to do |format|
       #format.html { redirect_to details_url, notice: 'Detail was successfully destroyed.' }
       format.html { redirect_to hotel_url(@caller) } if @caller_type == "hotel"
