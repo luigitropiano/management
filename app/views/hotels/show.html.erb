@@ -5,7 +5,11 @@
     <div class="col-sm-6">
         <table class="table table-bordered table-striped">
             <tbody>
-                <tr>
+               <tr>
+                    <td><strong>Immagine Cover Hotel</strong></td>
+                    <td><%= image_tag @hotel.image.url %></td>
+               </tr>
+               <tr>
                     <td><strong>Nome Hotel</strong></td>
                     <td><%= @hotel.id_hotel %></td>
                 </tr>

@@ -15,6 +15,10 @@
       <div class="col-sm-6">
           <div class="form-group">
               <div class="field">
+                  <%= f.label :image %><br>
+                  <%= f.file_field :image %>
+              </div>
+              <div class="field">
                   <%= f.label :id_hotel %>
                   <%= f.text_field :id_hotel, :class => "form-control" %>
               </div>
