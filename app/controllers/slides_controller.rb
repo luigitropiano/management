@@ -72,13 +72,13 @@ class SlidesController < ApplicationController
     
     # Never trust parameters from the scary internet, only allow the white list through.
     def slide_params
-      params.require(:slide).permit(:numero,:lingua,:link_slide)
+      params.require(:slide).permit(:numero,:lingua,:link_slide,:image)
     end
     
     def load_caller
-        if (params[:caller_id]!= nil)
-          @caller = Hotel.find(params[:caller_id])
-          @caller_type = "caller"
+        if (params[:hotel_id]!= nil)
+          @caller = Hotel.find(params[:hotel_id])
+          @caller_type = "hotel"
         elsif (params[:element_id]!=nil)
           @caller = Element.find(params[:element_id])
           @caller_type = "element"

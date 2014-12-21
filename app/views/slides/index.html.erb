@@ -6,6 +6,7 @@
       <th>Numero Slide</th>
       <th>Lingua Slide</th>
       <th>Link Immagine</th>
+      <th>Immagine Slide</th>
       <th colspan="3"></th>
     </tr>
   </thead>
@@ -16,6 +17,7 @@
         <td><%= slide.numero %></td>
         <td><%= slide.lingua %></td>
         <td><%= slide.link_slide %></td>
+        <td><%= image_tag slide.image.url %></td>
         <% case @caller_type %>
         <% when "hotel" %> 
           <td><%= link_to 'Show', hotel_slide_path(@caller, slide) %></td>

@@ -14,7 +14,7 @@ class Hotel
   embeds_many :slides
   embeds_many :details
   embeds_many :menus
-  embeds_many :sponsors
+  embeds_many :sponsors, :cascade_callbacks => true
   accepts_nested_attributes_for :menus
   has_mongoid_attached_file :image,
                             :path => ":rails_root/public/system/:class/:id/:style/:basename.:extension",
