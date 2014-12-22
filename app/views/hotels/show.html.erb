@@ -1,64 +1,68 @@
-<h1>Hotel <%= @hotel.id_hotel %></h1>
-<p id="notice" class="alert"><%= notice %></p>
-
 <div class="row">
-    <div class="col-sm-6">
-        <table class="table table-bordered table-striped">
-            <tbody>
-                <tr>
-                    <td><strong>Immagine Cover Hotel</strong></td>
-                    <td><%= image_tag @hotel.image.url(:cover_dimension) %></td>
-                </tr>
-                <tr>
-                    <td><strong>Nome Hotel</strong></td>
-                    <td><%= @hotel.id_hotel %></td>
-                </tr>
-                <tr>
-                    <td><strong>Codice Tema</strong></td>
-                    <td><%= @hotel.codice_tema %></td>
-                </tr>
-                <tr>
-                    <td><strong>Link Cover</strong></td>
-                    <td><%= @hotel.link_cover %></td>
-                </tr>
-                <tr>
-                    <td><strong>Latitudine</strong></td>
-                    <td><%= @hotel.latitudine %></td>
-                </tr>
-                <tr>
-                    <td><strong>Longitudine</strong></td>
-                    <td><%= @hotel.longitudine %></td>
-                </tr>
-                <tr>
-                    <td><strong>Telefono</strong></td>
-                    <td><%= @hotel.telefono %></td>
-                </tr>
-                <tr>
-                    <td><strong>Mail</strong></td>
-                    <td><%= @hotel.mail %></td>
-                </tr>
-                <tr>
-                    <td><strong>Sito Web</strong></td>
-                    <td><%= @hotel.sito %></td>
-                </tr>
-                <tr>
-                    <td><strong>Lingua default informazioni</strong></td>
-                    <td><%= @hotel.lingua_default_informazioni %></td>
-                </tr>
-                <tr>
-                    <td><strong>Lingua default slide</strong></td>
-                    <td><%= @hotel.lingua_default_slide %></td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
+  <div class="col-md-12 hero-feature">
+    <h2 class="sub-header"><%= @hotel.id_hotel %></h2>
+    <p id="notice" class="alert"><%= notice %></p>
+  </div>
 </div>
 
 <div class="row">
-    <div class="col-sm-12">
-        <%= link_to 'Modifica Hotel', edit_hotel_path(@hotel), :class => "btn btn-primary" %>
-        <%= link_to 'Modifica Slides', hotel_slides_path(@hotel), :class => "btn btn-success" %>
-        <%= link_to 'Elimina Hotel', @hotel, method: :delete, data: { confirm: 'Are you sure?' }, :class => "btn btn-danger" %>
-        <%= link_to 'Torna all\'elenco degli hotel', hotels_path, :class => "btn btn-default" %>
-    </div>
+  <div class="col-sm-6">
+    <table class="table table-bordered table-striped">
+      <tbody>
+          <tr>
+              <td><strong>Immagine Cover Hotel</strong></td>
+              <td><%= image_tag @hotel.image.url(:cover_dimension) %></td>
+          </tr>
+          <tr>
+              <td><strong>Nome Hotel</strong></td>
+              <td><%= @hotel.id_hotel %></td>
+          </tr>
+          <tr>
+              <td><strong>Codice Tema</strong></td>
+              <td><%= @hotel.codice_tema %></td>
+          </tr>
+          <tr>
+              <td><strong>Link Cover</strong></td>
+              <td><%= @hotel.link_cover %></td>
+          </tr>
+          <tr>
+              <td><strong>Latitudine</strong></td>
+              <td><%= @hotel.latitudine %></td>
+          </tr>
+          <tr>
+              <td><strong>Longitudine</strong></td>
+              <td><%= @hotel.longitudine %></td>
+          </tr>
+          <tr>
+              <td><strong>Telefono</strong></td>
+              <td><%= @hotel.telefono %></td>
+          </tr>
+          <tr>
+              <td><strong>Mail</strong></td>
+              <td><%= @hotel.mail %></td>
+          </tr>
+          <tr>
+              <td><strong>Sito Web</strong></td>
+              <td><%= @hotel.sito %></td>
+          </tr>
+          <tr>
+              <td><strong>Lingua default informazioni</strong></td>
+              <td><%= @hotel.lingua_default_informazioni %></td>
+          </tr>
+          <tr>
+              <td><strong>Lingua default slide</strong></td>
+              <td><%= @hotel.lingua_default_slide %></td>
+          </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-sm-12">
+    <%= link_to 'Modifica Hotel', edit_hotel_path(@hotel), :class => "btn btn-primary" %>
+    <%= link_to 'Modifica Slides', hotel_slides_path(@hotel), :class => "btn btn-success" %>
+    <%= link_to 'Elimina Hotel', @hotel, method: :delete, data: { confirm: 'Are you sure?' }, :class => "btn btn-danger" %>
+    <%= link_to 'Torna all\'elenco degli hotel', hotels_path, :class => "btn btn-default" %>
+  </div>
 </div>
