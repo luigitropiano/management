@@ -9,7 +9,7 @@
     <div class="col-md-3 col-sm-6 hero-feature">
       <div class="img-rounded">
         <% if element.cover? %>
-        <%= link_to image_tag(element.image.url(:cover_dimension), size: "200x100"), element %>
+        <%= link_to image_tag(element.cover.url(:cover_dimension), size: "200x100"), element %>
         <% else %>
         <%= link_to image_tag("http://placehold.it/200x100&text=Missing"), element %>
         <% end %>
