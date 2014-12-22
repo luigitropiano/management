@@ -12,6 +12,36 @@
   <% end %>
 
   <div class="field">
+    <%= f.label :cover %><br>
+    <%= f.file_field :cover %>
+  </div>
+ 
+  <div class="field">
+    <%= f.label :sponsor_small%><br>
+    <%= f.file_field :sponsor_small %>
+  </div>
+     
+  <div class="field">
+    <%= f.label :sponsor_medium%><br>
+    <%= f.file_field :sponsor_medium %>
+  </div>
+
+  <div class="field">
+    <%= f.label :sponsor_large %><br>
+    <%= f.file_field :sponsor_large %>
+  </div>
+
+  <div class="field">
+    <%= f.label :qr_web%><br>
+    <%= f.file_field :qr_web%>
+  </div>
+
+  <div class="field">
+    <%= f.label :qr_map%><br>
+    <%= f.file_field :qr_map%>
+  </div>
+
+  <div class="field">
     <%= f.label :id_luogo %><br>
     <%= f.text_field :id_luogo %>
   </div>
