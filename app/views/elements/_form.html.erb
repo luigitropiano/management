@@ -11,105 +11,111 @@
     </div>
   <% end %>
 
-  <div class="field">
-    <%= f.label :cover %><br>
-    <%= f.file_field :cover %>
-  </div>
+  <div class="row">
+      <div class="col-sm-6">
+          <div class="form-group">
+            <div class="field">
+              <%= f.label :cover %><br>
+              <%= f.file_field :cover %>
+            </div>
  
-  <div class="field">
-    <%= f.label :sponsor_small%><br>
-    <%= f.file_field :sponsor_small %>
-  </div>
+            <div class="field">
+              <%= f.label :sponsor_small%><br>
+              <%= f.file_field :sponsor_small %>
+            </div>
      
-  <div class="field">
-    <%= f.label :sponsor_medium%><br>
-    <%= f.file_field :sponsor_medium %>
-  </div>
-
-  <div class="field">
-    <%= f.label :sponsor_large %><br>
-    <%= f.file_field :sponsor_large %>
-  </div>
-
-  <div class="field">
-    <%= f.label :qr_web%><br>
-    <%= f.file_field :qr_web%>
-  </div>
-
-  <div class="field">
-    <%= f.label :qr_map%><br>
-    <%= f.file_field :qr_map%>
-  </div>
-
-  <div class="field">
-    <%= f.label :id_luogo %><br>
-    <%= f.text_field :id_luogo %>
-  </div>
-  <div class="field">
-    <%= f.label :tipo %><br>
-    <%= f.text_field :tipo %>
-  </div>
-  <div class="field">
-    <%= f.label :dimensione_visuale %><br>
-    <%= f.text_field :dimensione_visuale %>
-  </div>
-  <div class="field">
-    <%= f.label :link_cover %><br>
-    <%= f.text_field :link_cover %>
-  </div>
-  <div class="field">
-    <%= f.label :link_sponsor_small %><br>
-    <%= f.text_field :link_sponsor_small %>
-  </div>
-  <div class="field">
-    <%= f.label :link_sponsor_medium %><br>
-    <%= f.text_field :link_sponsor_medium %>
-  </div>
-  <div class="field">
-    <%= f.label :link_sponsor_big %><br>
-    <%= f.text_field :link_sponsor_big %>
-  </div>
-  <div class="field">
-    <%= f.label :link_web_qr %><br>
-    <%= f.text_field :link_web_qr %>
-  </div>
-  <div class="field">
-    <%= f.label :link_mappa_qr %><br>
-    <%= f.text_field :link_mappa_qr %>
-  </div>
-  <div class="field">
-    <%= f.label :latitudine %><br>
-    <%= f.text_field :latitudine %>
-  </div>
-  <div class="field">
-    <%= f.label :longitudine %><br>
-    <%= f.text_field :longitudine %>
-  </div>
-  <div class="field">
-    <%= f.label :telefono %><br>
-    <%= f.text_field :telefono %>
-  </div>
-  <div class="field">
-    <%= f.label :mail %><br>
-    <%= f.text_field :mail %>
-  </div>
-  <div class="field">
-    <%= f.label :sito %><br>
-    <%= f.text_field :sito %>
-  </div>
-  <div class="field">
-    <%= f.label :lingua_default_informazioni %><br>
-    <%= f.text_field :lingua_default_informazioni %>
-  </div>
-  <div class="field">
-    <%= f.label :lingua_default_slide %><br>
-    <%= f.text_field :lingua_default_slide %>
-  </div>
-  <div class="field">
-    <%= f.label :lingua_default_coupon %><br>
-    <%= f.text_field :lingua_default_coupon %>
-  </div>
-  <div class="actions">
-    <%= f.submit %>
+            <div class="field">
+              <%= f.label :sponsor_medium%><br>
+              <%= f.file_field :sponsor_medium %>
+            </div>
+          
+            <div class="field">
+              <%= f.label :sponsor_large %><br>
+              <%= f.file_field :sponsor_large %>
+            </div>
+          
+            <div class="field">
+              <%= f.label :qr_web%><br>
+              <%= f.file_field :qr_web%>
+            </div>
+          
+            <div class="field">
+              <%= f.label :qr_map%><br>
+              <%= f.file_field :qr_map%>
+            </div>
+          
+            <div class="field">
+              <%= f.label :id_elemento %><br>
+              <%= f.text_field :id_elemento %>
+            </div>
+            <div class="field">
+              <%= f.label :tipo %><br>
+              <%= f.text_field :tipo %>
+            </div>
+            <div class="field">
+              <%= f.label :dimensione_visuale %><br>
+              <%= f.text_field :dimensione_visuale %>
+            </div>
+            <div class="field">
+              <%= f.label :link_cover %><br>
+              <%= f.text_field :link_cover %>
+            </div>
+            <div class="field">
+              <%= f.label :link_sponsor_small %><br>
+              <%= f.text_field :link_sponsor_small %>
+            </div>
+            <div class="field">
+              <%= f.label :link_sponsor_medium %><br>
+              <%= f.text_field :link_sponsor_medium %>
+            </div>
+            <div class="field">
+              <%= f.label :link_sponsor_big %><br>
+              <%= f.text_field :link_sponsor_big %>
+            </div>
+            <div class="field">
+              <%= f.label :link_web_qr %><br>
+              <%= f.text_field :link_web_qr %>
+            </div>
+            <div class="field">
+              <%= f.label :link_mappa_qr %><br>
+              <%= f.text_field :link_mappa_qr %>
+            </div>
+            <div class="field">
+              <%= f.label :latitudine %><br>
+              <%= f.text_field :latitudine %>
+            </div>
+            <div class="field">
+              <%= f.label :longitudine %><br>
+              <%= f.text_field :longitudine %>
+            </div>
+            <div class="field">
+              <%= f.label :telefono %><br>
+              <%= f.text_field :telefono %>
+            </div>
+            <div class="field">
+              <%= f.label :mail %><br>
+              <%= f.text_field :mail %>
+            </div>
+            <div class="field">
+              <%= f.label :sito %><br>
+              <%= f.text_field :sito %>
+            </div>
+            <div class="field">
+              <%= f.label :lingua_default_informazioni %><br>
+              <%= f.text_field :lingua_default_informazioni %>
+            </div>
+            <div class="field">
+              <%= f.label :lingua_default_slide %><br>
+              <%= f.text_field :lingua_default_slide %>
+            </div>
+            <div class="field">
+              <%= f.label :lingua_default_coupon %><br>
+              <%= f.text_field :lingua_default_coupon %>
+            </div>
+            <div class="actions">
+              <%= f.submit %>
+            </div>
+          </div>
+      </div>
   </div>
 <% end %>

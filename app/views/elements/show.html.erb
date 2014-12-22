@@ -1,119 +1,133 @@
-<p id="notice"><%= notice %></p>
+<p id="notice"><%= notice %></tr>
 
-<p>
-  <strong>Id luogo:</strong>
-  <%= @element.id_luogo %>
-</p>
+<div class="row">
+    <div class="col-sm-6">
+        <table class="table table-bordered table-striped">
+            <tbody>
+              <tr>
+                <td><strong>Id luogo:</strong></td>
+                  <td><%= @element.id_elemento %></td>
+              </tr>
+              
+              <tr>
+                <td><strong>Cover:</strong></td>
+                <td><%= image_tag @element.cover.url %></td>
+              </tr>
+              
+              <tr>
+                <td><strong>Sponsor Small:</strong></td>
+                <td><%= image_tag @element.sponsor_small.url %></td>
+              </tr>
+              
+              <tr>
+                <td><strong>Sponsor Medium:</strong></td>
+                <td><%= image_tag @element.sponsor_medium.url %></td>
+              </tr>
+              
+              <tr>
+                <td><strong>Sponsor Large:</strong></td>
+                <td><%= image_tag @element.sponsor_large.url %></td>
+              </tr>
+              
+              <tr>
+                <td><strong>QR Web:</strong></td>
+                <td><%= image_tag @element.qr_web.url %></td>
+              </tr>
+              
+              <tr>
+                <td><strong>QR Map:</strong></td>
+                <td><%= image_tag @element.qr_map.url %></td>
+              </tr>
+              
+              <tr>
+                <td><strong>Tipo:</strong></td>
+                <td><%= @element.tipo %></td>
+              </tr>
+              
+              <tr>
+                <td><strong>Dimensione visuale:</strong></td>
+                <td><%= @element.dimensione_visuale %></td>
+              </tr>
+              
+              <tr>
+                <td><strong>Link cover:</strong></td>
+                <td><%= @element.link_cover %></td>
+              </tr>
+              
+              <tr>
+                <td><strong>Link sponsor small:</strong></td>
+                <td><%= @element.link_sponsor_small %></td>
+              </tr>
+              
+              <tr>
+                <td><strong>Link sponsor medium:</strong></td>
+                <td><%= @element.link_sponsor_medium %></td>
+              </tr>
+              
+              <tr>
+                <td><strong>Link sponsor big:</strong></td>
+                <td><%= @element.link_sponsor_big %></td>
+              </tr>
+              
+              <tr>
+                <td><strong>Link web qr:</strong></td>
+                <td><%= @element.link_web_qr %></td>
+              </tr>
+              
+              <tr>
+                <td><strong>Link mappa qr:</strong></td>
+                <td><%= @element.link_mappa_qr %></td>
+              </tr>
+              
+              <tr>
+                <td><strong>Latitudine:</strong></td>
+                <td><%= @element.latitudine %></td>
+              </tr>
+              
+              <tr>
+                <td><strong>Longitudine:</strong></td>
+                <td><%= @element.longitudine %></td>
+              </tr>
+              
+              <tr>
+                <td><strong>Telefono:</strong></td>
+                <td><%= @element.telefono %></td>
+              </tr>
+              
+              <tr>
+                <td><strong>Mail:</strong></td>
+                <td><%= @element.mail %></td>
+              </tr>
+              
+              <tr>
+                <td><strong>Sito:</strong></td>
+                <td><%= @element.sito %></td>
+              </tr>
+              
+              <tr>
+                <td><strong>Lingua default informazioni:</strong></td>
+                <td><%= @element.lingua_default_informazioni %></td>
+              </tr>
+              
+              <tr>
+                <td><strong>Lingua default slide:</strong></td>
+                <td><%= @element.lingua_default_slide %></td>
+              </tr>
+              
+              <tr>
+                <td><strong>Lingua default coupon:</strong></td>
+                <td><%= @element.lingua_default_coupon %></td>
+              </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
 
-<p>
-  <strong>Cover:</strong>
-  <%= image_tag @element.cover.url %>
-</p>
-
-<p>
-  <strong>Sponsor Small:</strong>
-  <%= image_tag @element.sponsor_small.url %>
-</p>
-
-<p>
-  <strong>Sponsor Medium:</strong>
-  <%= image_tag @element.sponsor_medium.url %>
-</p>
-
-<p>
-  <strong>Sponsor Large:</strong>
-  <%= image_tag @element.sponsor_large.url %>
-</p>
-
-<p>
-  <strong>QR Web:</strong>
-  <%= image_tag @element.qr_web.url %>
-</p>
-
-<p>
-  <strong>QR Map:</strong>
-  <%= image_tag @element.qr_map.url %>
-</p>
-
-<p>
-  <strong>Tipo:</strong>
-  <%= @element.tipo %>
-</p>
-
-<p>
-  <strong>Dimensione visuale:</strong>
-  <%= @element.dimensione_visuale %>
-</p>
-
-<p>
-  <strong>Link cover:</strong>
-  <%= @element.link_cover %>
-</p>
-
-<p>
-  <strong>Link sponsor small:</strong>
-  <%= @element.link_sponsor_small %>
-</p>
-
-<p>
-  <strong>Link sponsor medium:</strong>
-  <%= @element.link_sponsor_medium %>
-</p>
-
-<p>
-  <strong>Link sponsor big:</strong>
-  <%= @element.link_sponsor_big %>
-</p>
-
-<p>
-  <strong>Link web qr:</strong>
-  <%= @element.link_web_qr %>
-</p>
-
-<p>
-  <strong>Link mappa qr:</strong>
-  <%= @element.link_mappa_qr %>
-</p>
-
-<p>
-  <strong>Latitudine:</strong>
-  <%= @element.latitudine %>
-</p>
-
-<p>
-  <strong>Longitudine:</strong>
-  <%= @element.longitudine %>
-</p>
-
-<p>
-  <strong>Telefono:</strong>
-  <%= @element.telefono %>
-</p>
-
-<p>
-  <strong>Mail:</strong>
-  <%= @element.mail %>
-</p>
-
-<p>
-  <strong>Sito:</strong>
-  <%= @element.sito %>
-</p>
-
-<p>
-  <strong>Lingua default informazioni:</strong>
-  <%= @element.lingua_default_informazioni %>
-</p>
-
-<p>
-  <strong>Lingua default slide:</strong>
-  <%= @element.lingua_default_slide %>
-</p>
-
-<p>
-  <strong>Lingua default coupon:</strong>
-  <%= @element.lingua_default_coupon %>
-</p>
-
-<%= link_to 'Edit', edit_element_path(@element) %> |
-<%= link_to 'Back', elements_path %>
+<div class="row">
+    <div class="col-sm-12">
+        <%= link_to 'Modifica Elemento', edit_element_path(@element), :class => "btn btn-primary" %>
+        <%= link_to 'Modifica Slides', element_slides_path(@element), :class => "btn btn-success" %>
+        <%= link_to 'Elimina Elemento', @element, method: :delete, data: { confirm: 'Are you sure?' }, :class => "btn btn-danger" %>
+        <%= link_to 'Torna all\'elenco degli elementi', elements_path, :class => "btn btn-default" %>
+    </div>
+</div>

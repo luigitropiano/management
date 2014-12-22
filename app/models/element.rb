@@ -4,7 +4,7 @@ class Element
   embeds_many :details
   embeds_many :slides
   embeds_many :coupons
-  field :id_luogo, type: String
+  field :id_elemento, type: String
   field :tipo, type: String
   field :dimensione_visuale, type: String
   field :link_cover, type: String
