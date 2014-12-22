@@ -76,10 +76,10 @@ class SlidesController < ApplicationController
     end
     
     def load_caller
-        if (params[:hotel_id]!= nil)
+        if (params[:hotel_id] != nil)
           @caller = Hotel.find(params[:hotel_id])
           @caller_type = "hotel"
-        elsif (params[:element_id]!=nil)
+        elsif (params[:element_id] != nil)
           @caller = Element.find(params[:element_id])
           @caller_type = "element"
         end
