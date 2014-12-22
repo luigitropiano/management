@@ -1,51 +1,22 @@
 <div id="titolo_hotel" class="row">
-    <div class="col-md-12">
-        <h1>Elenco Bottoni</h1>
+  <div class="col-md-12 hero-feature">
+    <h2 class="sub-header">Elenco Bottoni</h2>
     </div>
 </div>
 
-<%#<table>%>
-  <%#<thead>%>
-    <%#<tr>%>
-      <%#<th>Id bottone</th>%>
-      <%#<th>Tipo</th>%>
-      <%#<th>Link immagine</th>%>
-      <%#<th colspan="3"></th>%>
-    <%#</tr>%>
-  <%#</thead>%>
-<div class="row">
-    <div class="col-sm-12">
-        <% @buttons.each do |button| %>
-            <div class="col-sm-4 hotel-container">
-                <h2><%= button.id_bottone %></h2>
-                    <table class="table table-bordered table-striped">
-                        <tbody>
-                            <tr>
-                                <td><strong>Immagine Bottone </strong></td>
-                                <td><%= image_tag button.image.url %></td>
-                            </tr>  
-                            <tr>
-                                <td><strong>Id bottone</strong></td>
-                                <td><%= button.id_bottone %></td>
-                            </tr>
-                            <tr>
-                                <td><strong>Tipo</strong></td>
-                                <td><%= button.tipo %></td>
-                            </tr>
-                            <tr>
-                                <td><strong>Link immagine</strong></td>
-                                <td><%= button.link_immagine %></td>
-                            </tr>
-                        </tbody>
-                    </table>
-                <p>
-                    <%= link_to 'Mostra', button, :class => "btn btn-default" %>
-                    <%= link_to 'Modifica', edit_button_path(button), :class => "btn btn-primary" %>
-                    <%= link_to 'Elimina', button, method: :delete, data: { confirm: 'Are you sure?' }, :class => "btn btn-danger" %>
-                </p>
-            </div>
+<div class="row text-center">
+  <% @buttons.each do |button| %>
+    <div class="col-md-3 col-sm-6 hero-feature">
+      <div class="img-rounded">
+        <% if button.image? %>
+        <%= link_to image_tag(button.image.url(:cover_dimension), size: "200x100"), button %>
+        <% else %>
+        <%= link_to image_tag("http://placehold.it/200x100&text=Missing"), button %>
         <% end %>
+        <h3><%= button.id_bottone %></h3> 
+      </div>
     </div>
+    <% end %>
 </div>
 
 <br />
