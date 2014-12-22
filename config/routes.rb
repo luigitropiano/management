@@ -1,5 +1,7 @@
 Rails.application.routes.draw do
 
+  resources :languages
+
   resources :hotels do
     resources :slides
     resources :details

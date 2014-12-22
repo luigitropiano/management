@@ -1,0 +1,24 @@
+<p id="notice"><%= notice %></p>
+
+<p>
+  <strong>Lingua:</strong>
+  <%= @language.lingua %>
+</p>
+
+<p>
+  <strong>Numero:</strong>
+  <%= @language.numero %>
+</p>
+
+<p>
+  <strong>Nome:</strong>
+  <%= @language.nome %>
+</p>
+
+<p>
+  <strong>Link bandiera:</strong>
+  <%= @language.link_bandiera %>
+</p>
+
+<%= link_to 'Edit', edit_language_path(@language) %> |
+<%= link_to 'Back', languages_path %>

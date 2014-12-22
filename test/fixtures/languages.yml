@@ -1,0 +1,13 @@
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  lingua: MyString
+  numero: 1
+  nome: MyString
+  link_bandiera: MyString
+
+two:
+  lingua: MyString
+  numero: 1
+  nome: MyString
+  link_bandiera: MyString
