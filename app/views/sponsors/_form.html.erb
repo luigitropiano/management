@@ -17,7 +17,7 @@
   </div>
   <div class="field">
     <%= f.label :dimensione %><br>
-    <%= f.text_field :dimensione %>
+    <%= f.select :dimensione, options_for_select([["Piccolo", "s"], ["Medio", "m"], ["Grande", "g"]]) %>
   </div>
   <div class="field">
     <%= f.label :posizione %><br>
