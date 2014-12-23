@@ -18,13 +18,13 @@
           <p>
           <% case @caller_type %>
           <% when "hotel" %> 
-            <%= link_to 'Show', hotel_slide_path(@caller, slide), :class => "btn btn-default" %>
-            <%= link_to 'Edit', edit_hotel_slide_path(@caller, slide), :class => "btn btn-primary"%>
-            <%= link_to 'Destroy', [@caller, slide], method: :delete, data: { confirm: 'Are you sure?'}, :class => "btn btn-danger"  %>
+            <%= link_to 'Mostra', hotel_slide_path(@caller, slide), :class => "btn btn-default" %>
+            <%= link_to 'Modifica', edit_hotel_slide_path(@caller, slide), :class => "btn btn-primary"%>
+            <%= link_to 'Elimina', [@caller, slide], method: :delete, data: { confirm: 'Are you sure?'}, :class => "btn btn-danger"  %>
           <% when "element" %>
-            <%= link_to 'Show', element_slide_path(@caller, slide), :class => "btn btn-default" %>
-            <%= link_to 'Edit', edit_element_slide_path(@caller, slide), :class => "btn btn-primary" %>
-            <%= link_to 'Destroy', [@caller, slide], method: :delete, data: { confirm: 'Are you sure?' }, :class => "btn btn-danger" %>
+            <%= link_to 'Mostra', element_slide_path(@caller, slide), :class => "btn btn-default" %>
+            <%= link_to 'Modifica', edit_element_slide_path(@caller, slide), :class => "btn btn-primary" %>
+            <%= link_to 'Elimina', [@caller, slide], method: :delete, data: { confirm: 'Are you sure?' }, :class => "btn btn-danger" %>
           <% end %>
           </p>
           <%= slide.numero %>
