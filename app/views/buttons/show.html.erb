@@ -16,7 +16,8 @@
 
                 <tr>
                     <td><strong>Tipo:</strong></td>
-                    <td><%= @button.tipo %></td>
+                    <td><%= "Menu Principale" if @button.tipo = "menu_principale"%></td>
+                    <td><%= "Bottone di Navigazione" if @button.tipo = "bottone_navigazione"%></td>
                 </tr>
 
                 <tr>
