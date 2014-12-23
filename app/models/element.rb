@@ -5,7 +5,7 @@ class Element
   embeds_many :slides
   embeds_many :coupons
   field :id_elemento, type: String
-  field :tipo, type: String
+  field :tipo, type: String 
   field :dimensione_visuale, type: String
   field :link_cover, type: String
   field :link_sponsor_small, type: String

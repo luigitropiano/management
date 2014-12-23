@@ -50,7 +50,7 @@
             </div>
             <div class="field">
               <%= f.label :tipo %><br>
-              <%= f.text_field :tipo %>
+              <%= f.select :tipo, options_for_select([["Luogo", "luogo"], ["Monumento", "monumento"], ["Trasporto", "trasporto"]]) %>
             </div>
             <div class="field">
               <%= f.label :dimensione_visuale %><br>
