@@ -42,9 +42,11 @@
 
 <% case @caller_type %>
 <% when "hotel" %>
-  <%= link_to 'New Slide', new_hotel_slide_path(@caller), :class => "btn btn-success" %>
+  <%= link_to "Nuova Slide", new_hotel_slide_path(@caller), :class => "btn btn-success" %>
+  <%= link_to "Torna all'Hotel", hotel_path(@caller), :class => "btn btn-default" %>
 <% when "element" %>
-  <%= link_to 'New Slide', new_element_slide_path(@caller), :class => "btn btn-success" %>
+  <%= link_to "Nuova Slide", new_element_slide_path(@caller), :class => "btn btn-success" %>
+  <%= link_to "Torna allo Sponsor", element_path(@caller), :class => "btn btn-default" %>
 <% else %>
   <%= puts "I've no idea what to do" %>
 <% end %>
