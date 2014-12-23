@@ -1,6 +1,6 @@
 <div class="row">
   <div class="col-md-12">
-    <h2 class="sub-header"><%= @hotel.id_hotel %></h2>
+    <h2 class="sub-header"><%= "Informazioni " +  @hotel.id_hotel %></h2>
     <p id="notice" class="alert"><%= notice %></p>
   </div>
 </div>
@@ -60,7 +60,8 @@
 
 <div class="row">
   <div class="col-sm-12">
-    <%= link_to 'Modifica Informazioni', edit_hotel_path(@hotel), :class => "btn btn-info" %>
+    <%= link_to 'Modifica Informazioni', edit_hotel_path(@hotel), :class => "btn btn-default" %>
+    <%= link_to 'Modifica Dettagli', hotel_details_path(@hotel), :class => "btn btn-info" %>
     <%= link_to 'Modifica Slides', hotel_slides_path(@hotel), :class => "btn btn-success" %>
     <%= link_to 'Modifica Sponsor', hotel_sponsors_path(@hotel), :class => "btn btn-warning" %>
     <%= link_to 'Modifica Menu', hotel_menus_path(@hotel), :class => "btn btn-primary" %>
