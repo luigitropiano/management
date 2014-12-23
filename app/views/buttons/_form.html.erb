@@ -24,7 +24,7 @@
               </div>
               <div class="field">
                   <%= f.label :tipo %><br>
-                  <%= f.text_field :tipo, :class => "form-control" %>
+                  <%= f.select :tipo, options_for_select([["Menu principale", "menu_principale"], ["Bottone navigazione", "bottone_navigazione"]]) %>
               </div>
               <div class="field">
                   <%= f.label :link_immagine %><br>
