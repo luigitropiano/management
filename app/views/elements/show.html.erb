@@ -55,7 +55,12 @@
               
               <tr>
                 <td><strong>Dimensione visuale:</strong></td>
-                <td><%= @element.dimensione_visuale %></td>
+                <% case @element.dimensione_visuale %>
+                <% when "s" %>
+                <td><%= "Piccolo" %></td>
+                <% when "b" %>
+                <td><%= "Grande" %></td>
+                <% end %>
               </tr>
               
               <tr>

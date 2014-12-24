@@ -54,7 +54,7 @@
             </div>
             <div class="field">
               <%= f.label :dimensione_visuale %><br>
-              <%= f.text_field :dimensione_visuale %>
+              <%= f.select :dimensione_visuale, options_for_select([["Piccolo", "s"], ["Grande", "b"]]) %>
             </div>
             <div class="field">
               <%= f.label :link_cover %><br>
