@@ -1,4 +1,23 @@
-<h1>Listing details</h1>
+<div class="row">
+    <div class="col-md-12 hero-feature">
+      <h2 
+        class="sub-header">Dettagli
+        <% case @caller_type %>
+        <% when "hotel" %>
+          <%= link_to "Torna all'Hotel", hotel_path(@caller), :class => "btn btn-default pull-right" %>
+          <%= link_to 'Aggiungi lingua Dettagli', new_hotel_detail_path, :class => "btn btn-success pull-right" %>
+        <% when "button" %>
+          <%= link_to "Torna Indietro", button_path(@caller), :class => "btn btn-default pull-right" %>
+          <%= link_to 'Aggiungi lingua Dettagli', new_button_detail_path, :class => "btn btn-success pull-right" %>
+        <% when "element" %>
+          <%= link_to "Torna allo Sponsor", element_path(@caller), :class => "btn btn-default pull-right" %>
+          <%= link_to 'Aggiungi lingua Dettagli', new_element_detail_path, :class => "btn btn-success pull-right" %>
+        <% else %>
+          <%= puts "I've no idea what to do" %>
+        <% end %>
+      </h2>
+    </div>
+</div>
 
 <table>
   <thead>
@@ -41,13 +60,3 @@
 
 <br>
 
-<% case @caller_type %>
-<% when "hotel" %>
-  <%= link_to 'New Detail', new_hotel_detail_path(@caller) %>
-<% when "button" %>
-  <%= link_to 'New Detail', new_button_detail_path(@caller) %>
-<% when "element" %>
-  <%= link_to 'New Detail', new_element_detail_path(@caller) %>
-<% else %>
-  <%= puts "I've no idea what to do" %>
-<% end %>

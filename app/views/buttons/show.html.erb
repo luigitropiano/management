@@ -36,6 +36,7 @@
 <div class="row">
   <div class="col-sm-12">
     <%= link_to 'Modifica', edit_button_path(@button), :class => "btn btn-primary" %>
+    <%= link_to 'Modifica Dettagli', button_details_path(@button), :class => "btn btn-info" %>
     <%= link_to 'Elimina Hotel', @button, method: :delete, data: { confirm: 'Are you sure?' }, :class => "btn btn-danger" %>
     <%= link_to 'Torna all\'elenco dei bottoni', buttons_path, :class => "btn btn-default" %>
   </div>
