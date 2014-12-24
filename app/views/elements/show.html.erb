@@ -1,6 +1,10 @@
 <div class="row">
   <div class="col-md-12">
-    <h2 class="sub-header"><%= @element.id_elemento %></h2>
+    <h2 
+      class="sub-header"><%= @element.id_elemento %>
+      <%= link_to 'Elimina Elemento', @element, method: :delete, data: { confirm: 'Are you sure?' }, :class => "btn btn-danger pull-right" %>
+      <%= link_to 'Torna all\'elenco degli elementi', elements_path, :class => "btn btn-default pull-right" %>
+    </h2>
     <p id="notice" class="alert"><%= notice %></p>
   </div>
 </div>
@@ -130,10 +134,8 @@
 
 <div class="row">
     <div class="col-sm-12">
-        <%= link_to 'Modifica Elemento', edit_element_path(@element), :class => "btn btn-primary" %>
-        <%= link_to 'Modifica Slides', element_slides_path(@element), :class => "btn btn-success" %>
+        <%= link_to 'Modifica Elemento', edit_element_path(@element), :class => "btn btn-default" %>
         <%= link_to 'Modifica Dettagli', element_details_path(@element), :class => "btn btn-info" %>
-        <%= link_to 'Elimina Elemento', @element, method: :delete, data: { confirm: 'Are you sure?' }, :class => "btn btn-danger" %>
-        <%= link_to 'Torna all\'elenco degli elementi', elements_path, :class => "btn btn-default" %>
+        <%= link_to 'Modifica Slides', element_slides_path(@element), :class => "btn btn-success" %>
     </div>
 </div>
