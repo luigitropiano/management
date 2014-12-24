@@ -1,6 +1,9 @@
 <div class="row">
     <div class="col-md-12 hero-feature">
-        <h2 class="sub-header">Elenco Hotel</h2>
+      <h2 
+        class="sub-header">Elenco Hotel
+        <%= link_to 'Aggiungi un nuovo hotel', new_hotel_path, :class => "btn btn-success pull-right" %>
+      </h2>
     </div>
 </div>
 
@@ -20,5 +23,3 @@
 </div>
 
 <br>
-
-<p><%= link_to 'Aggiungi un nuovo hotel', new_hotel_path, :class => "btn btn-success" %></p>
