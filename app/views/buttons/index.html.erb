@@ -11,8 +11,8 @@
   <% @buttons.each do |button| %>
     <div class="col-md-3 col-sm-6 hero-feature">
       <div class="img-rounded">
-        <% if button.image? %>
-        <%= link_to image_tag(button.image.url(:cover_dimension), size: "200x100"), button %>
+        <% if button.immagine? %>
+        <%= link_to image_tag(button.immagine.url, size: "200x100"), button %>
         <% else %>
         <%= link_to image_tag("http://placehold.it/200x100&text=Missing"), button %>
         <% end %>
