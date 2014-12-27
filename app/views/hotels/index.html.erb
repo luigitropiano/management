@@ -11,8 +11,8 @@
   <% @hotels.each do |hotel| %>
     <div class="col-md-3 col-sm-6 hero-feature">
       <div class="img-rounded">
-        <% if hotel.image? %>
-        <%= link_to image_tag(hotel.image.url(:cover_dimension), size: "200x100"), hotel %>
+        <% if hotel.cover? %>
+        <%= link_to image_tag(hotel.cover.url(:cover_dimension), size: "200x100"), hotel %>
         <% else %>
         <%= link_to image_tag("http://placehold.it/200x100&text=Missing"), hotel %>
         <% end %>

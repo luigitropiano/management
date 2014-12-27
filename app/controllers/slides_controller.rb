@@ -72,7 +72,7 @@ class SlidesController < ApplicationController
     
     # Never trust parameters from the scary internet, only allow the white list through.
     def slide_params
-      params.require(:slide).permit(:numero,:lingua,:link_slide,:image)
+      params.require(:slide).permit(:numero,:lingua,:link_slide,:slide)
     end
     
     def load_caller
