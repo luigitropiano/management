@@ -17,43 +17,52 @@
 </div>
 
 
-<div class="row text-center">
-  <% @slides.each do |slide| %>
-  <div class="col-md-3 col-sm-6 hero-feature">
-    <div class="thumbnail">
+<% Language.each do |lang| %>
+  <div class="row">
+  <%= lang.lingua %>
 
-      <% case @caller_type %>
-      <% when "hotel" %> 
-        <% if slide.image? %>
-          <%= link_to image_tag(slide.image.url(:original), size: "800x500"), hotel_slide_path(@caller, slide) %>
-        <% else %>
-          <%= link_to image_tag("http://placehold.it/800x500&text=Slide"),hotel_slide_path(@caller, slide) %>
+        <% @slides.each do |slide| %>
+          <% if lang.lingua == slide.lingua %>
+            <div class="row text-center">
+              <div class="col-md-3 col-sm-6 hero-feature">
+                <div class="thumbnail">
+            
+                  <% case @caller_type %>
+                  <% when "hotel" %> 
+                    <% if slide.image? %>
+                      <%= link_to image_tag(slide.image.url(:original), size: "800x500"), hotel_slide_path(@caller, slide) %>
+                    <% else %>
+                      <%= link_to image_tag("http://placehold.it/800x500&text=Slide"),hotel_slide_path(@caller, slide) %>
+                    <% end %>
+                      <div class="caption">
+                        <p>
+                          <%= link_to 'Modifica', edit_hotel_slide_path(@caller, slide), :class => "btn btn-primary"%>
+                          <%= link_to 'Elimina', [@caller, slide], method: :delete, data: { confirm: 'Are you sure?'}, :class => "btn btn-danger"  %>
+                        </p>
+                      </div>
+                  <% when "element" %>
+                    <% if slide.image? %>
+                      <%= link_to image_tag(slide.image.url(:original), size: "800x500"), element_slide_path(@caller, slide) %>
+                    <% else %>
+                      <%= link_to image_tag("http://placehold.it/800x500&text=Slide"), element_slide_path(@caller, slide) %>
+                    <% end %>
+                    <div class="caption">
+                      <p>
+                        <%= link_to 'Modifica', edit_element_slide_path(@caller, slide), :class => "btn btn-primary" %>
+                        <%= link_to 'Elimina', [@caller, slide], method: :delete, data: { confirm: 'Are you sure?' }, :class => "btn btn-danger" %>
+                      </p>
+                    </div>
+                  <% end %>
+            
+                      <%= slide.numero %>
+                      <%= slide.lingua %>
+                      <%= slide.link_slide %>
+            
+                </div>
+              </div>
+            </div>
+          <% end %>
         <% end %>
-          <div class="caption">
-            <p>
-              <%= link_to 'Modifica', edit_hotel_slide_path(@caller, slide), :class => "btn btn-primary"%>
-              <%= link_to 'Elimina', [@caller, slide], method: :delete, data: { confirm: 'Are you sure?'}, :class => "btn btn-danger"  %>
-            </p>
-          </div>
-      <% when "element" %>
-        <% if slide.image? %>
-          <%= link_to image_tag(slide.image.url(:original), size: "800x500"), element_slide_path(@caller, slide) %>
-        <% else %>
-          <%= link_to image_tag("http://placehold.it/800x500&text=Slide"), element_slide_path(@caller, slide) %>
-        <% end %>
-        <div class="caption">
-          <p>
-            <%= link_to 'Modifica', edit_element_slide_path(@caller, slide), :class => "btn btn-primary" %>
-            <%= link_to 'Elimina', [@caller, slide], method: :delete, data: { confirm: 'Are you sure?' }, :class => "btn btn-danger" %>
-          </p>
-        </div>
-      <% end %>
 
-          <%= slide.numero %>
-          <%= slide.lingua %>
-          <%= slide.link_slide %>
-
-    </div>
   </div>
-  <% end %>
-</div>
+<% end %>
