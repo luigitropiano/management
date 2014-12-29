@@ -20,7 +20,7 @@
   </div>
   <div class="field">
     <%= f.label :lingua %><br>
-    <%= f.select :lingua, options_for_select([Language.all, Language.all]) %>
+    <%= f.select :lingua, options_from_collection_for_select(Language.all, :lingua, :lingua) %>
   </div>
   <div class="field">
     <%= f.label :link_slide %><br>
