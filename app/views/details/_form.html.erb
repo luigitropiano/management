@@ -13,7 +13,7 @@
 
   <div class="field">
     <%= f.label :lingua %><br>
-    <%= f.text_field :lingua %>
+    <%= f.select :lingua, options_from_collection_for_select(Language.all, :lingua, :lingua) %>
   </div>
   <div class="field">
     <%= f.label :nome %><br>

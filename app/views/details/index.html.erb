@@ -19,26 +19,36 @@
     </div>
 </div>
 
-<table>
-  <thead>
-    <tr>
-      <th>Lingua</th>
-      <th>Nome</th>
-      <th>Indirizzo</th>
-      <th>Orari</th>
-      <th>Descrizione</th>
-      <th colspan="3"></th>
-    </tr>
-  </thead>
 
-  <tbody>
-    <% @details.each do |detail| %>
-      <tr>
-        <td><%= detail.lingua %></td>
-        <td><%= detail.nome %></td>
-        <td><%= detail.indirizzo %></td>
-        <td><%= detail.orari %></td>
-        <td><%= detail.descrizione %></td>
+<% Language.each do |lang| %>
+  <div class="row">
+    <h4><%= lang.lingua.capitalize %></h4>
+  
+  
+  <% @details.each do |detail| %>
+    <div class="row text-center">
+      <% if lang.lingua == detail.lingua %>
+
+
+        <div class="col-md-3 col-sm-6 hero-feature">
+          <h4>Lingua</h4>
+          <br>
+          <%= detail.lingua %>
+          <%= detail.nome %>
+        </div>
+        <div class="col-md-3 col-sm-6 hero-feature">
+          <h4>Indirizzo e Orari</h4>
+          <br>
+          <%= detail.indirizzo %>
+          <br>
+          <%= detail.orari %>
+        </div>
+        <div class="col-md-3 col-sm-6 hero-feature">
+          <h4>Descrizione</h4>
+          <br>
+          <%= detail.descrizione %>
+        </div>
+
         <% case @caller_type %>
         <% when "hotel" %> 
           <td><%= link_to 'Show', hotel_detail_path(@caller, detail) %></td>
@@ -53,10 +63,11 @@
           <td><%= link_to 'Edit', edit_element_detail_path(@caller, detail) %></td>
           <td><%= link_to 'Destroy', [@caller, detail], method: :delete, data: { confirm: 'Are you sure?' } %></td>
         <% end %>
-      </tr>
-    <% end %>
-  </tbody>
-</table>
 
-<br>
 
+      <% end %>
+    </div>
+  <% end %>
+
+  </div>
+<% end %>
