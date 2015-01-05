@@ -35,6 +35,9 @@ class HotelsController < ApplicationController
         format.json { render json: @hotel.errors, status: :unprocessable_entity }
       end
     end
+
+    # Export the json file after the hotel creation
+    `mongoexport --jsonArray --db navigatoria --collection hotels --out public/json/hotel.json`
   end
 
   # PATCH/PUT /hotels/1
@@ -49,6 +52,9 @@ class HotelsController < ApplicationController
         format.json { render json: @hotel.errors, status: :unprocessable_entity }
       end
     end
+
+    # Export the json file after the hotel update
+    `mongoexport --jsonArray --db navigatoria --collection hotels --out public/json/hotel.json`
   end
 
   # DELETE /hotels/1
@@ -59,6 +65,9 @@ class HotelsController < ApplicationController
       format.html { redirect_to hotels_url, notice: 'Hotel was successfully destroyed.' }
       format.json { head :no_content }
     end
+
+    # Export the json file after the hotel deletion
+    `mongoexport --jsonArray --db navigatoria --collection hotels --out public/json/hotel.json`
   end
 
   private

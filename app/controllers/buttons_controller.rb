@@ -35,6 +35,9 @@ class ButtonsController < ApplicationController
         format.json { render json: @button.errors, status: :unprocessable_entity }
       end
     end
+
+    # Export the json file after the button creation
+    `mongoexport --jsonArray --db navigatoria --collection buttons --out public/json/buttons.json`
   end
 
   # PATCH/PUT /buttons/1
@@ -49,6 +52,9 @@ class ButtonsController < ApplicationController
         format.json { render json: @button.errors, status: :unprocessable_entity }
       end
     end
+
+    # Export the json file after the button update
+    `mongoexport --jsonArray --db navigatoria --collection buttons --out public/json/buttons.json`
   end
 
   # DELETE /buttons/1
@@ -59,6 +65,9 @@ class ButtonsController < ApplicationController
       format.html { redirect_to buttons_url, notice: 'button was successfully destroyed.' }
       format.json { head :no_content }
     end
+
+    # Export the json file after the button deletion
+    `mongoexport --jsonArray --db navigatoria --collection buttons --out public/json/buttons.json`
   end
 
   private
