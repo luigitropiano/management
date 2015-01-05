@@ -21,9 +21,9 @@
   <div class="row">
   <%= lang.lingua %>
 
+  <div class="row text-center">
   <% @slides.each do |slide| %> 
     <% if lang.lingua == slide.lingua %>
-      <div class="row text-center">
         <div class="col-md-3 col-sm-6 hero-feature">
           <div class="thumbnail">
   
@@ -52,17 +52,17 @@
                   <%= link_to 'Elimina', [@caller, slide], method: :delete, data: { confirm: 'Are you sure?'}, :class => "btn btn-danger"  %>
                 </p>
               </div>
+          <% end %>
   
               <%= slide.numero %>
               <%= slide.lingua %>
               <%= slide.link_slide %>
-          <% end %>
   
           </div>
         </div>
-      </div>
     <% end %>
   <% end %>
+  </div>
 
   </div>
 <% end %>
