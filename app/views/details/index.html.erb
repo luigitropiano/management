@@ -4,14 +4,14 @@
         class="sub-header">Dettagli
         <% case @caller_type %>
         <% when "hotel" %>
-          <%= link_to "Torna all'Hotel", hotel_path(@caller), :class => "btn btn-default pull-right" %>
           <%= link_to 'Aggiungi lingua Dettagli', new_hotel_detail_path, :class => "btn btn-success pull-right" %>
+          <%= link_to "Torna all'Hotel", hotel_path(@caller), :class => "btn btn-default pull-right" %>
         <% when "button" %>
-          <%= link_to "Torna Indietro", button_path(@caller), :class => "btn btn-default pull-right" %>
           <%= link_to 'Aggiungi lingua Dettagli', new_button_detail_path, :class => "btn btn-success pull-right" %>
+          <%= link_to "Torna Indietro", button_path(@caller), :class => "btn btn-default pull-right" %>
         <% when "element" %>
-          <%= link_to "Torna allo Sponsor", element_path(@caller), :class => "btn btn-default pull-right" %>
           <%= link_to 'Aggiungi lingua Dettagli', new_element_detail_path, :class => "btn btn-success pull-right" %>
+          <%= link_to "Torna allo Sponsor", element_path(@caller), :class => "btn btn-default pull-right" %>
         <% else %>
           <%= puts "I've no idea what to do" %>
         <% end %>
@@ -19,44 +19,51 @@
     </div>
 </div>
 
-<table>
-  <thead>
-    <tr>
-      <th>Lingua</th>
-      <th>Nome</th>
-      <th>Indirizzo</th>
-      <th>Orari</th>
-      <th>Descrizione</th>
-      <th colspan="3"></th>
-    </tr>
-  </thead>
+<% Language.each do |lang| %>
+  <div class="row">
+    <h4>
+      <%= image_tag(lang.bandiera.url) %>
+      <%= lang.nome %>
 
-  <tbody>
-    <% @details.each do |detail| %>
-      <tr>
-        <td><%= detail.lingua %></td>
-        <td><%= detail.nome %></td>
-        <td><%= detail.indirizzo %></td>
-        <td><%= detail.orari %></td>
-        <td><%= detail.descrizione %></td>
+    </h4>
+  
+  
+  <% @details.each do |detail| %>
+    <div class="row text-center">
+      <% if lang.lingua == detail.lingua %>
+      
+
+        <div class="col-md-3 col-sm-6 hero-feature">
+          <h4>Nome</h4>
+          <%= detail.nome %>
+        </div>
+        <div class="col-md-3 col-sm-6 hero-feature">
+          <h4>Indirizzo e Orari</h4>
+          <%= detail.indirizzo %>
+          <br>
+          <%= detail.orari %>
+        </div>
+        <div class="col-md-3 col-sm-6 hero-feature">
+          <h4>Descrizione</h4>
+          <%= detail.descrizione %>
+        </div>
+
         <% case @caller_type %>
         <% when "hotel" %> 
-          <td><%= link_to 'Show', hotel_detail_path(@caller, detail) %></td>
-          <td><%= link_to 'Edit', edit_hotel_detail_path(@caller, detail) %></td>
-          <td><%= link_to 'Destroy', [@caller, detail], method: :delete, data: { confirm: 'Are you sure?' } %></td>
+          <%= link_to 'Modifica', edit_hotel_detail_path(@caller, detail), :class => "btn btn-primary pull-right" %>
+          <%= link_to 'Mostra', hotel_detail_path(@caller, detail), :class => "btn btn-default pull-right" %>
         <% when "button" %>
-          <td><%= link_to 'Show', button_detail_path(@caller, detail) %></td>
-          <td><%= link_to 'Edit', edit_button_detail_path(@caller, detail) %></td>
-          <td><%= link_to 'Destroy', [@caller, detail], method: :delete, data: { confirm: 'Are you sure?' } %></td>
+          <%= link_to 'Modifica', edit_button_detail_path(@caller, detail), :class => "btn btn-primary pull-right" %>
+          <%= link_to 'Mostra', button_detail_path(@caller, detail), :class => "btn btn-default pull-right" %>
         <% when "element" %>
-          <td><%= link_to 'Show', element_detail_path(@caller, detail) %></td>
-          <td><%= link_to 'Edit', edit_element_detail_path(@caller, detail) %></td>
-          <td><%= link_to 'Destroy', [@caller, detail], method: :delete, data: { confirm: 'Are you sure?' } %></td>
+          <%= link_to 'Modifica', edit_element_detail_path(@caller, detail), :class => "btn btn-primary pull-right" %>
+          <%= link_to 'Mostra', element_detail_path(@caller, detail), :class => "btn btn-default pull-right" %>
         <% end %>
-      </tr>
-    <% end %>
-  </tbody>
-</table>
 
-<br>
 
+      <% end %>
+    </div>
+  <% end %>
+
+  </div>
+<% end %>

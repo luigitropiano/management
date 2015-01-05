@@ -1,5 +1,5 @@
 <div class="row">
-    <div class="col-md-12 hero-feature">
+    <div class="col-md-12">
       <h2 
         class="sub-header">Elementi
         <%= link_to 'Aggiungi nuovo Elemento', new_element_path, :class => "btn btn-success pull-right"%>
@@ -7,19 +7,57 @@
     </div>
 </div>
 
+
+<h3>Luoghi</h3>
 <div class="row text-center">
-  <% @elements.each do |element| %>
-    <div class="col-md-3 col-sm-6 hero-feature">
+    <% @elements.each do |element| %>
+      <% if element.tipo == "luogo" %>
+        <div class="col-md-3 col-sm-6 hero-feature">
       <div class="img-rounded">
         <% if element.cover? %>
         <%= link_to image_tag(element.cover.url, size: "200x100"), element %>
         <% else %>
         <%= link_to image_tag("http://placehold.it/200x100&text=Missing"), element %>
         <% end %>
-        <h3><%= element.id_elemento %></h3> 
+        <h4><%= element.id_elemento %></h4> 
       </div>
     </div>
     <% end %>
+    <% end %>
 </div>
-<br>
-<p></p>
+
+<h3>Monumenti</h3>
+<div class="row text-center">
+    <% @elements.each do |element| %>
+      <% if element.tipo == "monumento" %>
+        <div class="col-md-3 col-sm-6 hero-feature">
+      <div class="img-rounded">
+        <% if element.cover? %>
+        <%= link_to image_tag(element.cover.url, size: "200x100"), element %>
+        <% else %>
+        <%= link_to image_tag("http://placehold.it/200x100&text=Missing"), element %>
+        <% end %>
+        <h4><%= element.id_elemento %></h4> 
+      </div>
+    </div>
+    <% end %>
+    <% end %>
+</div>
+
+<h3>Trasporti</h3>
+<div class="row text-center">
+    <% @elements.each do |element| %>
+      <% if element.tipo == "trasporto" %>
+        <div class="col-md-3 col-sm-6 hero-feature">
+      <div class="img-rounded">
+        <% if element.cover? %>
+        <%= link_to image_tag(element.cover.url, size: "200x100"), element %>
+        <% else %>
+        <%= link_to image_tag("http://placehold.it/200x100&text=Missing"), element %>
+        <% end %>
+        <h4><%= element.id_elemento %></h4> 
+      </div>
+    </div>
+    <% end %>
+    <% end %>
+</div>
