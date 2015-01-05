@@ -1,68 +1,23 @@
-<div id="titolo_hotel" class="row">
-    <div class="col-md-12">
-        <h1>Elenco Hotel</h1>
-    </div>
-</div>
-
 <div class="row">
-    <div class="col-sm-12">
-        <% @hotels.each do |hotel| %>
-            <div class="col-sm-4 hotel-container">
-                <h2><%= hotel.id_hotel %></h2>
-                <table class="table table-bordered table-striped">
-                    <tbody>
-                        <tr>
-                            <td><strong>Nome Hotel</strong></td>
-                            <td><%= hotel.id_hotel %></td>
-                        </tr>
-                        <tr>
-                            <td><strong>Codice Tema</strong></td>
-                            <td><%= hotel.codice_tema %></td>
-                        </tr>
-                        <tr>
-                            <td><strong>Link Cover</strong></td>
-                            <td><%= hotel.link_cover %></td>
-                        </tr>
-                        <tr>
-                            <td><strong>Latitudine</strong></td>
-                            <td><%= hotel.latitudine %></td>
-                        </tr>
-                        <tr>
-                            <td><strong>Longitudine</strong></td>
-                            <td><%= hotel.longitudine %></td>
-                        </tr>
-                        <tr>
-                            <td><strong>Telefono</strong></td>
-                            <td><%= hotel.telefono %></td>
-                        </tr>
-                        <tr>
-                            <td><strong>Mail</strong></td>
-                            <td><%= hotel.mail %></td>
-                        </tr>
-                        <tr>
-                            <td><strong>Sito Web</strong></td>
-                            <td><%= hotel.sito %></td>
-                        </tr>
-                        <tr>
-                            <td><strong>Lingua default informazioni</strong></td>
-                            <td><%= hotel.lingua_default_informazioni %></td>
-                        </tr>
-                        <tr>
-                            <td><strong>Lingua default slide</strong></td>
-                            <td><%= hotel.lingua_default_slide %></td>
-                        </tr>
-                    </tbody>
-                </table>
-            <p>
-                <%= link_to 'Mostra', hotel, :class => "btn btn-default" %>
-                <%= link_to 'Modifica', edit_hotel_path(hotel), :class => "btn btn-primary" %>
-                <%= link_to 'Elimina', hotel, method: :delete, data: { confirm: 'Are you sure?' }, :class => "btn btn-danger" %>
-            </p>
-            </div>    
-        <% end %>
+    <div class="col-md-12 hero-feature">
+      <h2 
+        class="sub-header">Elenco Hotel
+        <%= link_to 'Aggiungi nuovo Hotel', new_hotel_path, :class => "btn btn-success pull-right" %>
+      </h2>
     </div>
 </div>
 
-<br>
-
-<p><%= link_to 'Aggiungi un nuovo hotel', new_hotel_path, :class => "btn btn-success" %></p>
+<div class="row text-center">
+  <% @hotels.each do |hotel| %>
+    <div class="col-md-3 col-sm-6 hero-feature">
+      <div class="img-rounded">
+        <% if hotel.cover? %>
+        <%= link_to image_tag(hotel.cover.url, size: "200x100"), hotel %>
+        <% else %>
+        <%= link_to image_tag("http://placehold.it/200x100&text=Missing"), hotel %>
+        <% end %>
+        <h3><%= hotel.id_hotel %></h3> 
+      </div>
+    </div>
+    <% end %>
+</div>

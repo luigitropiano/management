@@ -22,5 +22,8 @@
 
 #ignore db
 /db/navigatoria.*
+
 # Ignore vim .swp
 *.swp
+# Ignore uploaded images
+/public/system/

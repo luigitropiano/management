@@ -4,11 +4,11 @@
 
 <% case @caller_type %>
 <% when "hotel" %>
-  <%= link_to 'Show', hotel_slide_path(@caller, @slide) %> |
-  <%= link_to 'Back', hotel_slides_path(@caller) %>
+  <%#= link_to "Mostra un'anteprima", hotel_slide_path(@caller, @slide), :class => "btn btn-default" %>
+  <%= link_to 'Torna indietro senza salvare', hotel_slides_path(@caller), :class => "btn btn-warning" %>
 <% when "element" %>
-  <%= link_to 'Show', element_slide_path(@caller, @slide) %> |
-  <%= link_to 'Back', element_slides_path(@caller) %>
+  <%#= link_to "Mostra un'anteprima", element_slide_path(@caller, @slide), :class => "btn btn-default" %>
+  <%= link_to 'Torna indietro senza salvare', element_slides_path(@caller), :class => "btn btn-warning" %>
 <% else %>
   <%= puts "I've no idea what to do" %>
 <% end %>

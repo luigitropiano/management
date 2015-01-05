@@ -26,7 +26,9 @@ class SlidesController < ApplicationController
   # POST /slides.json
   def create
     @slide = @caller.slides.build(slide_params)
-
+    @estensione_slide= File.extname(@slide.slide_file_name)
+    @slide.link_slide= "img/" + @slide.slide_fingerprint + @estensione_slide
+ 
     respond_to do |format|
       if @slide.save
         format.html { redirect_to [@caller, @slide], notice: 'Slide was successfully created.' }
@@ -72,14 +74,14 @@ class SlidesController < ApplicationController
     
     # Never trust parameters from the scary internet, only allow the white list through.
     def slide_params
-      params.require(:slide).permit(:numero,:lingua,:link_slide)
+      params.require(:slide).permit(:numero,:lingua,:link_slide,:slide)
     end
     
     def load_caller
-        if (params[:caller_id]!= nil)
-          @caller = Hotel.find(params[:caller_id])
-          @caller_type = "caller"
-        elsif (params[:element_id]!=nil)
+        if (params[:hotel_id] != nil)
+          @caller = Hotel.find(params[:hotel_id])
+          @caller_type = "hotel"
+        elsif (params[:element_id] != nil)
           @caller = Element.find(params[:element_id])
           @caller_type = "element"
         end

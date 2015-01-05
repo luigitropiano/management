@@ -25,7 +25,9 @@ class ButtonsController < ApplicationController
   # POST /buttons.json
   def create
     @button = Button.new(button_params)
-
+    @estensione_immagine = File.extname(@button.immagine_file_name)
+    @hotel.link_immagine= "img/" + @button.immagine_fingerprint + @estensione_immagine
+ 
     respond_to do |format|
       if @button.save
         format.html { redirect_to @button, notice: 'button was successfully created.' }
@@ -35,6 +37,9 @@ class ButtonsController < ApplicationController
         format.json { render json: @button.errors, status: :unprocessable_entity }
       end
     end
+
+    # Export the json file after the button creation
+    `mongoexport --jsonArray --db navigatoria --collection buttons --out public/json/buttons.json`
   end
 
   # PATCH/PUT /buttons/1
@@ -49,6 +54,9 @@ class ButtonsController < ApplicationController
         format.json { render json: @button.errors, status: :unprocessable_entity }
       end
     end
+
+    # Export the json file after the button update
+    `mongoexport --jsonArray --db navigatoria --collection buttons --out public/json/buttons.json`
   end
 
   # DELETE /buttons/1
@@ -59,6 +67,9 @@ class ButtonsController < ApplicationController
       format.html { redirect_to buttons_url, notice: 'button was successfully destroyed.' }
       format.json { head :no_content }
     end
+
+    # Export the json file after the button deletion
+    `mongoexport --jsonArray --db navigatoria --collection buttons --out public/json/buttons.json`
   end
 
   private
@@ -69,6 +80,6 @@ class ButtonsController < ApplicationController
 
     # Never trust parameters from the scary internet, only allow the white list through.
     def button_params
-      params.require(:button).permit(:id_bottone, :tipo, :link_immagine)
+      params.require(:button).permit(:id_bottone, :tipo, :link_immagine, :immagine)
     end
 end

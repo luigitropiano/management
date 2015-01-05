@@ -1,57 +1,25 @@
-<h1>Listing elements</h1>
+<div class="row">
+    <div class="col-md-12 hero-feature">
+      <h2 
+        class="sub-header">Elementi
+        <%= link_to 'Aggiungi nuovo Elemento', new_element_path, :class => "btn btn-success pull-right"%>
+      </h2>
+    </div>
+</div>
 
-<table>
-  <thead>
-    <tr>
-      <th>Id luogo</th>
-      <th>Tipo</th>
-      <th>Dimensione visuale</th>
-      <th>Link cover</th>
-      <th>Link sponsor small</th>
-      <th>Link sponsor medium</th>
-      <th>Link sponsor big</th>
-      <th>Link web qr</th>
-      <th>Link mappa qr</th>
-      <th>Latitudine</th>
-      <th>Longitudine</th>
-      <th>Telefono</th>
-      <th>Mail</th>
-      <th>Sito</th>
-      <th>Lingua default informazioni</th>
-      <th>Lingua default slide</th>
-      <th>Lingua default coupon</th>
-      <th colspan="3"></th>
-    </tr>
-  </thead>
-
-  <tbody>
-    <% @elements.each do |element| %>
-      <tr>
-        <td><%= element.id_luogo %></td>
-        <td><%= element.tipo %></td>
-        <td><%= element.dimensione_visuale %></td>
-        <td><%= element.link_cover %></td>
-        <td><%= element.link_sponsor_small %></td>
-        <td><%= element.link_sponsor_medium %></td>
-        <td><%= element.link_sponsor_big %></td>
-        <td><%= element.link_web_qr %></td>
-        <td><%= element.link_mappa_qr %></td>
-        <td><%= element.latitudine %></td>
-        <td><%= element.longitudine %></td>
-        <td><%= element.telefono %></td>
-        <td><%= element.mail %></td>
-        <td><%= element.sito %></td>
-        <td><%= element.lingua_default_informazioni %></td>
-        <td><%= element.lingua_default_slide %></td>
-        <td><%= element.lingua_default_coupon %></td>
-        <td><%= link_to 'Show', element %></td>
-        <td><%= link_to 'Edit', edit_element_path(element) %></td>
-        <td><%= link_to 'Destroy', element, method: :delete, data: { confirm: 'Are you sure?' } %></td>
-      </tr>
+<div class="row text-center">
+  <% @elements.each do |element| %>
+    <div class="col-md-3 col-sm-6 hero-feature">
+      <div class="img-rounded">
+        <% if element.cover? %>
+        <%= link_to image_tag(element.cover.url, size: "200x100"), element %>
+        <% else %>
+        <%= link_to image_tag("http://placehold.it/200x100&text=Missing"), element %>
+        <% end %>
+        <h3><%= element.id_elemento %></h3> 
+      </div>
+    </div>
     <% end %>
-  </tbody>
-</table>
-
+</div>
 <br>
-
-<%= link_to 'New Element', new_element_path %>
+<p></p>

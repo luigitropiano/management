@@ -14,7 +14,16 @@
     <% @sponsors.each do |sponsor| %>
       <tr>
         <td><%= sponsor.id_luogo %></td>
-        <td><%= sponsor.dimensione %></td>
+        <td>  
+          <% case sponsor.dimensione %>
+          <% when "s"%>
+            <%= "Piccolo" %>
+          <% when "m" %>
+            <%= "Medio" %>
+          <% when "b" %>
+            <%= "Grande" %>
+          <% end %> 
+        </td> 
         <td><%= sponsor.posizione %></td>
         <td><%= link_to 'Show', hotel_sponsor_path(@hotel, sponsor) %></td>
         <td><%= link_to 'Edit', edit_hotel_sponsor_path(@hotel, sponsor) %></td>

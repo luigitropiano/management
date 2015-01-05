@@ -7,7 +7,14 @@
 
 <p>
   <strong>Dimensione:</strong>
-  <%= @sponsor.dimensione %>
+  <% case @sponsor.dimensione %>
+  <% when "s"%>
+    <%= "Piccolo" %>
+  <% when "m" %>
+    <%= "Medio" %>
+  <% when "b" %>
+    <%= "Grande" %>
+  <% end %>
 </p>
 
 <p>

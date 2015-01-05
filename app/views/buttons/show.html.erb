@@ -1,10 +1,22 @@
-<h1>Bottone <%= @button.id_bottone %></h1>
-<p id="notice" class="alert"><%= notice %></p>
+<div class="row">
+  <div class="col-md-12">
+    <h2 
+     class="sub-header">Bottone <%= @button.id_bottone %> 
+    <%= link_to 'Elimina Bottone', @button, method: :delete, data: { confirm: 'Are you sure?' }, :class => "btn btn-danger pull-right" %>
+    <%= link_to 'Torna all\'elenco dei bottoni', buttons_path, :class => "btn btn-default pull-right" %>
+    </h2>
+    <p id="notice" class="alert"><%= notice %></p>
+  </div>
+</div>
 
 <div class="row">
-    <div class="col-sm-4">
+    <div class="col-sm-6">
         <table class="table table-bordered table-striped">
             <tbody>
+                <tr>
+                    <td><strong>Immagine Cover Hotel</strong></td>
+                    <td><%= image_tag @button.immagine.url %></td>
+                </tr>
                 <tr>
                     <td><strong>Id bottone:</strong></td>
                     <td><%= @button.id_bottone %></td>
@@ -12,7 +24,12 @@
 
                 <tr>
                     <td><strong>Tipo:</strong></td>
-                    <td><%= @button.tipo %></td>
+                    <% case @button.tipo %>
+                    <% when "menu_principale" %>
+                      <td><%= "Menu Principale" %></td>
+                    <% when "buttone_navigazione" %>
+                      <td><%= "Bottone di Navigazione" %></td>
+                    <% end %>
                 </tr>
 
                 <tr>
@@ -24,7 +41,9 @@
     </div>
 </div>
 
-<div>
-<%= link_to 'Modifica', edit_button_path(@button), :class => "btn btn-primary" %>
-<%= link_to 'Torna all\'elenco dei bottoni', buttons_path, :class => "btn btn-default" %>
+<div class="row">
+  <div class="col-sm-12">
+    <%= link_to 'Modifica', edit_button_path(@button), :class => "btn btn-default" %>
+    <%= link_to 'Modifica Dettagli', button_details_path(@button), :class => "btn btn-info" %>
+  </div>
 </div>

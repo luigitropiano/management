@@ -10,10 +10,13 @@
       </ul>
     </div>
   <% end %>
-
+  <div class="field">
+    <%= f.label :slide %><br>
+    <%= f.file_field :slide %>
+  </div>
   <div class="field">
     <%= f.label :numero %><br>
-    <%= f.text_field :numero %>
+    <%= f.number_field :numero %>
   </div>
   <div class="field">
     <%= f.label :lingua %><br>
