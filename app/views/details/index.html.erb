@@ -22,19 +22,18 @@
 
 <% Language.each do |lang| %>
   <div class="row">
-    <h4><%= lang.lingua.capitalize %></h4>
+    <h4>
+      <%= image_tag(lang.bandiera.url) %>
+      <%= lang.nome.capitalize %>
+    </h4>
   
   
   <% @details.each do |detail| %>
     <div class="row text-center">
       <% if lang.lingua == detail.lingua %>
-
+      
 
         <div class="col-md-3 col-sm-6 hero-feature">
-          <h4>Lingua</h4>
-          <br>
-          <%= detail.lingua %>
-          <%= detail.nome %>
         </div>
         <div class="col-md-3 col-sm-6 hero-feature">
           <h4>Indirizzo e Orari</h4>
