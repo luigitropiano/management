@@ -11,10 +11,13 @@
     </div>
   <% end %>
 
-  <div class="field">
-    <%= f.label :lingua %><br>
-    <%= f.select :lingua, options_from_collection_for_select(Language.all, :lingua, :lingua) %>
-  </div>
+  <% if @detail.lingua == nil %>
+    <div class="field">
+      <%= f.label :lingua %><br>
+      <%= f.select :lingua, options_from_collection_for_select(Language.all, :lingua, :nome) %>
+    </div>
+  <% end %>
+
   <div class="field">
     <%= f.label :nome %><br>
     <%= f.text_field :nome %>

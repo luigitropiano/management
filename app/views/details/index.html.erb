@@ -19,12 +19,11 @@
     </div>
 </div>
 
-
 <% Language.each do |lang| %>
   <div class="row">
     <h4>
       <%= image_tag(lang.bandiera.url) %>
-      <%= lang.nome.capitalize %>
+      <%= lang.nome %>
     </h4>
   
   
@@ -50,17 +49,14 @@
 
         <% case @caller_type %>
         <% when "hotel" %> 
-          <td><%= link_to 'Show', hotel_detail_path(@caller, detail) %></td>
-          <td><%= link_to 'Edit', edit_hotel_detail_path(@caller, detail) %></td>
-          <td><%= link_to 'Destroy', [@caller, detail], method: :delete, data: { confirm: 'Are you sure?' } %></td>
+          <td><%= link_to 'Mostra', hotel_detail_path(@caller, detail), :class => "btn btn-default" %></td>
+          <td><%= link_to 'Modifica', edit_hotel_detail_path(@caller, detail), :class => "btn btn-primary" %></td>
         <% when "button" %>
-          <td><%= link_to 'Show', button_detail_path(@caller, detail) %></td>
-          <td><%= link_to 'Edit', edit_button_detail_path(@caller, detail) %></td>
-          <td><%= link_to 'Destroy', [@caller, detail], method: :delete, data: { confirm: 'Are you sure?' } %></td>
+          <td><%= link_to 'Mostra', button_detail_path(@caller, detail), :class => "btn btn-default" %></td>
+          <td><%= link_to 'Modifica', edit_button_detail_path(@caller, detail), :class => "btn btn-primary" %></td>
         <% when "element" %>
-          <td><%= link_to 'Show', element_detail_path(@caller, detail) %></td>
-          <td><%= link_to 'Edit', edit_element_detail_path(@caller, detail) %></td>
-          <td><%= link_to 'Destroy', [@caller, detail], method: :delete, data: { confirm: 'Are you sure?' } %></td>
+          <td><%= link_to 'Mostra', element_detail_path(@caller, detail), :class => "btn btn-default" %></td>
+          <td><%= link_to 'Modifica', edit_element_detail_path(@caller, detail), :class => "btn btn-primary" %></td>
         <% end %>
 
 

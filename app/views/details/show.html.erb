@@ -1,4 +1,23 @@
-<p id="notice"><%= notice %></p>
+<div class="row">
+    <div class="col-md-12 hero-feature">
+      <h2 
+         class="sub-header">Dettagli <%=@detail.lingua%>
+        <% case @caller_type %>
+        <% when "hotel" %>
+          <%= link_to 'Torna indietro', hotel_details_path(@caller), :class => "btn btn-default pull-right" %>
+          <%= link_to 'Elimina', [@caller, @detail], method: :delete, data: { confirm: 'Are you sure?' }, :class => "btn btn-danger pull-right" %>
+        <% when "button" %>
+          <%= link_to 'Torna indietro', button_details_path(@caller), :class => "btn btn-default pull-right" %>
+          <%= link_to 'Elimina', [@caller, @detail], method: :delete, data: { confirm: 'Are you sure?' }, :class => "btn btn-danger pull-right" %>
+        <% when "element" %>
+          <%= link_to 'Torna indietro', element_details_path(@caller), :class => "btn btn-default pull-right" %>
+          <%= link_to 'Elimina', [@caller, @detail], method: :delete, data: { confirm: 'Are you sure?' }, :class => "btn btn-danger pull-right" %>
+        <% else %>
+          <%= puts "I've no idea what to do" %>
+        <% end %>
+      </h2>
+    </div>
+</div>
 
 <p>
   <strong>Lingua:</strong>
@@ -25,16 +44,15 @@
   <%= @detail.descrizione %>
 </p>
 
+<br>
+
 <% case @caller_type %>
 <% when "hotel" %>
-  <%= link_to 'Edit', edit_hotel_detail_path(@caller, @detail) %> |
-  <%= link_to 'Back', hotel_details_path(@caller) %>
+  <%= link_to 'Modifica', edit_hotel_detail_path(@caller, @detail), :class => "btn btn-info" %> 
 <% when "button" %>
-  <%= link_to 'Edit', edit_button_detail_path(@caller, @detail) %> |
-  <%= link_to 'Back', button_details_path(@caller) %>
+  <%= link_to 'Modifica', edit_button_detail_path(@caller, @detail), :class => "btn btn-info" %> 
 <% when "element" %>
-  <%= link_to 'Edit', edit_element_detail_path(@caller, @detail) %> |
-  <%= link_to 'Back', element_details_path(@caller) %>
+  <%= link_to 'Modifica', edit_element_detail_path(@caller, @detail), :class => "btn btn-info" %> 
 <% else %>
   <%= puts "I've no idea what to do" %>
 <% end %>
