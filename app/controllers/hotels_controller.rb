@@ -25,7 +25,8 @@ class HotelsController < ApplicationController
   # POST /hotels.json
   def create
     @hotel = Hotel.new(hotel_params)
-
+    @estensione_cover = File.extname(@hotel.cover_file_name)
+    @hotel.link_cover = "img/" + @hotel.cover_fingerprint + @estensione_cover
     respond_to do |format|
       if @hotel.save
         format.html { redirect_to @hotel, notice: 'Hotel was successfully created.' }
@@ -35,6 +36,9 @@ class HotelsController < ApplicationController
         format.json { render json: @hotel.errors, status: :unprocessable_entity }
       end
     end
+
+    # Export the json file after the hotel creation
+    `mongoexport --jsonArray --db navigatoria --collection hotels --out public/json/hotel.json`
   end
 
   # PATCH/PUT /hotels/1
@@ -49,6 +53,9 @@ class HotelsController < ApplicationController
         format.json { render json: @hotel.errors, status: :unprocessable_entity }
       end
     end
+
+    # Export the json file after the hotel update
+    `mongoexport --jsonArray --db navigatoria --collection hotels --out public/json/hotel.json`
   end
 
   # DELETE /hotels/1
@@ -59,6 +66,9 @@ class HotelsController < ApplicationController
       format.html { redirect_to hotels_url, notice: 'Hotel was successfully destroyed.' }
       format.json { head :no_content }
     end
+
+    # Export the json file after the hotel deletion
+    `mongoexport --jsonArray --db navigatoria --collection hotels --out public/json/hotel.json`
   end
 
   private
@@ -69,6 +79,6 @@ class HotelsController < ApplicationController
 
     # Never trust parameters from the scary internet, only allow the white list through.
     def hotel_params
-      params.require(:hotel).permit(:id_hotel, :codice_tema, :link_cover, :latitudine, :longitudine, :telefono, :mail, :sito, :lingua_default_informazioni, :lingua_default_slide)
+      params.require(:hotel).permit(:id_hotel, :codice_tema, :link_cover, :latitudine, :longitudine, :telefono, :mail, :sito, :lingua_default_informazioni, :lingua_default_slide, :cover)
     end
 end

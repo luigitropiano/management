@@ -41,3 +41,4 @@ gem 'spring',        group: :development
 
 # Include bootstrap gem
 gem 'bootstrap-sass',   '~> 3.3.1'
+gem "mongoid-paperclip", :require => "mongoid_paperclip"

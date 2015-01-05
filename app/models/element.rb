@@ -1,12 +1,11 @@
 class Element
   include Mongoid::Document
-
+  include Mongoid::Paperclip
   embeds_many :details
   embeds_many :slides
   embeds_many :coupons
-
-  field :id_luogo, type: String
-  field :tipo, type: String
+  field :id_elemento, type: String
+  field :tipo, type: String 
   field :dimensione_visuale, type: String
   field :link_cover, type: String
   field :link_sponsor_small, type: String
@@ -22,4 +21,40 @@ class Element
   field :lingua_default_informazioni, type: String
   field :lingua_default_slide, type: String
   field :lingua_default_coupon, type: String
+  has_mongoid_attached_file :cover,
+                            :url => "/system/:fingerprint.:extension",
+                            :styles => {
+                                        :original => '315x185!'
+                                        } 
+  validates_attachment_content_type :cover, :content_type => ["image/jpg", "image/jpeg", "image/png", "image/gif"]
+
+  has_mongoid_attached_file :sponsor_small,
+                            :url => "/system/:fingerprint.:extension",
+                            :styles => {
+                                        :original => '262x203!'
+                                        } 
+  validates_attachment_content_type :sponsor_small, :content_type => ["image/jpg", "image/jpeg", "image/png", "image/gif"]
+
+  has_mongoid_attached_file :sponsor_medium,
+                            :url => "/system/:fingerprint.:extension",
+                            :styles => {
+                                        :original => '565x130!'
+                                        } 
+  validates_attachment_content_type :sponsor_medium, :content_type => ["image/jpg", "image/jpeg", "image/png", "image/gif"]
+
+  has_mongoid_attached_file :sponsor_large,
+                            :url => "/system/:fingerprint.:extension",
+                            :styles => {
+                                        :original => '565x260!'
+                                        } 
+  validates_attachment_content_type :sponsor_large, :content_type => ["image/jpg", "image/jpeg", "image/png", "image/gif"]
+
+  has_mongoid_attached_file :web_qr,
+                            :url => "/system/:fingerprint.:extension"
+  validates_attachment_content_type :web_qr, :content_type => ["image/jpg", "image/jpeg", "image/png", "image/gif"]
+
+  has_mongoid_attached_file :map_qr,
+                            :url => "/system/:fingerprint.:extension"
+  validates_attachment_content_type :map_qr, :content_type => ["image/jpg", "image/jpeg", "image/png", "image/gif"]
+
 end

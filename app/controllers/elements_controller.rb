@@ -25,6 +25,18 @@ class ElementsController < ApplicationController
   # POST /elements.json
   def create
     @element = Element.new(element_params)
+    @estensione_cover = File.extname(@element.cover_file_name)
+    @element.link_cover = "img/" + @element.cover_fingerprint + @estensione_cover
+    @estensione_sponsor_small= File.extname(@element.sponsor_small_file_name)
+    @element.link_sponsor_small = "img/" + @element.sponsor_small_fingerprint + @estensione_sponsor_small
+    @estensione_sponsor_medium= File.extname(@element.sponsor_medium_file_name)
+    @element.link_sponsor_medium= "img/" + @element.sponsor_medium_fingerprint + @estensione_sponsor_medium
+    @estensione_sponsor_big= File.extname(@element.sponsor_large_file_name)
+    @element.link_sponsor_big= "img/" + @element.sponsor_large_fingerprint + @estensione_sponsor_big
+    @estensione_web_qr= File.extname(@element.web_qr_file_name)
+    @element.link_web_qr= "img/" + @element.web_qr_fingerprint + @estensione_web_qr
+    @estensione_map_qr= File.extname(@element.map_qr_file_name)
+    @element.link_mappa_qr= "img/" + @element.map_qr_fingerprint + @estensione_map_qr
 
     respond_to do |format|
       if @element.save
@@ -35,6 +47,9 @@ class ElementsController < ApplicationController
         format.json { render json: @element.errors, status: :unprocessable_entity }
       end
     end
+
+    # Export the json file after the element creation
+    `mongoexport --jsonArray --db navigatoria --collection elements --out public/json/elementi.json`
   end
 
   # PATCH/PUT /elements/1
@@ -49,6 +64,10 @@ class ElementsController < ApplicationController
         format.json { render json: @element.errors, status: :unprocessable_entity }
       end
     end
+
+    # Export the json file after the element update
+    `mongoexport --jsonArray --db navigatoria --collection elements --out public/json/elementi.json`
+  end
   end
 
   # DELETE /elements/1
@@ -59,6 +78,10 @@ class ElementsController < ApplicationController
       format.html { redirect_to elements_url, notice: 'Element was successfully destroyed.' }
       format.json { head :no_content }
     end
+
+    # Export the json file after the element deletion
+    `mongoexport --jsonArray --db navigatoria --collection elements --out public/json/elementi.json`
+  end
   end
 
   private
@@ -69,6 +92,6 @@ class ElementsController < ApplicationController
 
     # Never trust parameters from the scary internet, only allow the white list through.
     def element_params
-      params.require(:element).permit(:id_luogo, :tipo, :dimensione_visuale, :link_cover, :link_sponsor_small, :link_sponsor_medium, :link_sponsor_big, :link_web_qr, :link_mappa_qr, :latitudine, :longitudine, :telefono, :mail, :sito, :lingua_default_informazioni, :lingua_default_slide, :lingua_default_coupon)
+      params.require(:element).permit(:id_elemento, :tipo, :dimensione_visuale, :link_cover, :link_sponsor_small, :link_sponsor_medium, :link_sponsor_big, :link_web_qr, :link_mappa_qr, :latitudine, :longitudine, :telefono, :mail, :sito, :lingua_default_informazioni, :lingua_default_slide, :lingua_default_coupon, :cover, :sponsor_small, :sponsor_medium, :sponsor_large, :web_qr, :map_qr)
     end
 end

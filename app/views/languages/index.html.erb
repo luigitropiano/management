@@ -1,0 +1,23 @@
+<div id="titolo_hotel" class="row">
+  <div class="col-md-12 hero-feature">
+    <h2 
+      class="sub-header">Elenco Lingue
+      <%= link_to 'Aggiungi nuova lingua', new_language_path, :class => "btn btn-success pull-right" %>
+    </h2>
+    </div>
+</div>
+
+<div class="row text-center">
+  <% @languages.each do |language| %>
+    <div class="col-md-3 col-sm-6 hero-feature">
+      <div class="img-rounded">
+        <% if language.bandiera? %>
+        <%= link_to image_tag(language.bandiera.url, size: "200x100"), language %>
+        <% else %>
+        <%= link_to image_tag("http://placehold.it/200x100&text=Missing"), language %>
+        <% end %>
+        <h3><%= language.lingua %></h3> 
+      </div>
+    </div>
+    <% end %>
+</div>
