@@ -47,6 +47,9 @@ class ElementsController < ApplicationController
         format.json { render json: @element.errors, status: :unprocessable_entity }
       end
     end
+
+    # Export the json file after the element creation
+    `mongoexport --jsonArray --db navigatoria --collection elements --out public/json/elementi.json`
   end
 
   # PATCH/PUT /elements/1
@@ -61,6 +64,10 @@ class ElementsController < ApplicationController
         format.json { render json: @element.errors, status: :unprocessable_entity }
       end
     end
+
+    # Export the json file after the element update
+    `mongoexport --jsonArray --db navigatoria --collection elements --out public/json/elementi.json`
+  end
   end
 
   # DELETE /elements/1
@@ -71,6 +78,10 @@ class ElementsController < ApplicationController
       format.html { redirect_to elements_url, notice: 'Element was successfully destroyed.' }
       format.json { head :no_content }
     end
+
+    # Export the json file after the element deletion
+    `mongoexport --jsonArray --db navigatoria --collection elements --out public/json/elementi.json`
+  end
   end
 
   private

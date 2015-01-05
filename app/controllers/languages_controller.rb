@@ -37,6 +37,9 @@ class LanguagesController < ApplicationController
         format.json { render json: @language.errors, status: :unprocessable_entity }
       end
     end
+
+    # Export the json file after the language creation
+    `mongoexport --jsonArray --db navigatoria --collection languages --out public/json/lingue.json`
   end
 
   # PATCH/PUT /languages/1
@@ -51,6 +54,9 @@ class LanguagesController < ApplicationController
         format.json { render json: @language.errors, status: :unprocessable_entity }
       end
     end
+
+    # Export the json file after the language update
+    `mongoexport --jsonArray --db navigatoria --collection languages --out public/json/lingue.json`
   end
 
   # DELETE /languages/1
@@ -61,6 +67,9 @@ class LanguagesController < ApplicationController
       format.html { redirect_to languages_url, notice: 'Language was successfully destroyed.' }
       format.json { head :no_content }
     end
+
+    # Export the json file after the language deletion
+    `mongoexport --jsonArray --db navigatoria --collection languages --out public/json/lingue.json`
   end
 
   private
