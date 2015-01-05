@@ -21,7 +21,7 @@
 /db/local.*
 
 #ignore db
-#/db/navigatoria.*
+/db/navigatoria.*
 
 # Ignore vim .swp
 *.swp

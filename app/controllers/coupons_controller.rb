@@ -26,7 +26,9 @@ class CouponsController < ApplicationController
   # POST /coupons.json
   def create
     @coupon = @element.coupons.build(coupon_params)
-
+    @estensione_coupon = File.extname(@coupon.coupon_file_name)
+    @coupon.link_coupon = "img/" + @coupon.coupon_fingerprint + @estensione_coupon
+ 
     respond_to do |format|
       if @coupon.save
         format.html { redirect_to [@element, @coupon], notice: 'Coupon was successfully created.' }
@@ -71,7 +73,7 @@ class CouponsController < ApplicationController
 
     # Never trust parameters from the scary internet, only allow the white list through.
     def coupon_params
-      params.require(:coupon).permit(:lingua, :link_coupon, :image)
+      params.require(:coupon).permit(:lingua, :link_coupon, :coupon)
     end
 
     def load_element

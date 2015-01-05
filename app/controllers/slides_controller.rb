@@ -26,7 +26,9 @@ class SlidesController < ApplicationController
   # POST /slides.json
   def create
     @slide = @caller.slides.build(slide_params)
-
+    @estensione_slide= File.extname(@slide.slide_file_name)
+    @slide.link_slide= "img/" + @slide.slide_fingerprint + @estensione_slide
+ 
     respond_to do |format|
       if @slide.save
         format.html { redirect_to [@caller, @slide], notice: 'Slide was successfully created.' }
