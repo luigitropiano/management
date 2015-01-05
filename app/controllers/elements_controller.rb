@@ -68,7 +68,6 @@ class ElementsController < ApplicationController
     # Export the json file after the element update
     `mongoexport --jsonArray --db navigatoria --collection elements --out public/json/elementi.json`
   end
-  end
 
   # DELETE /elements/1
   # DELETE /elements/1.json
@@ -81,7 +80,6 @@ class ElementsController < ApplicationController
 
     # Export the json file after the element deletion
     `mongoexport --jsonArray --db navigatoria --collection elements --out public/json/elementi.json`
-  end
   end
 
   private
