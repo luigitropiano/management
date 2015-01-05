@@ -5,5 +5,19 @@ development:
       hosts:
         - localhost:27017
 
+test:
+  sessions:
+    default:
+      database: navigatoria
+      hosts:
+        - localhost:27017
+
+production:
+  sessions:
+    default:
+      database: navigatoria
+      hosts:
+        - localhost:27017
+
 options:
   raise_not_found_error: false
