@@ -33,16 +33,18 @@
       <% if lang.lingua == detail.lingua %>
       
 
-        <div class="col-md-5 col-sm-6 hero-feature">
+        <div class="col-md-3 col-sm-6 hero-feature">
+          <h4>Nome</h4>
+          <%= detail.nome %>
+        </div>
+        <div class="col-md-3 col-sm-6 hero-feature">
           <h4>Indirizzo e Orari</h4>
-          <br>
           <%= detail.indirizzo %>
           <br>
           <%= detail.orari %>
         </div>
-        <div class="col-md-5 col-sm-6 hero-feature">
+        <div class="col-md-3 col-sm-6 hero-feature">
           <h4>Descrizione</h4>
-          <br>
           <%= detail.descrizione %>
         </div>
 
