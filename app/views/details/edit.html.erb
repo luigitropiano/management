@@ -1,17 +1,14 @@
-<h1>Editing detail</h1>
+<h1>Modifica dettagli</h1>
 
 <%= render 'form' %>
 
 <% case @caller_type %>
 <% when "hotel" %>
-  <%= link_to 'Show', hotel_detail_path(@caller, @detail) %> |
-  <%= link_to 'Back', hotel_details_path(@caller) %>
+  <%= link_to 'Torna indietro senza salvare', hotel_details_path(@caller), :class => "btn btn-warning" %>
 <% when "button" %>
-  <%= link_to 'Show', button_detail_path(@caller, @detail) %> |
-  <%= link_to 'Back', button_details_path(@caller) %>
+  <%= link_to 'Torna indietro senza salvare', button_details_path(@caller), :class => "btn btn-warning" %>
 <% when "element" %>
-  <%= link_to 'Show', element_detail_path(@caller, @detail) %> |
-  <%= link_to 'Back', element_details_path(@caller) %>
+  <%= link_to 'Torna indietro senza salvare', element_details_path(@caller), :class => "btn btn-warning" %>
 <% else %>
   <%= puts "I've no idea what to do" %>
 <% end %>
