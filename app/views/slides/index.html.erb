@@ -19,8 +19,8 @@
 
 <% Language.each do |lang| %>
   <div class="row">
-  <%= lang.lingua %>
-
+  <%= image_tag(lang.bandiera.url) %>
+  <%= lang.nome %>
   <div class="row text-center">
   <% @slides.each do |slide| %> 
     <% if lang.lingua == slide.lingua %>
