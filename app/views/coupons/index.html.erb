@@ -15,7 +15,7 @@
       <tr>
         <td><%= coupon.lingua %></td>
         <td><%= coupon.link_coupon %></td>
-        <td><%= image_tag coupon.image.url %></td>
+        <td><%= image_tag coupon.coupon.url %></td>
         <td><%= link_to 'Show', element_coupon_path(@element, coupon) %></td>
         <td><%= link_to 'Edit', edit_element_coupon_path(@element, coupon) %></td>
         <td><%= link_to 'Destroy', [@element, coupon], method: :delete, data: { confirm: 'Are you sure?' } %></td>
