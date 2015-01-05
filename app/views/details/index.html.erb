@@ -51,7 +51,7 @@
         <% case @caller_type %>
         <% when "hotel" %> 
           <%= link_to 'Modifica', edit_hotel_detail_path(@caller, detail), :class => "btn btn-primary pull-right" %>
-          <%= link_to 'Mostra', hotel_detail_path(@caller, detail), :class => "btn btn-defaulti pull-right" %>
+          <%= link_to 'Mostra', hotel_detail_path(@caller, detail), :class => "btn btn-default pull-right" %>
         <% when "button" %>
           <%= link_to 'Modifica', edit_button_detail_path(@caller, detail), :class => "btn btn-primary pull-right" %>
           <%= link_to 'Mostra', button_detail_path(@caller, detail), :class => "btn btn-default pull-right" %>
