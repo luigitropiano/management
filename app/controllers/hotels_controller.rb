@@ -25,7 +25,8 @@ class HotelsController < ApplicationController
   # POST /hotels.json
   def create
     @hotel = Hotel.new(hotel_params)
-
+    @estensione_cover = File.extname(@hotel.cover_file_name)
+    @hotel.link_cover = "img/" + @hotel.cover_fingerprint + @estensione_cover
     respond_to do |format|
       if @hotel.save
         format.html { redirect_to @hotel, notice: 'Hotel was successfully created.' }
