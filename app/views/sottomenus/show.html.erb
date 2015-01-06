@@ -1,9 +1,17 @@
-<p id="notice"><%= notice %></p>
+<div class="row">
+  <div class="col-md-12">
+    <h2 class="sub-header"><%= @sottomenu.id_luogo %>
+    <%= link_to 'Torna indietro', hotel_menu_sottomenus_path(@hotel, @menu), :class => "btn btn-default pull-right" %>
+    </h2>
+  </div>
+</div>
 
+<!--
 <p>
   <strong>Id luogo:</strong>
-  <%= @sottomenu.id_luogo %>
+  <%#= @sottomenu.id_luogo %>
 </p>
+-->
 
 <p>
   <strong>Posizione sottomenu:</strong>
@@ -20,5 +28,4 @@
   <%= @sottomenu.mostra_sconti %>
 </p>
 
-<%= link_to 'Edit', edit_hotel_menu_sottomenu_path(@hotel, @menu, @sottomenu) %> |
-<%= link_to 'Back', hotel_menu_sottomenus_path(@hotel, @menu) %>
+<%= link_to 'Modifica', edit_hotel_menu_sottomenu_path(@hotel, @menu, @sottomenu), :class => "btn btn-primary" %> 

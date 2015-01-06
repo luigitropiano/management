@@ -1,6 +1,12 @@
-<h1>Editing sottomenu</h1>
+<div class="row">
+  <div class="col-md-12">
+    <h2 
+      class="sub-header"><%= @sottomenu.id_luogo %>
+      <%= link_to "Torna all'elenco dei sottomenu", hotel_menu_sottomenus_path(@hotel, @menu), :class => "btn btn-default pull-right" %>
+    </h2>
+  </div>
+</div>
 
 <%= render 'form' %>
 
-<%= link_to 'Show', hotel_menu_sottomenus_path(@hotel, @menu, @sottomenu) %> |
-<%= link_to 'Back', hotel_menu_sottomenus_path(@hotel, @menu) %>
+<%#= link_to 'Show', hotel_menu_sottomenus_path(@hotel, @menu, @sottomenu) %> 
