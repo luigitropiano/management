@@ -18,8 +18,11 @@
           <h4><%= menu.posizione_menu_principale %></h4>
           <div class="caption">
             <p>
-            <a <%= link_to 'Modifica', edit_hotel_menu_path(@hotel, menu), :class => "btn btn-primary" %> </a>
+            <a <%= link_to 'Sposta', edit_hotel_menu_path(@hotel, menu), :class => "btn btn-default" %> </a>
             <a <%#= link_to 'Show', hotel_menu_path(@hotel, menu), :class=> "btn btn-default" %> </a>
+            <br>
+            <br>
+            <a <%= link_to 'Modifica', hotel_menu_sottomenus_path(@hotel, menu), :class => "btn btn-primary" %> </a>
             <a <%= link_to 'Elimina', [@hotel, menu], method: :delete, data: { confirm: 'Are you sure?' }, :class=> "btn btn-danger" %> </a>
             </p>
             </div>
