@@ -2,35 +2,31 @@
   <div class="col-md-12 hero-feature">
     <h2 
       class="sub-header">Menu
+        <%= link_to "Nuovo menu", new_hotel_menu_path(@hotel), :class => "btn btn-success pull-right dropdown-toggle" %>
         <%= link_to "Torna all'Hotel", hotel_path(@hotel), :class => "btn btn-default pull-right" %>
-        <%= link_to "Nuovo menu", new_hotel_slide_path, :class => "btn btn-success pull-right" %>
     </h2>
   </div>
 </div>
 
 
-<table>
-  <thead>
-    <tr>
-      <th>Id menu principale</th>
-      <th>Posizione menu principale</th>
-      <th colspan="3"></th>
-    </tr>
-  </thead>
 
-  <tbody>
+   <div class="row text-center">
     <% @menus.each do |menu| %>
-      <tr>
-        <td><%= menu.id_menu_principale %></td>
-        <td><%= menu.posizione_menu_principale %></td>
-        <td><%= link_to 'Show', hotel_menu_path(@hotel, menu) %></td>
-        <td><%= link_to 'Edit', edit_hotel_menu_path(@hotel, menu) %></td>
-        <td><%= link_to 'Destroy', [@hotel, menu], method: :delete, data: { confirm: 'Are you sure?' } %></td>
-      </tr>
+      <div class="col-6 col-sm-6 col-lg-3">
+        <div class="thumbnail">
+          <h3><%= menu.id_menu_principale %></h3>
+          <h4><%= menu.posizione_menu_principale %></h4>
+          <div class="caption">
+            <p>
+            <a <%= link_to 'Sposta', edit_hotel_menu_path(@hotel, menu), :class => "btn btn-default" %> </a>
+            <a <%#= link_to 'Show', hotel_menu_path(@hotel, menu), :class=> "btn btn-default" %> </a>
+            <br>
+            <br>
+            <a <%= link_to 'Modifica', hotel_menu_sottomenus_path(@hotel, menu), :class => "btn btn-primary" %> </a>
+            <a <%= link_to 'Elimina', [@hotel, menu], method: :delete, data: { confirm: 'Are you sure?' }, :class=> "btn btn-danger" %> </a>
+            </p>
+            </div>
+        </div>
+      </div>
     <% end %>
-  </tbody>
-</table>
-
-<br>
-
-<%= link_to 'New Menu', new_hotel_menu_path(@hotel) %>
+   </div>

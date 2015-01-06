@@ -11,13 +11,20 @@
     </div>
   <% end %>
 
-  <div class="field">
-    <%= f.label :id_menu_principale %><br>
-    <%= f.text_field :id_menu_principale %>
-  </div>
+
+  <% if @menu.id_menu_principale == nil %>
+
+  <% @bottoni=Button.all(tipo: "menu_principale")%>
+    <div class="field">
+      <%= f.label :id_menu_principale %><br>
+      <%= f.select :id_menu_principale, options_from_collection_for_select(@bottoni, :id_bottone, :id_bottone) %>
+    </div>
+
+  <% end %>
+
   <div class="field">
     <%= f.label :posizione_menu_principale %><br>
-    <%= f.text_field :posizione_menu_principale %>
+    <%= f.number_field :posizione_menu_principale %>
   </div>
   <div class="actions">
     <%= f.submit %>
