@@ -2,6 +2,7 @@ class Hotel
   include Mongoid::Document
   include Mongoid::Paperclip
   field :id_hotel, type: String
+  field :nome
   validates_uniqueness_of :id_hotel
   field :codice_tema, type: String
   field :link_cover, type: String

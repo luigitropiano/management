@@ -27,6 +27,11 @@ class HotelsController < ApplicationController
     @hotel = Hotel.new(hotel_params)
     @estensione_cover = File.extname(@hotel.cover_file_name)
     @hotel.link_cover = "img/" + @hotel.cover_fingerprint + @estensione_cover
+    @nome=@hotel.nome.gsub!(/\s/,'_')
+    @i=1
+    Hotel.all.each do @i=@i+1 end
+    @id_hotel = @i.to_s + "-mi-" + @nome 
+    @hotel.id_hotel = @id_hotel
     respond_to do |format|
       if @hotel.save
         format.html { redirect_to @hotel, notice: 'Hotel was successfully created.' }
@@ -79,6 +84,6 @@ class HotelsController < ApplicationController
 
     # Never trust parameters from the scary internet, only allow the white list through.
     def hotel_params
-      params.require(:hotel).permit(:id_hotel, :codice_tema, :link_cover, :latitudine, :longitudine, :telefono, :mail, :sito, :lingua_default_informazioni, :lingua_default_slide, :cover)
+      params.require(:hotel).permit(:id_hotel, :codice_tema, :link_cover, :latitudine, :longitudine, :telefono, :mail, :sito, :lingua_default_informazioni, :lingua_default_slide, :cover, :nome)
     end
 end
