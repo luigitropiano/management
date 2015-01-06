@@ -2,17 +2,17 @@ class Hotel
   include Mongoid::Document
   include Mongoid::Paperclip
   field :id_hotel, type: String
-  field :nome
+  field :nome, type: String
   validates_uniqueness_of :id_hotel
-  field :codice_tema, type: String
+  field :codice_tema, type: String, default: ->{ "argento" }
   field :link_cover, type: String
   field :latitudine, type: Float
   field :longitudine, type: Float
   field :telefono, type: String
   field :mail, type: String
   field :sito, type: String
-  field :lingua_default_informazioni, type: String
-  field :lingua_default_slide, type: String
+  field :lingua_default_informazioni, type: String, default: ->{ "en" }
+  field :lingua_default_slide, type: String, default: ->{ "en" }
   embeds_many :slides
   embeds_many :details
   embeds_many :menus
@@ -24,5 +24,5 @@ class Hotel
                                         :original => '470x174!'
                                         } 
   validates_attachment_content_type :cover, :content_type => ["image/jpg", "image/jpeg", "image/png", "image/gif"]
-  #validates_presence_of :id_hotel, :codice_tema, :link_cover, :latitudine, :longitudine, :telefono, :mail, :sito, :lingua_default_slide, :lingua_default_informazioni
+  validates_presence_of :codice_tema, :cover, :latitudine, :longitudine, :lingua_default_slide, :nome, :lingua_default_informazioni
 end

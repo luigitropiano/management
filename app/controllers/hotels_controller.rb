@@ -25,13 +25,18 @@ class HotelsController < ApplicationController
   # POST /hotels.json
   def create
     @hotel = Hotel.new(hotel_params)
-    @estensione_cover = File.extname(@hotel.cover_file_name)
-    @hotel.link_cover = "img/" + @hotel.cover_fingerprint + @estensione_cover
+    ##Creo link cover dinamico per db
+    if @hotel.cover?
+        @estensione_cover = File.extname(@hotel.cover_file_name)
+        @hotel.link_cover = "img/" + @hotel.cover_fingerprint + @estensione_cover
+    end
+    ##Creo l'id dinamico per db e ngrok
     @nome=@hotel.nome.gsub!(/\s/,'_')
-    @i=1
-    Hotel.all.each do @i=@i+1 end
-    @id_hotel = @i.to_s + "-mi-" + @nome 
-    @hotel.id_hotel = @id_hotel
+    if @hotel.nome?
+        @i=Hotel.count + 1
+        @id_hotel = @i.to_s + "-mi-" + @nome 
+        @hotel.id_hotel = @id_hotel
+    end
     respond_to do |format|
       if @hotel.save
         format.html { redirect_to @hotel, notice: 'Hotel was successfully created.' }
