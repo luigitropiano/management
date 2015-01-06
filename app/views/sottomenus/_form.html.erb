@@ -11,10 +11,15 @@
     </div>
   <% end %>
 
+
+  <% if @sottomenu.id_luogo == nil %>
+  <% @elementi=Element.all(tipo: "luogo") + Element.all(tipo: "monumento")%>
+
   <div class="field">
     <%= f.label :id_luogo %><br>
-    <%= f.text_field :id_luogo %>
+    <%= f.select :id_luogo, options_from_collection_for_select(@elementi, :id_elemento, :id_elemento) %>
   </div>
+  <% end %>
   <div class="field">
     <%= f.label :posizione_sottomenu %><br>
     <%= f.number_field :posizione_sottomenu %>

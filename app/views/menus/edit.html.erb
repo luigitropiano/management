@@ -1,6 +1,11 @@
-<h1>Editing menu</h1>
+<div class="row">
+  <div class="col-md-12">
+    <h2 class="sub-header"><%= @menu.id_menu_principale %>
+    <%= link_to 'Torna indietro', hotel_menus_path(@hotel), :class => "btn btn-default pull-right" %>
+    </h2>
+  </div>
+</div>
 
 <%= render 'form' %>
 
-<%= link_to 'Show', hotel_menu_path(@hotel, @menu) %> |
-<%= link_to 'Back', hotel_menus_path(@hotel) %>
+<%#= link_to 'Show', hotel_menu_path(@hotel, @menu) %> 
