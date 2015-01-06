@@ -1,5 +1,5 @@
 <div id="titolo_hotel" class="row">
-  <div class="col-md-12 hero-feature">
+  <div class="col-md-12 ">
     <h2 
       class="sub-header">Elenco Bottoni
       <%= link_to 'Aggiungi nuovo Bottone', new_button_path, :class => "btn btn-success pull-right" %>
@@ -7,8 +7,10 @@
     </div>
 </div>
 
+<h3> Menu principale </h3> 
 <div class="row text-center">
   <% @buttons.each do |button| %>
+    <% if button.tipo == "menu_principale" %>
     <div class="col-md-3 col-sm-6 hero-feature">
       <div class="img-rounded">
         <% if button.immagine? %>
@@ -16,8 +18,27 @@
         <% else %>
         <%= link_to image_tag("http://placehold.it/200x100&text=Missing"), button %>
         <% end %>
-        <h3><%= button.id_bottone %></h3> 
+        <h4><%= button.id_bottone %></h4> 
       </div>
     </div>
+    <% end %>
+    <% end %>
+</div>
+
+<h3> Bottone navigazione </h3> 
+<div class="row text-center">
+  <% @buttons.each do |button| %>
+    <% if button.tipo == "bottone_navigazione" %>
+    <div class="col-md-3 col-sm-6 hero-feature">
+      <div class="img-rounded">
+        <% if button.immagine? %>
+        <%= link_to image_tag(button.immagine.url, size: "200x100"), button %>
+        <% else %>
+        <%= link_to image_tag("http://placehold.it/200x100&text=Missing"), button %>
+        <% end %>
+        <h4><%= button.id_bottone %></h4> 
+      </div>
+    </div>
+    <% end %>
     <% end %>
 </div>
