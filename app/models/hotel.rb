@@ -13,6 +13,11 @@ class Hotel
   field :sito, type: String
   field :lingua_default_informazioni, type: String, default: ->{ "en" }
   field :lingua_default_slide, type: String, default: ->{ "en" }
+  field :coordinates, :type => Array
+  field :indirizzo, type: String
+  include Geocoder::Model::Mongoid
+  geocoded_by :indirizzo # can also be an IP address
+  after_validation :geocode
   embeds_many :slides
   embeds_many :details
   embeds_many :menus
@@ -24,5 +29,5 @@ class Hotel
                                         :original => '470x174!'
                                         } 
   validates_attachment_content_type :cover, :content_type => ["image/jpg", "image/jpeg", "image/png", "image/gif"]
-  validates_presence_of :codice_tema, :cover, :latitudine, :longitudine, :lingua_default_slide, :nome, :lingua_default_informazioni
+  validates_presence_of :codice_tema, :cover, :lingua_default_slide, :nome, :lingua_default_informazioni
 end

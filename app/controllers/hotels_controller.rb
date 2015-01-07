@@ -35,8 +35,7 @@ class HotelsController < ApplicationController
     @hotel.lingua_default_informazioni = hotel_params[:lingua_default_informazioni]
     @hotel.lingua_default_slide= hotel_params[:lingua_default_slide]
     @hotel.cover = hotel_params[:cover]
-    @hotel.latitudine = hotel_params[:latitudine]
-    @hotel.longitudine = hotel_params[:longitudine]
+    @hotel.indirizzo = hotel_params[:indirizzo]
     @hotel.slides.each {|p| p._id = BSON::ObjectId.new}
     @hotel.details.each {|p| p._id = BSON::ObjectId.new}
     @hotel.menus.each {|p| p._id = BSON::ObjectId.new}
@@ -65,6 +64,10 @@ class HotelsController < ApplicationController
        #     if bottone.tipo == "menu_principale"
        #         @menu=@hotel.menus.build()
        #         @menu.id_menu_principale = bottone.id_bottone
+        #salva latitudine e longitudine dall'array coord in lat e lon di hotel
+        @hotel.longitudine = @hotel.coordinates.to_a.first
+        @hotel.latitudine= @hotel.coordinates.to_a.last
+        @hotel.save
         format.html { redirect_to @hotel, notice: 'Hotel was successfully created.' }
         format.json { render :show, status: :created, location: @hotel }
       else
@@ -115,6 +118,6 @@ class HotelsController < ApplicationController
 
     # Never trust parameters from the scary internet, only allow the white list through.
     def hotel_params
-      params.require(:hotel).permit(:id_hotel, :codice_tema, :link_cover, :latitudine, :longitudine, :telefono, :mail, :sito, :lingua_default_informazioni, :lingua_default_slide, :cover, :nome)
+      params.require(:hotel).permit(:id_hotel, :codice_tema, :link_cover, :latitudine, :longitudine, :telefono, :mail, :sito, :lingua_default_informazioni, :lingua_default_slide, :cover, :nome, :indirizzo, :coordinates)
     end
 end
