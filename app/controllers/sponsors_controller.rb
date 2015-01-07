@@ -1,6 +1,7 @@
 class SponsorsController < ApplicationController
   before_action :load_hotel
   before_action :set_sponsor, only: [:show, :edit, :update, :destroy]
+  before_filter :authenticate_user!
 
   # GET /sponsors
   # GET /sponsors.json

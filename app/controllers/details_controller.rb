@@ -1,6 +1,7 @@
 class DetailsController < ApplicationController
   before_action :load_caller
   before_action :set_detail, only: [:show, :edit, :update, :destroy]
+  before_filter :authenticate_user!
 
   # GET /details
   # GET /details.json
