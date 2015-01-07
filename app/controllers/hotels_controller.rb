@@ -31,8 +31,8 @@ class HotelsController < ApplicationController
         @hotel.link_cover = "img/" + @hotel.cover_fingerprint + @estensione_cover
     end
     ##Creo l'id dinamico per db e ngrok
-    @nome=@hotel.nome.gsub!(/\s/,'_')
     if @hotel.nome?
+        @nome=@hotel.nome.gsub(/\s/,'_')
         @i=Hotel.count + 1
         @id_hotel = @i.to_s + "-mi-" + @nome 
         @hotel.id_hotel = @id_hotel
