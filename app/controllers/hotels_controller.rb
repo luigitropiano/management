@@ -14,9 +14,8 @@ class HotelsController < ApplicationController
 
   # GET /hotels/new
   def new
-    @hotel = Hotel.new
+    @hotel=Hotel.new
   end
-
   # GET /hotels/1/edit
   def edit
   end
@@ -24,13 +23,31 @@ class HotelsController < ApplicationController
   # POST /hotels
   # POST /hotels.json
   def create
-    @hotel = Hotel.new(hotel_params)
-    ##Creo link cover dinamico per db
+    #duplico l'hotel di default
+    @hotel_default = Hotel.find("549ed8bc233c3d6d41291342")
+    @hotel = Hotel.new(@hotel_default.attributes)
+    @hotel._id = BSON::ObjectId.new
+    @hotel.nome = hotel_params[:nome]
+    @hotel.telefono = hotel_params[:telefono]
+    @hotel.codice_tema = hotel_params[:codice_tema]
+    @hotel.mail = hotel_params[:mail]
+    @hotel.sito = hotel_params[:sito]
+    @hotel.lingua_default_informazioni = hotel_params[:lingua_default_informazioni]
+    @hotel.lingua_default_slide= hotel_params[:lingua_default_slide]
+    @hotel.cover = hotel_params[:cover]
+    @hotel.latitudine = hotel_params[:latitudine]
+    @hotel.longitudine = hotel_params[:longitudine]
+    @hotel.slides.each {|p| p._id = BSON::ObjectId.new}
+    @hotel.details.each {|p| p._id = BSON::ObjectId.new}
+    @hotel.menus.each {|p| p._id = BSON::ObjectId.new}
+    @hotel.sponsors.each {|p| p._id = BSON::ObjectId.new}
+    @hotel.codice_tema = "Grigio"
+    #Creo link cover dinamico per db
     if @hotel.cover?
         @estensione_cover = File.extname(@hotel.cover_file_name)
         @hotel.link_cover = "img/" + @hotel.cover_fingerprint + @estensione_cover
     end
-    ##Creo l'id dinamico per db e ngrok
+    #Creo l'id dinamico per db e ngrok
     if @hotel.nome?
         @nome=@hotel.nome.gsub(/\s/,'_')
         @i=Hotel.count + 1
@@ -39,10 +56,14 @@ class HotelsController < ApplicationController
     end
     respond_to do |format|
       if @hotel.save
-        @sponsor = @hotel.sponsors.build()
-        @sponsor.id_luogo="acqua_e_sale"
-        @sponsor.dimensione="b"
-        @sponsor.save
+       # @sponsor = @hotel.sponsors.build()
+       # @sponsor.id_luogo="acqua_e_sale"
+       # @sponsor.dimensione="b"
+       # @sponsor.save
+       # Buttons.each do |bottone|
+       #     if bottone.tipo == "menu_principale"
+       #         @menu=@hotel.menus.build()
+       #         @menu.id_menu_principale = bottone.id_bottone
         format.html { redirect_to @hotel, notice: 'Hotel was successfully created.' }
         format.json { render :show, status: :created, location: @hotel }
       else
