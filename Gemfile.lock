@@ -149,8 +149,8 @@ PLATFORMS
 DEPENDENCIES
   bootstrap-sass (~> 3.3.1)
   coffee-rails (~> 4.0.0)
-  geocoder
   devise (~> 3.4.1)
+  geocoder
   jbuilder (~> 2.0)
   jquery-rails
   mongoid (~> 4.0.0)

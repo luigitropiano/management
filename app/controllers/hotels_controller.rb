@@ -25,7 +25,7 @@ class HotelsController < ApplicationController
   # POST /hotels.json
   def create
     #duplico l'hotel di default
-    @hotel_default = Hotel.find("54ad55d6c534ca6484a08971")
+    @hotel_default = Hotel.find_by(id_hotel: "05-mi-bristol")
     @hotel = Hotel.new(@hotel_default.attributes)
     @hotel._id = BSON::ObjectId.new
     @hotel.nome = hotel_params[:nome]
