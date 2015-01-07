@@ -1,5 +1,6 @@
 class ButtonsController < ApplicationController
   before_action :set_button, only: [:show, :edit, :update, :destroy]
+  before_filter :authenticate_user!
 
   # GET /buttons
   # GET /buttons.json

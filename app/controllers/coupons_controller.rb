@@ -1,6 +1,7 @@
 class CouponsController < ApplicationController
   before_action :load_element
   before_action :set_coupon, only: [:show, :edit, :update, :destroy]
+  before_filter :authenticate_user!
 
   # GET /coupons
   # GET /coupons.json

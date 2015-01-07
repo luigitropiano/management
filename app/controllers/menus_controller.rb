@@ -1,6 +1,7 @@
 class MenusController < ApplicationController
   before_action :load_hotel
   before_action :set_menu, only: [:show, :edit, :update, :destroy]
+  before_filter :authenticate_user!
 
   # GET /menus
   # GET /menus.json
