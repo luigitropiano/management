@@ -39,6 +39,10 @@ class HotelsController < ApplicationController
     end
     respond_to do |format|
       if @hotel.save
+        @sponsor = @hotel.sponsors.build()
+        @sponsor.id_luogo="acqua_e_sale"
+        @sponsor.dimensione="b"
+        @sponsor.save
         format.html { redirect_to @hotel, notice: 'Hotel was successfully created.' }
         format.json { render :show, status: :created, location: @hotel }
       else
