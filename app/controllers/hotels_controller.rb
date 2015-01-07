@@ -24,7 +24,7 @@ class HotelsController < ApplicationController
   # POST /hotels.json
   def create
     #duplico l'hotel di default
-    @hotel_default = Hotel.find("549ed8bc233c3d6d41291342")
+    @hotel_default = Hotel.find("54ad55d6c534ca6484a08971")
     @hotel = Hotel.new(@hotel_default.attributes)
     @hotel._id = BSON::ObjectId.new
     @hotel.nome = hotel_params[:nome]
@@ -50,7 +50,8 @@ class HotelsController < ApplicationController
     #Creo l'id dinamico per db e ngrok
     if @hotel.nome?
         @nome=@hotel.nome.gsub(/\s/,'_')
-        @i=Hotel.count + 1
+        @i=1
+        Hotel.each {@i+=1}
         @id_hotel = @i.to_s + "-mi-" + @nome 
         @hotel.id_hotel = @id_hotel
     end
