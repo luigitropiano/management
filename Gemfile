@@ -24,6 +24,9 @@ gem 'sdoc', '~> 0.4.0',          group: :doc
 # Include mongoid for MongoDB
 gem 'mongoid', '~> 4.0.0'
 
+# Include Devise for authentication
+gem 'devise', '~> 3.4.1'
+
 # Spring speeds up development by keeping your application running in the background. Read more: https://github.com/rails/spring
 gem 'spring',        group: :development
 

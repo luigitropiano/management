@@ -1,5 +1,6 @@
 class HotelsController < ApplicationController
   before_action :set_hotel, only: [:show, :edit, :update, :destroy]
+  before_filter :authenticate_user!#, :except => [:index]
 
   # GET /hotels
   # GET /hotels.json
