@@ -1,6 +1,8 @@
 // "bootstrap-sprockets" must be imported before "bootstrap" and "bootstrap/variables"
 @import "bootstrap-sprockets";
 @import "bootstrap";
+/*Import Lato from Google Fonts*/
+@import url(http://fonts.googleapis.com/css?family=Lato);
 
 /* NAVBAR */
 /*
@@ -19,14 +21,29 @@
   color: #fff;
   text-decoration: none;
 }
-
-body {
-    padding-top: 80px; 
-}
 */
 
+body {
+    padding-top: 70px; 
+    font-family: 'Lato', sans-serif !important;
+}
+
+button, a {
+    font-family: 'Lato', sans-serif !important;
+}
+
 a.btn:visited { color:#FFF; }
+button > a:visited { color:#FFF; }
 a.btn.btn-default { color:#000; }
+
+button.btn-login {
+    margin-top: 8px;
+    margin-right: 15px;
+}
+button.btn-logout {
+    margin-top: 8px;
+    margin-right: 15px;
+}
 
 
 
@@ -34,18 +51,18 @@ a.btn.btn-default { color:#000; }
  * Main content
  */
 
-.main {
-  padding: 20px;
-}
-@media (min-width: 768px) {
-  .main {
-    padding-right: 40px;
-    padding-left: 40px;
-  }
-}
-.main .page-header {
-  margin-top: 0;
-}
+/*.main {*/
+  /*padding: 20px;*/
+/*}*/
+/*@media (min-width: 768px) {*/
+  /*.main {*/
+    /*padding-right: 40px;*/
+    /*padding-left: 40px;*/
+  /*}*/
+/*}*/
+/*.main .page-header {*/
+  /*margin-top: 0;*/
+/*}*/
 
 
 
@@ -69,13 +86,6 @@ a.btn.btn-default { color:#000; }
   border-radius: 50%;
   width: auto;
   height: 220px;
-}
-
-
-
-/* Move down content because we have a fixed navbar that is 50px tall */
-body {
-    padding-top: 30px; 
 }
 
 

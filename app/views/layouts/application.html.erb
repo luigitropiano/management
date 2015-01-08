@@ -33,7 +33,9 @@
 
       <div class="navbar-collapse collapse">
         <ul class="nav navbar-nav navbar-right">
-          <li><%= link_to('Logout', destroy_user_session_path, :method => :delete) %></li>
+          <li>
+            <button class="btn btn-danger btn-logout"><%= link_to('Logout', destroy_user_session_path, :method => :delete) %></button>
+          </li>
         </ul>
       </div>
 
@@ -87,14 +89,16 @@
 
       <div class="navbar-collapse collapse">
         <ul class="nav navbar-nav navbar-right">
-          <li><%= link_to('Login', new_user_session_path) %></li>
+          <li>
+            <button class="btn btn-success btn-login"><%= link_to('Login', new_user_session_path) %></button>
+          </li>
         </ul>
       </div>
 
     </div>
   </div>
-      <div class="col-sm-9 col-sm-offset-2 col-md-10 col-md-offset-2 main">
-        <div class="container-fluid">
+      <div class="col-sm-6 col-md-4 main">
+        <div class="container">
           <%= yield %>
         </div>
       </div>
