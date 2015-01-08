@@ -33,8 +33,7 @@
 
       <div class="navbar-collapse collapse">
         <ul class="nav navbar-nav navbar-right">
-          <li><%= link_to('Logout', destroy_user_session_path, :method => :delete, class: "btn btn-danger btn-logout") %>
-            <button class="btn btn-danger btn-logout"></button>
+          <li><%= link_to('Logout', destroy_user_session_path, :method => :delete) %>
           </li>
         </ul>
       </div>
@@ -90,7 +89,7 @@
       <div class="navbar-collapse collapse">
         <ul class="nav navbar-nav navbar-right">
           <li>
-            <%= link_to('Login', new_user_session_path, class: "btn btn-success btn-login") %>
+            <%= link_to('Login', new_user_session_path) %>
           </li>
         </ul>
       </div>
