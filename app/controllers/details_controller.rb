@@ -75,7 +75,7 @@ class DetailsController < ApplicationController
 
     # Never trust parameters from the scary internet, only allow the white list through.
     def detail_params
-      params.require(:detail).permit(:lingua, :nome, :indirizzo, :orari, :descrizione)
+      params.require(:detail).permit(:lingua, :nome, :orari, :descrizione)
     end
 
     def load_caller
