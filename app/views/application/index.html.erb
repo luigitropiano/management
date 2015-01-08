@@ -14,6 +14,7 @@
         </div>
     </div>
 <% else %>
-  <%# render layout: false %>
-  <%= link_to('Login', new_user_session_path) %>
+  <script type="text/javascript">
+    window.location.href="/users/sign_in"  // put your correct path in a string here
+  </script>
 <% end %>
