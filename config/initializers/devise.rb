@@ -4,13 +4,13 @@ Devise.setup do |config|
   # The secret key used by Devise. Devise uses this key to generate
   # random tokens. Changing this key will render invalid all existing
   # confirmation, reset password and unlock tokens in the database.
-  # config.secret_key = '6867652e736f36cef1688d948b713fb09cb0ba3fbae912d8e7cc3dc4099701f8d9edff914f3449de262ac3384f1b3220c6334fe6caf1b3ee97bb97c8c99841e7'
+  config.secret_key = '6867652e736f36cef1688d948b713fb09cb0ba3fbae912d8e7cc3dc4099701f8d9edff914f3449de262ac3384f1b3220c6334fe6caf1b3ee97bb97c8c99841e7'
 
   # ==> Mailer Configuration
   # Configure the e-mail address which will be shown in Devise::Mailer,
   # note that it will be overwritten if you use your own mailer class
   # with default "from" parameter.
-  config.mailer_sender = 'please-change-me-at-config-initializers-devise@example.com'
+  config.mailer_sender = 'admin@navigatoria.tk'
 
   # Configure the class responsible to send e-mails.
   # config.mailer = 'Devise::Mailer'
