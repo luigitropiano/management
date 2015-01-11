@@ -50,7 +50,7 @@ class ElementsController < ApplicationController
     end
 
     # Export the json file after the element creation
-    `mongoexport --jsonArray --db navigatoria --collection elements --out public/database/json/elementi.json`
+    `mongoexport --jsonArray --db navigatoria --collection elements --out public/database/elementi.json`
   end
 
   # PATCH/PUT /elements/1
@@ -67,7 +67,7 @@ class ElementsController < ApplicationController
     end
 
     # Export the json file after the element update
-    `mongoexport --jsonArray --db navigatoria --collection elements --out public/database/json/elementi.json`
+    `mongoexport --jsonArray --db navigatoria --collection elements --out public/database/elementi.json`
   end
 
   # DELETE /elements/1
@@ -80,7 +80,7 @@ class ElementsController < ApplicationController
     end
 
     # Export the json file after the element deletion
-    `mongoexport --jsonArray --db navigatoria --collection elements --out public/database/json/elementi.json`
+    `mongoexport --jsonArray --db navigatoria --collection elements --out public/database/elementi.json`
   end
 
   private

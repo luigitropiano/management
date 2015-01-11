@@ -40,7 +40,7 @@ class LanguagesController < ApplicationController
     end
 
     # Export the json file after the language creation
-    `mongoexport --jsonArray --db navigatoria --collection languages --out public/database/json/lingue.json`
+    `mongoexport --jsonArray --db navigatoria --collection languages --out public/database/lingue.json`
   end
 
   # PATCH/PUT /languages/1
@@ -57,7 +57,7 @@ class LanguagesController < ApplicationController
     end
 
     # Export the json file after the language update
-    `mongoexport --jsonArray --db navigatoria --collection languages --out public/database/json/lingue.json`
+    `mongoexport --jsonArray --db navigatoria --collection languages --out public/database/lingue.json`
   end
 
   # DELETE /languages/1
@@ -70,7 +70,7 @@ class LanguagesController < ApplicationController
     end
 
     # Export the json file after the language deletion
-    `mongoexport --jsonArray --db navigatoria --collection languages --out public/database/json/lingue.json`
+    `mongoexport --jsonArray --db navigatoria --collection languages --out public/database/lingue.json`
   end
 
   private
