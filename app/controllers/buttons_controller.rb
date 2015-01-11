@@ -40,7 +40,7 @@ class ButtonsController < ApplicationController
     end
 
     # Export the json file after the button creation
-    `mongoexport --jsonArray --db navigatoria --collection buttons --out public/database/buttons.json`
+    `mongoexport --jsonArray --db navigatoria --collection buttons --out public/database/bottoni.json`
   end
 
   # PATCH/PUT /buttons/1
@@ -57,7 +57,7 @@ class ButtonsController < ApplicationController
     end
 
     # Export the json file after the button update
-    `mongoexport --jsonArray --db navigatoria --collection buttons --out public/database/buttons.json`
+    `mongoexport --jsonArray --db navigatoria --collection buttons --out public/database/bottoni.json`
   end
 
   # DELETE /buttons/1
@@ -70,7 +70,7 @@ class ButtonsController < ApplicationController
     end
 
     # Export the json file after the button deletion
-    `mongoexport --jsonArray --db navigatoria --collection buttons --out public/database/buttons.json`
+    `mongoexport --jsonArray --db navigatoria --collection buttons --out public/database/bottoni.json`
   end
 
   private
