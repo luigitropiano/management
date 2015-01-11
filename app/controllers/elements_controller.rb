@@ -1,6 +1,6 @@
 class ElementsController < ApplicationController
   before_action :set_element, only: [:show, :edit, :update, :destroy]
-  before_filter :authenticate_user!
+  before_filter :auth_user!
 
   # GET /elements
   # GET /elements.json
@@ -50,7 +50,7 @@ class ElementsController < ApplicationController
     end
 
     # Export the json file after the element creation
-    `mongoexport --jsonArray --db navigatoria --collection elements --out public/json/elementi.json`
+    `mongoexport --jsonArray --db navigatoria --collection elements --out public/system/json/elementi.json`
   end
 
   # PATCH/PUT /elements/1
@@ -67,7 +67,7 @@ class ElementsController < ApplicationController
     end
 
     # Export the json file after the element update
-    `mongoexport --jsonArray --db navigatoria --collection elements --out public/json/elementi.json`
+    `mongoexport --jsonArray --db navigatoria --collection elements --out public/system/json/elementi.json`
   end
 
   # DELETE /elements/1
@@ -80,7 +80,7 @@ class ElementsController < ApplicationController
     end
 
     # Export the json file after the element deletion
-    `mongoexport --jsonArray --db navigatoria --collection elements --out public/json/elementi.json`
+    `mongoexport --jsonArray --db navigatoria --collection elements --out public/system/json/elementi.json`
   end
 
   private
