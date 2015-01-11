@@ -1,0 +1,103 @@
+<h1>Listing themes</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th>Codice tema</th>
+      <th>Nome tema</th>
+      <th>Sfondo intestazione</th>
+      <th>Sfondo corpo</th>
+      <th>Sfondo sponsor</th>
+      <th>Gradiente bottone 1</th>
+      <th>Gradiente bottone 2</th>
+      <th>Gradiente bottone 3</th>
+      <th>Sfondo scritta bottone</th>
+      <th>Sfondo info descrizione</th>
+      <th>Sfondo info chiare</th>
+      <th>Pattern intestazione</th>
+      <th>Pattern intestazione file name</th>
+      <th>Pattern intestazione content type</th>
+      <th>Pattern intestazione file size</th>
+      <th>Pattern intestazione fingerprint</th>
+      <th>Pattern intestazione updated at</th>
+      <th>Pattern corpo</th>
+      <th>Pattern corpo file name</th>
+      <th>Pattern corpo content type</th>
+      <th>Pattern corpo file size</th>
+      <th>Pattern corpo fingerprint</th>
+      <th>Pattern corpo updated at</th>
+      <th>Pattern sponsor</th>
+      <th>Pattern sponsor file name</th>
+      <th>Pattern sponsor content type</th>
+      <th>Pattern sponsor file size</th>
+      <th>Pattern sponsor fingerprint</th>
+      <th>Pattern sponsor updated at</th>
+      <th>Pattern bottone</th>
+      <th>Pattern bottone file name</th>
+      <th>Pattern bottone content type</th>
+      <th>Pattern bottone file size</th>
+      <th>Pattern bottone fingerprint</th>
+      <th>Pattern bottone updated at</th>
+      <th>Pattern info descrizione</th>
+      <th>Pattern info descrizione content type</th>
+      <th>Pattern info descrizione file size</th>
+      <th>Pattern info descrizione fingerprint</th>
+      <th>Pattern info descrizione updated at</th>
+      <th colspan="3"></th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% @themes.each do |theme| %>
+      <tr>
+        <td><%= theme.codice_tema %></td>
+        <td><%= theme.nome_tema %></td>
+        <td><%= theme.sfondo_intestazione %></td>
+        <td><%= theme.sfondo_corpo %></td>
+        <td><%= theme.sfondo_sponsor %></td>
+        <td><%= theme.gradiente_bottone_1 %></td>
+        <td><%= theme.gradiente_bottone_2 %></td>
+        <td><%= theme.gradiente_bottone_3 %></td>
+        <td><%= theme.sfondo_scritta_bottone %></td>
+        <td><%= theme.sfondo_info_descrizione %></td>
+        <td><%= theme.sfondo_info_chiare %></td>
+        <td><%= theme.pattern_intestazione %></td>
+        <td><%= theme.pattern_intestazione_file_name %></td>
+        <td><%= theme.pattern_intestazione_content_type %></td>
+        <td><%= theme.pattern_intestazione_file_size %></td>
+        <td><%= theme.pattern_intestazione_fingerprint %></td>
+        <td><%= theme.pattern_intestazione_updated_at %></td>
+        <td><%= theme.pattern_corpo %></td>
+        <td><%= theme.pattern_corpo_file_name %></td>
+        <td><%= theme.pattern_corpo_content_type %></td>
+        <td><%= theme.pattern_corpo_file_size %></td>
+        <td><%= theme.pattern_corpo_fingerprint %></td>
+        <td><%= theme.pattern_corpo_updated_at %></td>
+        <td><%= theme.pattern_sponsor %></td>
+        <td><%= theme.pattern_sponsor_file_name %></td>
+        <td><%= theme.pattern_sponsor_content_type %></td>
+        <td><%= theme.pattern_sponsor_file_size %></td>
+        <td><%= theme.pattern_sponsor_fingerprint %></td>
+        <td><%= theme.pattern_sponsor_updated_at %></td>
+        <td><%= theme.pattern_bottone %></td>
+        <td><%= theme.pattern_bottone_file_name %></td>
+        <td><%= theme.pattern_bottone_content_type %></td>
+        <td><%= theme.pattern_bottone_file_size %></td>
+        <td><%= theme.pattern_bottone_fingerprint %></td>
+        <td><%= theme.pattern_bottone_updated_at %></td>
+        <td><%= theme.pattern_info_descrizione %></td>
+        <td><%= theme.pattern_info_descrizione_content_type %></td>
+        <td><%= theme.pattern_info_descrizione_file_size %></td>
+        <td><%= theme.pattern_info_descrizione_fingerprint %></td>
+        <td><%= theme.pattern_info_descrizione_updated_at %></td>
+        <td><%= link_to 'Show', theme %></td>
+        <td><%= link_to 'Edit', edit_theme_path(theme) %></td>
+        <td><%= link_to 'Destroy', theme, method: :delete, data: { confirm: 'Are you sure?' } %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<br>
+
+<%= link_to 'New Theme', new_theme_path %>

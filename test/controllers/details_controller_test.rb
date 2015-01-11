@@ -18,7 +18,7 @@ class DetailsControllerTest < ActionController::TestCase
 
   test "should create detail" do
     assert_difference('Detail.count') do
-      post :create, detail: { descrizione: @detail.descrizione, indirizzo: @detail.indirizzo, lingua: @detail.lingua, nome: @detail.nome, orari: @detail.orari }
+      post :create, detail: { descrizione: @detail.descrizione, lingua: @detail.lingua, nome: @detail.nome, orari: @detail.orari }
     end
 
     assert_redirected_to detail_path(assigns(:detail))
@@ -35,7 +35,7 @@ class DetailsControllerTest < ActionController::TestCase
   end
 
   test "should update detail" do
-    patch :update, id: @detail, detail: { descrizione: @detail.descrizione, indirizzo: @detail.indirizzo, lingua: @detail.lingua, nome: @detail.nome, orari: @detail.orari }
+    patch :update, id: @detail, detail: { descrizione: @detail.descrizione, lingua: @detail.lingua, nome: @detail.nome, orari: @detail.orari }
     assert_redirected_to detail_path(assigns(:detail))
   end
 
