@@ -1,5 +1,7 @@
 Rails.application.routes.draw do
 
+  resources :themes
+
   devise_for :users, :skip => :registrations
   resources :languages
 
