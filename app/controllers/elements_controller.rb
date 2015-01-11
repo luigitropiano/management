@@ -1,6 +1,6 @@
 class ElementsController < ApplicationController
   before_action :set_element, only: [:show, :edit, :update, :destroy]
-  before_filter :auth_user!
+  before_filter :auth_user
 
   # GET /elements
   # GET /elements.json

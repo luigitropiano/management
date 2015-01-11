@@ -1,6 +1,6 @@
 class LanguagesController < ApplicationController
   before_action :set_language, only: [:show, :edit, :update, :destroy]
-  before_filter :auth_user!
+  before_filter :auth_user
 
   # GET /languages
   # GET /languages.json
