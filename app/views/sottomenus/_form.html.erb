@@ -20,10 +20,13 @@
     <%= f.select :id_luogo, options_from_collection_for_select(@elementi, :id_elemento, :id_elemento) %>
   </div>
   <% end %>
+
+  <% @count = @menu.sottomenus.count + 1%>
   <div class="field">
     <%= f.label :posizione_sottomenu %><br>
-    <%= f.number_field :posizione_sottomenu %>
+    <%= f.number_field :posizione_sottomenu, min: 1, max:@count, :value => @count %>
   </div>
+
   <div class="field">
     <%= f.label :partner_hotel %><br>
     <%= f.check_box :partner_hotel %>
