@@ -58,7 +58,7 @@
       <h4>
       <%= image_tag(lang.bandiera.url) %>
       <%= lang.nome %>
-      <%= link_to "Nuova Slide", new_hotel_slide_path(@caller,:lingua => lang.lingua), :class => "btn btn-success pull-right" %>
+      <%= link_to "Nuova Slide", new_element_slide_path(@caller,:lingua => lang.lingua), :class => "btn btn-success pull-right" %>
       </h4>
       <div class="row text-center">
 
@@ -73,7 +73,7 @@
                 <% end %>
                   <div class="caption">
                     <p>
-                      <%= link_to 'Modifica', edit_hotel_slide_path, :class => "btn btn-primary"%>
+                      <%= link_to 'Modifica', edit_element_slide_path(@caller, slide), :class => "btn btn-primary"%>
                       <%= link_to 'Elimina', [@caller, slide], method: :delete, data: { confirm: 'Are you sure?'}, :class => "btn btn-danger"  %>
                     </p>
                   </div>
