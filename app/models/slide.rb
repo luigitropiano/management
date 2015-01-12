@@ -7,6 +7,6 @@ class Slide
   field :lingua, type: String
   field :link_slide, type:String
   has_mongoid_attached_file :slide,  
-                            :url => "/system/:fingerprint.:extension"
+                            :url => "/database/img/:fingerprint.:extension"
   validates_attachment_content_type :slide, :content_type => ["image/jpg", "image/jpeg", "image/png", "image/gif"]
 end

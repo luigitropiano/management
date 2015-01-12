@@ -24,7 +24,7 @@ class Hotel
   embeds_many :sponsors, :cascade_callbacks => true
   accepts_nested_attributes_for :menus
   has_mongoid_attached_file :cover,
-                            :url => "/system/:fingerprint.:content_type_extension",
+                            :url => "/database/img/:fingerprint.:content_type_extension",
                             :styles => {
                                         :original => '470x174!'
                                         } 

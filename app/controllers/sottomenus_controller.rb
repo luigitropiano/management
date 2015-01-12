@@ -1,7 +1,7 @@
 class SottomenusController < ApplicationController
   before_action :load_variables
   before_action :set_sottomenu, only: [:show, :edit, :update, :destroy]
-  before_filter :authenticate_user!
+  before_filter :auth_user
 
   # GET /sottomenus
   # GET /sottomenus.json
