@@ -8,9 +8,9 @@
 
 <% case @caller_type %>
 <% when "hotel" %>
-  <%= link_to 'Back', hotel_slides_path(@caller) %>
+  <%= link_to 'Torna indietro', hotel_slides_path(@caller), :class => "btn btn-warning" %>
 <% when "element" %>
-  <%= link_to 'Back', element_slides_path(@caller) %>
+  <%= link_to 'Torna indietro', element_slides_path(@caller), :class => "btn btn-warning" %>
 <% else %> 
   <%= puts "I've no idea what to do" %> 
 <% end %>
