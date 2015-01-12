@@ -24,7 +24,6 @@
     <h4>
       <%= image_tag(lang.bandiera.url) %>
       <%= lang.nome %>
-
     </h4>
   
   
@@ -37,22 +36,24 @@
           <h4>Nome</h4>
           <%= detail.nome %>
         </div>
+      <% if @caller_type != "button" %>
         <div class="col-md-3 col-sm-6 hero-feature">
           <h4>Orari</h4>
           <%= detail.orari %>
         </div>
         <div class="col-md-3 col-sm-6 hero-feature">
           <h4>Descrizione</h4>
-          <%= detail.descrizione %>
+          <%= simple_format(detail.descrizione) %>
         </div>
+      <% end %>
 
         <% case @caller_type %>
         <% when "hotel" %> 
           <%= link_to 'Modifica', edit_hotel_detail_path(@caller, detail), :class => "btn btn-primary pull-right" %>
-          <%= link_to 'Mostra', hotel_detail_path(@caller, detail), :class => "btn btn-default pull-right" %>
+          <%#= link_to 'Mostra', hotel_detail_path(@caller, detail), :class => "btn btn-default pull-right" %>
         <% when "button" %>
           <%= link_to 'Modifica', edit_button_detail_path(@caller, detail), :class => "btn btn-primary pull-right" %>
-          <%= link_to 'Mostra', button_detail_path(@caller, detail), :class => "btn btn-default pull-right" %>
+          <%#= link_to 'Mostra', button_detail_path(@caller, detail), :class => "btn btn-default pull-right" %>
         <% when "element" %>
           <%= link_to 'Modifica', edit_element_detail_path(@caller, detail), :class => "btn btn-primary pull-right" %>
           <%= link_to 'Mostra', element_detail_path(@caller, detail), :class => "btn btn-default pull-right" %>

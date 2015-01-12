@@ -4,6 +4,12 @@
 /*Import Lato from Google Fonts*/
 @import url(http://fonts.googleapis.com/css?family=Lato);
 
+// TURN OFF TEXTAREA RESIZE
+textarea {
+      resize: none;
+    }
+
+
 /* NAVBAR */
 /*
 #logo {
@@ -156,3 +162,4 @@ button.btn-logout {
 .pull-right {
         margin-left:4px;
       }
+
