@@ -20,7 +20,6 @@
           <%= sponsor.posizione %>
           <div class="caption">
             <%= link_to 'Modifica', edit_hotel_sponsor_path(@hotel, sponsor), :class => 'btn btn-primary' %>
-            <%= link_to 'Elimina', [@hotel, sponsor], method: :delete, data: { confirm: 'Are you sure?' }, :class => 'btn btn-danger' %>
           </div>
         </div>
       </div>
@@ -38,7 +37,6 @@
           <%= sponsor.posizione %>
           <div class="caption">
             <%= link_to 'Modifica', edit_hotel_sponsor_path(@hotel, sponsor), :class => 'btn btn-primary' %>
-            <%= link_to 'Elimina', [@hotel, sponsor], method: :delete, data: { confirm: 'Are you sure?' }, :class => 'btn btn-danger' %>
           </div>
         </div>
       </div>
@@ -56,7 +54,6 @@
           <%= sponsor.posizione %>
           <div class="caption">
             <%= link_to 'Modifica', edit_hotel_sponsor_path(@hotel, sponsor), :class => 'btn btn-primary' %>
-            <%= link_to 'Elimina', [@hotel, sponsor], method: :delete, data: { confirm: 'Are you sure?' }, :class => 'btn btn-danger' %>
           </div>
         </div>
       </div>
@@ -65,3 +62,4 @@
 </div>
 
 <%#= link_to 'Show', hotel_sponsor_path(@hotel, sponsor) %>
+<%#= link_to 'Elimina', [@hotel, sponsor], method: :delete, data: { confirm: 'Are you sure?' }, :class => 'btn btn-danger' %>
