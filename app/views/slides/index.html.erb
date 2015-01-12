@@ -5,10 +5,8 @@
       <% case @caller_type %>
       <% when "hotel" %>
         <%= link_to "Torna all'Hotel", hotel_path(@caller), :class => "btn btn-default pull-right" %>
-        <%= link_to "Nuova Slide", new_hotel_slide_path, :class => "btn btn-success pull-right" %>
       <% when "element" %>
         <%= link_to "Torna allo Sponsor", element_path(@caller), :class => "btn btn-default pull-right" %>
-        <%= link_to "Nuova Slide", new_element_slide_path, :class => "btn btn-success pull-right" %>
       <% else %>
         <%= puts "I've no idea what to do" %>
       <% end %>
@@ -18,16 +16,16 @@
 
 
 <% Language.each do |lang| %>
-  <div class="row">
-    <h4>
-    <%= image_tag(lang.bandiera.url) %>
-    <%= lang.nome %>
-    <%= link_to "Nuova Slide", new_hotel_slide_path(@caller,:lingua => lang.lingua), :class => "btn btn-success pull-right" %>
-    </h4>
-    <div class="row text-center">
+  <% case @caller_type %>
+  <% when "hotel" %> 
+    <div class="row">
+      <h4>
+      <%= image_tag(lang.bandiera.url) %>
+      <%= lang.nome %>
+      <%= link_to "Nuova Slide", new_hotel_slide_path(@caller,:lingua => lang.lingua), :class => "btn btn-success pull-right" %>
+      </h4>
+      <div class="row text-center">
 
-    <% case @caller_type %>
-    <% when "hotel" %> 
       <% @slides.each do |slide| %> 
         <% if lang.lingua == slide.lingua %>
             <div class="col-md-3 col-sm-6 hero-feature">
@@ -43,15 +41,27 @@
                       <%= link_to 'Elimina', [@caller, slide], method: :delete, data: { confirm: 'Are you sure?'}, :class => "btn btn-danger"  %>
                     </p>
                   </div>
+                  <h4>
                   <%= slide.numero %>
-                  <%= slide.lingua %>
-                  <%= slide.link_slide %>
+                  <%#= slide.lingua %>
+                  <%#= slide.link_slide %>
+                  </h4>
               </div>
             </div>
         <% end %>
       <% end %>
+      </div>
+    </div>
     
-    <% when "element" %>
+  <% when "element" %>
+    <div class="row">
+      <h4>
+      <%= image_tag(lang.bandiera.url) %>
+      <%= lang.nome %>
+      <%= link_to "Nuova Slide", new_hotel_slide_path(@caller,:lingua => lang.lingua), :class => "btn btn-success pull-right" %>
+      </h4>
+      <div class="row text-center">
+
       <% @slides.each do |slide| %> 
         <% if lang.lingua == slide.lingua %>
             <div class="col-md-3 col-sm-6 hero-feature">
@@ -74,9 +84,8 @@
             </div>
         <% end %>
       <% end %>
-    
-    <% end %>
-
+      </div>
     </div>
-  </div>
+  <% end %>
+
 <% end %>
