@@ -17,6 +17,8 @@ class SlidesController < ApplicationController
   # GET /slides/new
   def new
     @slide = @caller.slides.build
+    @slide.lingua = params[:lingua]
+    @slide.save
   end
 
   # GET /slides/1/edit
