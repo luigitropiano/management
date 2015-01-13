@@ -2,7 +2,6 @@ class Hotel
   include Mongoid::Document
   include Mongoid::Paperclip
   field :id_hotel, type: String
-  field :nome, type: String
   validates_uniqueness_of :id_hotel
   field :codice_tema, type: String, default: ->{ "argento" }
   field :link_cover, type: String
@@ -29,5 +28,5 @@ class Hotel
                                         :original => '470x174!'
                                         } 
   validates_attachment_content_type :cover, :content_type => ["image/jpg", "image/jpeg", "image/png", "image/gif"]
-  validates_presence_of :codice_tema, :cover, :lingua_default_slide, :nome, :lingua_default_informazioni
+  validates_presence_of :codice_tema, :cover, :lingua_default_slide, :id_hotel, :lingua_default_informazioni, :indirizzo
 end

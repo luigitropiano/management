@@ -4,7 +4,13 @@ class Element
   embeds_many :details
   embeds_many :slides
   embeds_many :coupons
+  field :indirizzo, type: String
+  field :coordinates, :type => Array
+  include Geocoder::Model::Mongoid
+  geocoded_by :indirizzo # can also be an IP address
+  after_validation :geocode
   field :id_elemento, type: String
+  validates_uniqueness_of :id_elemento
   field :tipo, type: String 
   field :dimensione_visuale, type: String
   field :link_cover, type: String
@@ -57,4 +63,5 @@ class Element
                             :url => "/database/img/:fingerprint.:extension"
   validates_attachment_content_type :map_qr, :content_type => ["image/jpg", "image/jpeg", "image/png", "image/gif"]
 
+  validates_presence_of :id_elemento, :cover, :lingua_default_slide, :indirizzo, :tipo, :lingua_default_informazioni
 end
