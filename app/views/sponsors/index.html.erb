@@ -3,66 +3,63 @@
     <h2 
       class="sub-header">Sponsors
         <%= link_to "Torna all'Hotel", hotel_path(@hotel), :class => "btn btn-default pull-right" %>
-        <%= link_to "Nuovo Sponsor", new_hotel_sponsor_path(@hotel), :class => "btn btn-success pull-right" %>
+        <%#= link_to "Nuovo Sponsor", new_hotel_sponsor_path(@hotel), :class => "btn btn-success pull-right" %>
     </h2>
   </div>
 </div>
 
 
 
-<h4>Piccolo</h4>
+<h4>Piccoli</h4>
 <div class="row text-center">
     <% @sponsors.each do |sponsor| %>
       <% if sponsor.dimensione == "s" %>
-        <div class="col-md-3 col-sm-6 hero-feature">
-            <%= sponsor.id_luogo %>
-            <br>
-            <%= sponsor.posizione %>
-            <br>
-            <%= link_to 'Show', hotel_sponsor_path(@hotel, sponsor) %>
-            <br>
-            <%= link_to 'Edit', edit_hotel_sponsor_path(@hotel, sponsor) %>
-            <br>
-            <%= link_to 'Destroy', [@hotel, sponsor], method: :delete, data: { confirm: 'Are you sure?' } %>
+      <div class="col-6 col-sm-6 col-lg-3 hero-feature">
+        <div class="thumbnail">
+          <h4><%= sponsor.id_luogo %></h4>
+          <%= sponsor.posizione %>
+          <div class="caption">
+            <%= link_to 'Modifica', edit_hotel_sponsor_path(@hotel, sponsor), :class => 'btn btn-primary' %>
+          </div>
         </div>
+      </div>
       <% end %> 
     <% end %> 
 </div>
 
-<h4>Medio</h4>
+<h4>Medi</h4>
 <div class="row text-center">
     <% @sponsors.each do |sponsor| %>
       <% if sponsor.dimensione == "m" %>
-        <div class="col-md-3 col-sm-6 hero-feature">
-            <%= sponsor.id_luogo %>
-            <br>
-            <%= sponsor.posizione %>
-            <br>
-            <%= link_to 'Show', hotel_sponsor_path(@hotel, sponsor) %>
-            <br>
-            <%= link_to 'Edit', edit_hotel_sponsor_path(@hotel, sponsor) %>
-            <br>
-            <%= link_to 'Destroy', [@hotel, sponsor], method: :delete, data: { confirm: 'Are you sure?' } %>
+      <div class="col-6 col-sm-6 col-lg-3 hero-feature">
+        <div class="thumbnail">
+          <h4><%= sponsor.id_luogo %></h4>
+          <%= sponsor.posizione %>
+          <div class="caption">
+            <%= link_to 'Modifica', edit_hotel_sponsor_path(@hotel, sponsor), :class => 'btn btn-primary' %>
+          </div>
         </div>
+      </div>
       <% end %> 
     <% end %> 
 </div>
 
-  <h4>Grande</h4>
+<h4>Grandi</h4>
 <div class="row text-center">
     <% @sponsors.each do |sponsor| %>
       <% if sponsor.dimensione == "b" %>
-        <div class="col-md-3 col-sm-6 hero-feature">
-            <%= sponsor.id_luogo %>
-            <br>
-            <%= sponsor.posizione %>
-            <br>
-            <%= link_to 'Show', hotel_sponsor_path(@hotel, sponsor) %>
-            <br>
-            <%= link_to 'Edit', edit_hotel_sponsor_path(@hotel, sponsor) %>
-            <br>
-            <%= link_to 'Destroy', [@hotel, sponsor], method: :delete, data: { confirm: 'Are you sure?' } %>
+      <div class="col-6 col-sm-6 col-lg-3 hero-feature">
+        <div class="thumbnail">
+        <h4><%= sponsor.id_luogo %></h4>
+          <%= sponsor.posizione %>
+          <div class="caption">
+            <%= link_to 'Modifica', edit_hotel_sponsor_path(@hotel, sponsor), :class => 'btn btn-primary' %>
+          </div>
         </div>
+      </div>
       <% end %> 
     <% end %> 
 </div>
+
+<%#= link_to 'Show', hotel_sponsor_path(@hotel, sponsor) %>
+<%#= link_to 'Elimina', [@hotel, sponsor], method: :delete, data: { confirm: 'Are you sure?' }, :class => 'btn btn-danger' %>

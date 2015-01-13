@@ -38,9 +38,13 @@ class ElementsController < ApplicationController
     @element.link_web_qr= "img/" + @element.web_qr_fingerprint + @estensione_web_qr
     @estensione_map_qr= File.extname(@element.map_qr_file_name)
     @element.link_mappa_qr= "img/" + @element.map_qr_fingerprint + @estensione_map_qr
+    @element.id_elemento = element_params[:id_elemento].gsub(/\s/,'_')
 
     respond_to do |format|
       if @element.save
+        @element.longitudine = @element.coordinates.to_a.first
+        @element.latitudine= @element.coordinates.to_a.last
+        @element.save
         format.html { redirect_to @element, notice: 'Element was successfully created.' }
         format.json { render :show, status: :created, location: @element }
       else
@@ -58,6 +62,9 @@ class ElementsController < ApplicationController
   def update
     respond_to do |format|
       if @element.update(element_params)
+        @element.longitudine = @element.coordinates.to_a.first
+        @element.latitudine= @element.coordinates.to_a.last
+        @element.save
         format.html { redirect_to @element, notice: 'Element was successfully updated.' }
         format.json { render :show, status: :ok, location: @element }
       else
@@ -91,6 +98,6 @@ class ElementsController < ApplicationController
 
     # Never trust parameters from the scary internet, only allow the white list through.
     def element_params
-      params.require(:element).permit(:id_elemento, :tipo, :dimensione_visuale, :link_cover, :link_sponsor_small, :link_sponsor_medium, :link_sponsor_big, :link_web_qr, :link_mappa_qr, :latitudine, :longitudine, :telefono, :mail, :sito, :lingua_default_informazioni, :lingua_default_slide, :lingua_default_coupon, :cover, :sponsor_small, :sponsor_medium, :sponsor_large, :web_qr, :map_qr)
+      params.require(:element).permit(:id_elemento, :tipo, :dimensione_visuale, :link_cover, :link_sponsor_small, :link_sponsor_medium, :link_sponsor_big, :link_web_qr, :link_mappa_qr, :latitudine, :longitudine, :telefono, :mail, :sito, :lingua_default_informazioni, :lingua_default_slide, :lingua_default_coupon, :cover, :sponsor_small, :sponsor_medium, :sponsor_large, :web_qr, :map_qr, :indirizzo, :coordinates)
     end
 end
