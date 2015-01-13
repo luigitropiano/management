@@ -15,10 +15,11 @@
 /log/*.log
 /tmp
 
-# Ignore MongoDB journal, lock and local
+# Ignore MongoDB journal, lock, testing and local
 /db/mongod.lock
 /db/journal
 /db/local.*
+/db/test.*
 
 #ignore db
 /db/navigatoria.*
