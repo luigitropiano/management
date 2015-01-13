@@ -86,10 +86,13 @@ class HotelsController < ApplicationController
   def update
     respond_to do |format|
       if @hotel.update_attributes(hotel_params)
+        @hotel.longitudine = @hotel.coordinates.to_a.first
+        @hotel.latitudine = @hotel.coordinates.to_a.last
+        @hotel.save
         format.html { redirect_to @hotel, notice: 'Hotel was successfully updated.' }
         format.json { head :no_content }
       else
-        format.html { render action :edit }
+        format.html { render :edit }
         format.json { render json: @hotel.errors, status: :unprocessable_entity }
       end
     end
