@@ -1,14 +1,19 @@
-<h1>Editing slide</h1>
+<div class="row">
+    <div class="col-md-12">
+      <h2 
+        class="sub-header">Modifica Slide
+        <% case @caller_type %>
+        <% when "hotel" %>
+          <%#= link_to "Mostra un'anteprima", hotel_slide_path(@caller, @slide), :class => "btn btn-default" %>
+          <%= link_to 'Torna indietro senza salvare', hotel_slides_path(@caller), :class => "btn btn-warning pull-right" %>
+        <% when "element" %>
+          <%#= link_to "Mostra un'anteprima", element_slide_path(@caller, @slide), :class => "btn btn-default" %>
+          <%= link_to 'Torna indietro senza salvare', element_slides_path(@caller), :class => "btn btn-warning pull-right" %>
+        <% else %>
+          <%= puts "I've no idea what to do" %>
+        <% end %>
+      </h2>
+    </div>
+</div>
 
 <%= render 'form' %>
-
-<% case @caller_type %>
-<% when "hotel" %>
-  <%#= link_to "Mostra un'anteprima", hotel_slide_path(@caller, @slide), :class => "btn btn-default" %>
-  <%= link_to 'Torna indietro senza salvare', hotel_slides_path(@caller), :class => "btn btn-warning" %>
-<% when "element" %>
-  <%#= link_to "Mostra un'anteprima", element_slide_path(@caller, @slide), :class => "btn btn-default" %>
-  <%= link_to 'Torna indietro senza salvare', element_slides_path(@caller), :class => "btn btn-warning" %>
-<% else %>
-  <%= puts "I've no idea what to do" %>
-<% end %>

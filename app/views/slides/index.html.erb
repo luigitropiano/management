@@ -31,9 +31,11 @@
             <div class="col-md-3 col-sm-6 hero-feature">
               <div class="thumbnail">
                 <% if slide.slide? %>
-                  <%= link_to image_tag(slide.slide.url(:original), size: "800x500"), hotel_slide_path(@caller, slide) %>
+                  <%= image_tag(slide.slide.url(:original), size: "800x500") %>
+                  <%#= link_to image_tag(slide.slide.url(:original), size: "800x500"), hotel_slide_path(@caller, slide) %>
                 <% else %>
-                  <%= link_to image_tag("http://placehold.it/800x500&text=Slide"),hotel_slide_path(@caller, slide) %>
+                  <%= image_tag("http://placehold.it/800x500&text=Slide") %>
+                  <%#= link_to image_tag("http://placehold.it/800x500&text=Slide"),hotel_slide_path(@caller, slide) %>
                 <% end %>
                   <div class="caption">
                     <p>

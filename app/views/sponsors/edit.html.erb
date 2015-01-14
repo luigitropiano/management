@@ -2,5 +2,7 @@
 
 <%= render 'form' %>
 
-<%= link_to 'Show', hotel_sponsors_path(@hotel, @sponsor) %> |
-<%= link_to 'Back', hotel_sponsors_path(@hotel) %>
+<%= link_to 'Torna indietro', hotel_sponsors_path(@hotel), :class => "btn btn-warning" %>
+
+
+<%#= link_to 'Mostra', hotel_sponsors_path(@hotel, @sponsor), :class => "btn btn-default" %>
