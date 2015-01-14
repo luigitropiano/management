@@ -1,14 +1,19 @@
-<h1>Modifica dettagli</h1>
+<div class="row">
+    <div class="col-md-12 hero-feature">
+      <h2 
+        class="sub-header">Modifica Dettagli
+        <% case @caller_type %>
+        <% when "hotel" %>
+          <%= link_to 'Torna indietro senza salvare', hotel_details_path(@caller), :class => "btn btn-warning pull-right" %>
+        <% when "button" %>
+          <%= link_to 'Torna indietro senza salvare', button_details_path(@caller), :class => "btn btn-warning pull-right" %>
+        <% when "element" %>
+          <%= link_to 'Torna indietro senza salvare', element_details_path(@caller), :class => "btn btn-warning pull-right" %>
+        <% else %>
+          <%= puts "I've no idea what to do" %>
+        <% end %>
+      </h2>
+    </div>
+</div>
 
 <%= render 'form' %>
-
-<% case @caller_type %>
-<% when "hotel" %>
-  <%= link_to 'Torna indietro senza salvare', hotel_details_path(@caller), :class => "btn btn-warning" %>
-<% when "button" %>
-  <%= link_to 'Torna indietro senza salvare', button_details_path(@caller), :class => "btn btn-warning" %>
-<% when "element" %>
-  <%= link_to 'Torna indietro senza salvare', element_details_path(@caller), :class => "btn btn-warning" %>
-<% else %>
-  <%= puts "I've no idea what to do" %>
-<% end %>
