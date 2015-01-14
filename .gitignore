@@ -22,7 +22,7 @@
 /db/test.*
 
 #ignore db
-#/db/navigatoria.*
+/db/navigatoria.*
 
 # Ignore vim .swp
 *.swp

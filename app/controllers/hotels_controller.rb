@@ -47,23 +47,16 @@ class HotelsController < ApplicationController
         @estensione_cover = File.extname(@hotel.cover_file_name)
         @hotel.link_cover = "img/" + @hotel.cover_fingerprint + @estensione_cover
     end
-    #Creo l'id dinamico per db e ngrok
-    if @hotel.id_hotel?
-        @hotel.id_hotel = "-mi-" + @hotel.id_hotel.gsub(/\s/,'_')
-    end
+
     respond_to do |format|
       if @hotel.save
-       # @sponsor = @hotel.sponsors.build()
-       # @sponsor.id_luogo="acqua_e_sale"
-       # @sponsor.dimensione="b"
-       # @sponsor.save
-       # Buttons.each do |bottone|
-       #     if bottone.tipo == "menu_principale"
-       #         @menu=@hotel.menus.build()
-       #         @menu.id_menu_principale = bottone.id_bottone
         #salva latitudine e longitudine dall'array coord in lat e lon di hotel
         @hotel.longitudine = @hotel.coordinates.to_a.first
         @hotel.latitudine= @hotel.coordinates.to_a.last
+        #Creo l'id dinamico per db e ngrok
+        if @hotel.id_hotel?
+            @hotel.id_hotel = "mi-" + @hotel.id_hotel.gsub(/\s/,'_')
+        end
         @hotel.save
         format.html { redirect_to @hotel, notice: 'Hotel was successfully created.' }
         format.json { render :show, status: :created, location: @hotel }
