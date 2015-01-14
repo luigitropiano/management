@@ -4,14 +4,14 @@
          class="sub-header">Dettagli <%=@detail.lingua%>
         <% case @caller_type %>
         <% when "hotel" %>
+          <%= link_to 'Elimina', [@caller, @detail], method: :delete, data: { confirm: 'Are you sure?' }, :class => "btn btn-danger pull-right" %>
           <%= link_to 'Torna indietro', hotel_details_path(@caller), :class => "btn btn-default pull-right" %>
-          <%= link_to 'Elimina', [@caller, @detail], method: :delete, data: { confirm: 'Are you sure?' }, :class => "btn btn-danger pull-right" %>
         <% when "button" %>
+          <%= link_to 'Elimina', [@caller, @detail], method: :delete, data: { confirm: 'Are you sure?' }, :class => "btn btn-danger pull-right" %>
           <%= link_to 'Torna indietro', button_details_path(@caller), :class => "btn btn-default pull-right" %>
-          <%= link_to 'Elimina', [@caller, @detail], method: :delete, data: { confirm: 'Are you sure?' }, :class => "btn btn-danger pull-right" %>
         <% when "element" %>
-          <%= link_to 'Torna indietro', element_details_path(@caller), :class => "btn btn-default pull-right" %>
           <%= link_to 'Elimina', [@caller, @detail], method: :delete, data: { confirm: 'Are you sure?' }, :class => "btn btn-danger pull-right" %>
+          <%= link_to 'Torna indietro', element_details_path(@caller), :class => "btn btn-default pull-right" %>
         <% else %>
           <%= puts "I've no idea what to do" %>
         <% end %>
