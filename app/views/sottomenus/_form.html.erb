@@ -12,19 +12,21 @@
   <% end %>
 
 
-  <% if @sottomenu.id_luogo == nil %>
   <% @elementi=Element.all(tipo: "luogo") + Element.all(tipo: "monumento")%>
 
   <div class="field">
     <%= f.label :id_luogo %><br>
-    <%= f.select :id_luogo, options_from_collection_for_select(@elementi, :id_elemento, :id_elemento) %>
+    <%= f.select :id_luogo, options_from_collection_for_select(@elementi, :id_elemento, :id_elemento, @sottomenu.id_luogo) %>
   </div>
-  <% end %>
 
   <% @count = @menu.sottomenus.count + 1%>
   <div class="field">
     <%= f.label :posizione_sottomenu %><br>
-    <%= f.number_field :posizione_sottomenu, min: 1, max:@count, :value => @count %>
+    <% if @sottomenu.posizione_sottomenu == nil %>
+      <%= f.number_field :posizione_sottomenu, min: 1, max:@count, :value => @count %>
+    <% else %>
+      <%= f.number_field :posizione_sottomenu, min: 1, max:@count, :value => @sottomenu.posizione_sottomenu %>
+    <% end %>
   </div>
 
   <div class="field">

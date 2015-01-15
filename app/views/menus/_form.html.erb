@@ -25,7 +25,11 @@
   <% @count = @hotel.menus.count + 1%>
   <div class="field">
     <%= f.label :posizione_menu_principale %><br>
-    <%= f.number_field :posizione_menu_principale, min: 1, max:@count, :value => @count %>
+    <% if @menu.posizione_menu_principale == nil %>
+      <%= f.number_field :posizione_menu_principale, min: 1, max:@count, :value => @count%>
+    <% else %>
+      <%= f.number_field :posizione_menu_principale, min: 1, max:@count, :value => @menu.posizione_menu_principale%>
+    <% end %>
   </div>
   <div class="actions">
     <%= f.submit %>

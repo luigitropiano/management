@@ -17,7 +17,6 @@ class SottomenusController < ApplicationController
   # GET /sottomenus/new
   def new
     @sottomenu = @menu.sottomenus.build
-    #@sottomenu = @hotel.sottomenus.build
   end
 
   # GET /sottomenus/1/edit
@@ -31,7 +30,8 @@ class SottomenusController < ApplicationController
 
     respond_to do |format|
       if @sottomenu.save
-        format.html { redirect_to [@hotel, @menu, @sottomenu], notice: 'Sottomenu was successfully created.' }
+        #format.html { redirect_to [@hotel, @menu, @sottomenu], notice: 'Sottomenu was successfully created.' }
+        format.html { redirect_to hotel_menu_sottomenus_url(@hotel, @menu) }
         format.json { render :show, status: :created, location: @sottomenu }
       else
         format.html { render :new }
@@ -45,7 +45,8 @@ class SottomenusController < ApplicationController
   def update
     respond_to do |format|
       if @sottomenu.update_attributes(sottomenu_params)
-        format.html { redirect_to [@hotel, @menu, @sottomenu], notice: 'Sottomenu was successfully updated.' }
+        #format.html { redirect_to [@hotel, @menu, @sottomenu], notice: 'Sottomenu was successfully updated.' }
+        format.html { redirect_to hotel_menu_sottomenus_url(@hotel, @menu) }
         format.json { head :no_content }
       else
         format.html { render :edit }

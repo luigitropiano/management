@@ -14,10 +14,11 @@
         <div class="thumbnail">
           <h3><%= sottomenu.id_luogo %></h3>
           <h4><%= sottomenu.posizione_sottomenu %></h4>
+          <p> Partner: <%= check_box_tag '1', '1', sottomenu.partner_hotel, :disabled => true %>, Sconti: <%= check_box_tag '2', '2', sottomenu.mostra_sconti, :disabled => true %> <p/>
           <div class="caption">
 
-          <%= link_to 'Mostra', hotel_menu_sottomenu_path(@hotel, @menu, sottomenu), :class => "btn btn-primary" %>
-          <%#= link_to 'Edit', edit_hotel_menu_sottomenu_path(@hotel, @menu, sottomenu), :class => "btn btn-success" %>
+          <%#= link_to 'Mostra', hotel_menu_sottomenu_path(@hotel, @menu, sottomenu), :class => "btn btn-primary" %>
+          <%= link_to 'Modifica', edit_hotel_menu_sottomenu_path(@hotel, @menu, sottomenu), :class => "btn btn-primary" %>
           <%= link_to 'Elimina', [@hotel, @menu, sottomenu], method: :delete, data: { confirm: 'Are you sure?' }, :class => "btn btn-danger" %>
 
           </div>
