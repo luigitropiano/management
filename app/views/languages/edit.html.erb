@@ -1,6 +1,13 @@
-<h1>Editing language</h1>
+<div id="titolo_hotel" class="row">
+  <div class="col-md-12 hero-feature">
+    <h2 
+       class="sub-header">Modifica <%= @language.nome %> 
+      <%= link_to 'Elimina', @language, method: :delete, data: { confirm: 'Are you sure?' }, :class => "btn btn-danger pull-right" %>
+      <%= link_to 'Torna indietro senza salvare', languages_path, :class => "btn btn-default pull-right" %>
+    </h2>
+    </div>
+</div>
 
 <%= render 'form' %>
 
-<%= link_to 'Show', @language %> |
-<%= link_to 'Back', languages_path %>
+<%#= link_to 'Show', @language %>

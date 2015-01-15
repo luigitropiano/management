@@ -12,11 +12,12 @@
     <div class="col-md-3 col-sm-6 hero-feature">
       <div class="img-rounded">
         <% if language.bandiera? %>
-        <%= link_to image_tag(language.bandiera.url, size: "200x100"), language %>
+        <%= link_to image_tag(language.bandiera.url, size: "80x50"), edit_language_path(language) %>
         <% else %>
-        <%= link_to image_tag("http://placehold.it/200x100&text=Missing"), language %>
+        <%= link_to image_tag("http://placehold.it/200x100&text=Missing"), edit_language_path(language) %>
         <% end %>
-        <h3><%= language.lingua %></h3> 
+        <h4><%= language.numero %></h4> 
+        <h3><%= language.nome %></h3> 
       </div>
     </div>
     <% end %>
