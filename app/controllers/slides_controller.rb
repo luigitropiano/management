@@ -17,8 +17,7 @@ class SlidesController < ApplicationController
   # GET /slides/new
   def new
     @slide = @caller.slides.build
-    @slide.lingua = params[:lingua]
-    @slide.save
+    $lingua = params[:lingua]
   end
 
   # GET /slides/1/edit
@@ -31,7 +30,8 @@ class SlidesController < ApplicationController
     @slide = @caller.slides.build(slide_params)
     @estensione_slide= File.extname(@slide.slide_file_name)
     @slide.link_slide= "img/" + @slide.slide_fingerprint + @estensione_slide
- 
+    @slide.lingua = $lingua
+
     respond_to do |format|
       if @slide.save
         format.html { redirect_to [@caller, @slide], notice: 'Slide was successfully created.' }
