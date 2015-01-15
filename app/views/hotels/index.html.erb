@@ -9,15 +9,13 @@
 
 <div class="row text-center">
   <% @hotels.each do |hotel| %>
+  <% if hotel.id_hotel != "mi-default" %>
     <div class="col-md-3 col-sm-6 hero-feature">
       <div class="img-rounded">
-        <% if hotel.cover? %>
         <%= link_to image_tag(hotel.cover.url, size: "200x100"), hotel %>
-        <% else %>
-        <%= link_to image_tag("http://placehold.it/200x100&text=Missing"), hotel %>
-        <% end %>
         <h3><%= hotel.id_hotel %></h3> 
       </div>
     </div>
-    <% end %>
+  <% end %>
+  <% end %>
 </div>
