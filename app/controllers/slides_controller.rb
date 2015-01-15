@@ -34,7 +34,8 @@ class SlidesController < ApplicationController
 
     respond_to do |format|
       if @slide.save
-        format.html { redirect_to [@caller, @slide], notice: 'Slide was successfully created.' }
+        format.html { redirect_to hotel_slides_url(@caller), notice: 'Slide was successfully created.' } if @caller_type == "hotel"
+        format.html { redirect_to element_slides_url(@caller), notice: 'Slide was successfully created.' } if @caller_type == "element"
         format.json { render :show, status: :created, location: @slide }
       else
         format.html { render :new }
@@ -48,7 +49,9 @@ class SlidesController < ApplicationController
   def update
     respond_to do |format|
       if @slide.update_attributes(slide_params)
-        format.html { redirect_to [@caller, @slide], notice: 'Slide was successfully updated.' }
+        #format.html { redirect_to [@caller, @slide], notice: 'Slide was successfully updated.' }
+        format.html { redirect_to hotel_slides_url(@caller), notice: 'Slide was successfully updated.' } if @caller_type == "hotel"
+        format.html { redirect_to element_slides_url(@caller), notice: 'Slide was successfully updated.' } if @caller_type == "element"
         format.json { head :no_content }
       else
         format.html { render :edit }
@@ -63,8 +66,9 @@ class SlidesController < ApplicationController
     @slide.destroy
     respond_to do |format|
       #format.html { redirect_to details_url, notice: 'Detail was successfully destroyed.' }
-      format.html { redirect_to hotel_url(@caller) } if @caller_type == "hotel"
-      format.html { redirect_to element_url(@caller) } if @caller_type == "element"
+      #format.html { redirect_to hotel_url(@caller) } if @caller_type == "hotel"
+      #format.html { redirect_to element_url(@caller) } if @caller_type == "element"
+      format.html { redirect_to [@caller, @slide] }       
       format.json { head :no_content }
     end
   end
