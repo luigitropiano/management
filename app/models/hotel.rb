@@ -3,7 +3,7 @@ class Hotel
   include Mongoid::Paperclip
   field :id_hotel, type: String
   validates_uniqueness_of :id_hotel
-  field :codice_tema, type: String, default: ->{ "argento" }
+  field :codice_tema, type: String, default: ->{ "Grigio" }
   field :link_cover, type: String
   field :latitudine, type: Float
   field :longitudine, type: Float
