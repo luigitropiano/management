@@ -37,6 +37,11 @@
     <%= f.label :mostra_sconti %><br>
     <%= f.check_box :mostra_sconti %>
   </div>
+  <%  @apply_all = false %>
+  <div class="field">
+    <%= f.label :prova, "prova" %><br>
+    <%= check_box_tag "prova", true, @apply_all %>
+  </div>
   <div class="actions">
     <%= f.submit %>
   </div>
