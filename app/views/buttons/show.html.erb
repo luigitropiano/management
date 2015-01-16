@@ -1,7 +1,7 @@
 <div class="row">
   <div class="col-md-12">
     <h2 
-     class="sub-header">Bottone <%= @button.id_bottone %> 
+     class="sub-header"><%= @button.id_bottone %> 
     <%= link_to 'Elimina Bottone', @button, method: :delete, data: { confirm: 'Are you sure?' }, :class => "btn btn-danger pull-right" %>
     <%= link_to 'Torna all\'elenco dei bottoni', buttons_path, :class => "btn btn-default pull-right" %>
     </h2>
