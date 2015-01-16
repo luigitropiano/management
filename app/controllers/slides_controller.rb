@@ -66,8 +66,8 @@ class SlidesController < ApplicationController
     @slide.destroy
     respond_to do |format|
       #format.html { redirect_to details_url, notice: 'Detail was successfully destroyed.' }
-      format.html { redirect_to hotel_url(@caller) } if @caller_type == "hotel"
-      format.html { redirect_to element_url(@caller) } if @caller_type == "element"
+      format.html { redirect_to hotel_slides_url(@caller) } if @caller_type == "hotel"
+      format.html { redirect_to element_slides_url(@caller) } if @caller_type == "element"
       format.json { head :no_content }
     end
   end
