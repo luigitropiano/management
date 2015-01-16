@@ -17,6 +17,7 @@ class MenusController < ApplicationController
   # GET /menus/new
   def new
     @menu = @hotel.menus.build
+    $apply_all = false
   end
 
   # GET /menus/1/edit
@@ -26,8 +27,13 @@ class MenusController < ApplicationController
   # POST /menus
   # POST /menus.json
   def create
-    @menu = @hotel.menus.build(menu_params)
-
+    if $apply_all == false 
+        @menu = @hotel.menus.build(menu_params)
+    else
+        Hotel.each do |hotel| 
+            hotel.menus.build(menu_params).save
+        end
+    end
     respond_to do |format|
       if @menu.save
         #format.html { redirect_to [@hotel, @menu], notice: 'Menu was successfully created.' }
