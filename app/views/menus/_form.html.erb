@@ -31,11 +31,10 @@
       <%= f.number_field :posizione_menu_principale, min: 1, max:@count, :value => @menu.posizione_menu_principale%>
     <% end %>
   </div>
-  <div class="field">
-    <%= f.label :prova, "prova" %><br>
-    <%= check_box_tag "prova", true, $apply_all %>
-  </div>
   <div class="actions">
     <%= f.submit %>
+  </div>
+  <div class="actions">
+    <%= f.submit :class => "btn btn-danger", name: "apply_all", value: "applica a tutti"  %>
   </div>
 <% end %>

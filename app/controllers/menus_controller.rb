@@ -17,7 +17,6 @@ class MenusController < ApplicationController
   # GET /menus/new
   def new
     @menu = @hotel.menus.build
-    $apply_all = false
   end
 
   # GET /menus/1/edit
@@ -30,11 +29,9 @@ class MenusController < ApplicationController
     @menu = @hotel.menus.build(menu_params)
     respond_to do |format|
       if @menu.save
-          if $apply_all == true
+          if params[:apply_all] == "applica a tutti"
             Hotel.each do |h| 
-                if h.hotel_id != @hotel.hotel_id
                     h.menus.build(menu_params).save
-                end
             end
         end
         #format.html { redirect_to [@hotel, @menu], notice: 'Menu was successfully created.' }
