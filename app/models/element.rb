@@ -10,6 +10,7 @@ class Element
   geocoded_by :indirizzo # can also be an IP address
   after_validation :geocode
   field :id_elemento, type: String
+  default_scope -> {asc(:id_elemento)}
   validates_uniqueness_of :id_elemento
   field :tipo, type: String 
   field :dimensione_visuale, type: String

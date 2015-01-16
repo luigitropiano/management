@@ -6,6 +6,7 @@ class ElementsController < ApplicationController
   # GET /elements.json
   def index
     @elements = Element.all
+    #@elements = Element.order_by(:id_elemento => 'asc')
   end
 
   # GET /elements/1
