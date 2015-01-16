@@ -29,9 +29,9 @@ class MenusController < ApplicationController
     @menu = @hotel.menus.build(menu_params)
     respond_to do |format|
       if @menu.save
-          if params[:apply_all] == "applica a tutti"
-            Hotel.each do |h| 
-                    h.menus.build(menu_params).save
+        if params[:apply_all] == "applica a tutti"
+            Hotel.each do |h|
+                h.menus.build(menu_params).save
             end
         end
         #format.html { redirect_to [@hotel, @menu], notice: 'Menu was successfully created.' }
@@ -49,6 +49,10 @@ class MenusController < ApplicationController
   def update
     respond_to do |format|
       if @menu.update_attributes(menu_params)
+        if params[:apply_all] == "applica a tutti"
+            Hotel.each do |h|
+                h.menus.update_attributes(menu_params)
+            end
         #format.html { redirect_to [@hotel, @menu], notice: 'Menu was successfully updated.' }
         format.html { redirect_to hotel_menus_url(@hotel) }
         format.json { head :no_content }
