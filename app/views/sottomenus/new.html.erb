@@ -1,5 +1,10 @@
-<h1>New sottomenu</h1>
+<div class="row">
+  <div class="col-md-12">
+    <h2 
+      class="sub-header">Nuovo Sottomenu
+      <%= link_to "Torna all'elenco dei sottomenu", hotel_menu_sottomenus_path(@hotel, @menu), :class => "btn btn-warning pull-right" %>
+    </h2>
+  </div>
+</div>
 
 <%= render 'form' %>
-
-<%= link_to 'Back', hotel_menu_sottomenus_path(@hotel, @menu) %>
