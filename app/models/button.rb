@@ -3,6 +3,7 @@ class Button
   include Mongoid::Paperclip
   embeds_many :details
   field :id_bottone, type: String
+  default_scope -> {asc(:id_bottone)}
   field :tipo, type: String
   field :link_immagine, type: String
 #immagine da mettere dentro al bottone del menu,non si può sapere la grandezza.

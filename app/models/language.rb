@@ -3,6 +3,7 @@ class Language
   include Mongoid::Paperclip
   field :lingua, type: String
   field :numero, type: Integer
+  default_scope -> {asc(:numero)}
   field :nome, type: String
   field :link_bandiera, type: String
   has_mongoid_attached_file :bandiera,
