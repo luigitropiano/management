@@ -57,7 +57,13 @@ class HotelsController < ApplicationController
         if @hotel.id_hotel?
             @hotel.id_hotel = "mi-" + @hotel.id_hotel.gsub(/\s/,'_')
         end
-        @hotel.save
+        if @hotel.save
+            format.html { redirect_to @hotel, notice: 'Hotel was successfully created.' }
+            format.json { render :show, status: :created, location: @hotel }
+        else
+            format.html { render :new }
+            format.json { render json: @hotel.errors, status: :unprocessable_entity }
+        end
         format.html { redirect_to @hotel, notice: 'Hotel was successfully created.' }
         format.json { render :show, status: :created, location: @hotel }
       else

@@ -30,7 +30,17 @@ class SottomenusController < ApplicationController
 
     respond_to do |format|
       if @sottomenu.save
-        #format.html { redirect_to [@hotel, @menu, @sottomenu], notice: 'Sottomenu was successfully created.' }
+        if params[:apply_all] == "applica a tutti"
+            Hotel.each do |h|
+                @menu1 = h.menus.find_by(id_menu_principale: @menu.id_menu_principale)
+                if @menu1.sottomenus.build(menu_params).save #uso if come try in android
+                else
+                    format.html { render :new }
+                    format.json { render json: @menu.errors, status: :unprocessable_entity }
+                end
+            end
+        end
+       #format.html { redirect_to [@hotel, @menu, @sottomenu], notice: 'Sottomenu was successfully created.' }
         format.html { redirect_to hotel_menu_sottomenus_url(@hotel, @menu) }
         format.json { render :show, status: :created, location: @sottomenu }
       else
@@ -45,6 +55,17 @@ class SottomenusController < ApplicationController
   def update
     respond_to do |format|
       if @sottomenu.update_attributes(sottomenu_params)
+        if params[:apply_all] == "applica a tutti"
+            Hotel.each do |h|
+                @menu1 = h.menus.find_by(id_menu_principale: @menu.id_menu_principale)
+                @sottomenu1 = @menu1.sottomenus.find_by(id_luogo: @sottomenu.id_luogo)
+                if @sottomenu1.update_attributes(sottomenu_params)#uso if per sicurezza come try in android
+                else
+                    format.html { render :new }
+                    format.json { render json: @menu.errors, status: :unprocessable_entity }
+                end
+            end
+        end
         #format.html { redirect_to [@hotel, @menu, @sottomenu], notice: 'Sottomenu was successfully updated.' }
         format.html { redirect_to hotel_menu_sottomenus_url(@hotel, @menu) }
         format.json { head :no_content }

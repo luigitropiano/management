@@ -31,7 +31,11 @@ class MenusController < ApplicationController
       if @menu.save
         if params[:apply_all] == "applica a tutti"
             Hotel.each do |h|
-                h.menus.build(menu_params).save
+                if h.menus.build(menu_params).save #uso if per sicurezza come fosse try in android
+                else
+                    format.html { render :new }
+                    format.json { render json: @menu.errors, status: :unprocessable_entity }
+                end
             end
         end
         #format.html { redirect_to [@hotel, @menu], notice: 'Menu was successfully created.' }
@@ -48,11 +52,14 @@ class MenusController < ApplicationController
   # PATCH/PUT /menus/1.json
   def update
     respond_to do |format|
+    @nome_menu_vecchio= @menu.id_menu_principale
       if @menu.update_attributes(menu_params)
         if params[:apply_all] == "applica a tutti"
             Hotel.each do |h|
-                h.menus.update_attributes(menu_params)
+                @menu1 = h.menus.find_by(id_menu_principale: @nome_menu_vecchio)
+                @menu1.update_attributes(menu_params)
             end
+        end
         #format.html { redirect_to [@hotel, @menu], notice: 'Menu was successfully updated.' }
         format.html { redirect_to hotel_menus_url(@hotel) }
         format.json { head :no_content }
