@@ -27,15 +27,16 @@ class MenusController < ApplicationController
   # POST /menus
   # POST /menus.json
   def create
-    if $apply_all == false 
-        @menu = @hotel.menus.build(menu_params)
-    else
-        Hotel.each do |hotel| 
-            hotel.menus.build(menu_params).save
-        end
-    end
+    @menu = @hotel.menus.build(menu_params)
     respond_to do |format|
       if @menu.save
+          if $apply_all == true
+            Hotel.each do |h| 
+                if h.hotel_id != @hotel.hotel_id
+                    h.menus.build(menu_params).save
+                end
+            end
+        end
         #format.html { redirect_to [@hotel, @menu], notice: 'Menu was successfully created.' }
         format.html { redirect_to hotel_menus_url(@hotel) }
         format.json { render :show, status: :created, location: @menu }
