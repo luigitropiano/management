@@ -15,18 +15,20 @@
     <%= f.label :bandiera%><br>
     <%= f.file_field :bandiera%>
   </div>
- <div class="field">
-    <%= f.label :lingua %><br>
-    <%= f.text_field :lingua %>
-  </div>
+  <%unless @language.persisted? %>
+    <div class="field">
+        <%= f.label :lingua %><br>
+        <%= f.text_field :lingua %>
+    </div>
+  <%end%>
   <div class="field">
     <%= f.label :numero %><br>
     <%= f.number_field :numero %>
   </div>
-  <div class="field">
-    <%= f.label :nome %><br>
-    <%= f.text_field :nome %>
-  </div>
+    <div class="field">
+        <%= f.label :nome %><br>
+        <%= f.text_field :nome %>
+    </div>
   <div class="field">
     <%= f.label :link_bandiera %><br>
     <%= f.text_field :link_bandiera %>
