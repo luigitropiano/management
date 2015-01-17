@@ -103,8 +103,9 @@ class SottomenusController < ApplicationController
     @position=position
     @conflict = @classe.find_by(posizione_sottomenu: @position)
       if @conflict != nil
+        @temp = @conflict.posizione_sottomenu +1
         @conflict.posizione_sottomenu+=1
-        shifta(@classe, @conflict.posizione_sottomenu)
+        shifta(@classe, @temp)
         @conflict.save
       end
   end
