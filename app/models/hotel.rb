@@ -25,6 +25,7 @@ class Hotel
   accepts_nested_attributes_for :menus
   has_mongoid_attached_file :cover,
                             :url => "/database/img/:fingerprint.:content_type_extension",
+                            :preserve_files => true,
                             :styles => {
                                         :original => '470x174!'
                                         } 

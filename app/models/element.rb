@@ -30,6 +30,7 @@ class Element
   field :lingua_default_coupon, type: String
   has_mongoid_attached_file :cover,
                             :url => "/database/img/:fingerprint.:extension",
+                            :preserve_files => true,
                             :styles => {
                                         :original => '315x185!'
                                         } 
@@ -37,6 +38,7 @@ class Element
 
   has_mongoid_attached_file :sponsor_small,
                             :url => "/database/img/:fingerprint.:extension",
+                            :preserve_files => true,
                             :styles => {
                                         :original => '262x203!'
                                         } 
@@ -44,6 +46,7 @@ class Element
 
   has_mongoid_attached_file :sponsor_medium,
                             :url => "/database/img/:fingerprint.:extension",
+                            :preserve_files => true,
                             :styles => {
                                         :original => '565x130!'
                                         } 
@@ -51,16 +54,19 @@ class Element
 
   has_mongoid_attached_file :sponsor_large,
                             :url => "/database/img/:fingerprint.:extension",
+                            :preserve_files => true,
                             :styles => {
                                         :original => '565x260!'
                                         } 
   validates_attachment_content_type :sponsor_large, :content_type => ["image/jpg", "image/jpeg", "image/png", "image/gif"]
 
   has_mongoid_attached_file :web_qr,
+                            :preserve_files => true,
                             :url => "/database/img/:fingerprint.:extension"
   validates_attachment_content_type :web_qr, :content_type => ["image/jpg", "image/jpeg", "image/png", "image/gif"]
 
   has_mongoid_attached_file :map_qr,
+                            :preserve_files => true,
                             :url => "/database/img/:fingerprint.:extension"
   validates_attachment_content_type :map_qr, :content_type => ["image/jpg", "image/jpeg", "image/png", "image/gif"]
 
