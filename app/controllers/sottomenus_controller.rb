@@ -27,6 +27,9 @@ class SottomenusController < ApplicationController
   # POST /sottomenus.json
   def create
     respond_to do |format|
+
+        shifta(@menu.sottomenus, "posizione_sottomenu", @menu.sottomenus.build.posizione_sottomenu)  
+
         if params[:apply_all] == "applica a tutti"
             Hotel.each do |h|
                 @menu1 = h.menus.find_by(id_menu_principale: @menu.id_menu_principale)
@@ -92,6 +95,17 @@ class SottomenusController < ApplicationController
     respond_to do |format|
       format.html { redirect_to hotel_menu_sottomenus_url(@hotel, @menu) }
       format.json { head :no_content }
+    end
+  end
+
+  def shifta(classe, attr, position) 
+    @classe=classe
+    @classe.each do |p|
+      @conflict = p.find_by(attr: position)
+      if @conflict != nil
+        @conflict.attr +=1
+        shifta(@classe, attr, @conflict.attr)
+      end
     end
   end
 
