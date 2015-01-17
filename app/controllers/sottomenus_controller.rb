@@ -40,8 +40,8 @@ class SottomenusController < ApplicationController
                 end
             end
         else #se ho premuto create invece di applica a tutti
+            shifta(@menu.sottomenus, sottomenu_params[:posizione_sottomenu])
             @sottomenu = @menu.sottomenus.build(sottomenu_params)
-            shifta(@menu.sottomenus, @sottomenu.posizione_sottomenu)
             if @sottomenu.save
             else
                 format.html { render :new }
@@ -100,10 +100,12 @@ class SottomenusController < ApplicationController
 
   def shifta(classe, position) 
     @classe=classe
-    @conflict = @classe.find_by(posizione_sottomenu: position)
+    @position=position
+    @conflict = @classe.find_by(posizione_sottomenu: @position)
       if @conflict != nil
         @conflict.posizione_sottomenu+=1
         shifta(@classe, @conflict.posizione_sottomenu)
+        @conflict.save
       end
   end
 
