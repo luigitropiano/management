@@ -81,6 +81,11 @@ class ElementsController < ApplicationController
   # DELETE /elements/1
   # DELETE /elements/1.json
   def destroy
+    Hotel.each do |h|
+       h.menus.each do |m|
+           m.sottomenus.find_by(id_luogo: @element.id_elemento).destroy
+       end
+    end
     @element.destroy
     respond_to do |format|
       format.html { redirect_to elements_url, notice: 'Element was successfully destroyed.' }

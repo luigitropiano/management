@@ -63,6 +63,9 @@ class ButtonsController < ApplicationController
   # DELETE /buttons/1
   # DELETE /buttons/1.json
   def destroy
+    Hotel.each do |h|
+       h.menus.find_by(id_menu_principale: @button.id_bottone).destroy
+    end
     @button.destroy
     respond_to do |format|
       format.html { redirect_to buttons_url, notice: 'button was successfully destroyed.' }
