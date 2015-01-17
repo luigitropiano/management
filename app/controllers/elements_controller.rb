@@ -83,7 +83,9 @@ class ElementsController < ApplicationController
   def destroy
     Hotel.each do |h|
        h.menus.each do |m|
-           m.sottomenus.find_by(id_luogo: @element.id_elemento).destroy
+           if m.sottomenus.find_by(id_luogo: @element.id_elemento)!=nil
+                m.sottomenus.find_by(id_luogo: @element.id_elemento).destroy
+           end
        end
     end
     @element.destroy
