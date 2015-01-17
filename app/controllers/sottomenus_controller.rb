@@ -28,7 +28,6 @@ class SottomenusController < ApplicationController
   def create
     respond_to do |format|
 
-        shifta(@menu.sottomenus, "posizione_sottomenu", @menu.sottomenus.build.posizione_sottomenu)  
 
         if params[:apply_all] == "applica a tutti"
             Hotel.each do |h|
@@ -42,6 +41,7 @@ class SottomenusController < ApplicationController
             end
         else #se ho premuto create invece di applica a tutti
             @sottomenu = @menu.sottomenus.build(sottomenu_params)
+            shifta(@menu.sottomenus, @sottomenu.posizione_sottomenu)
             if @sottomenu.save
             else
                 format.html { render :new }
@@ -98,15 +98,13 @@ class SottomenusController < ApplicationController
     end
   end
 
-  def shifta(classe, attr, position) 
+  def shifta(classe, position) 
     @classe=classe
-    @classe.each do |p|
-      @conflict = p.find_by(attr: position)
+    @conflict = @classe.find_by(posizione_sottomenu: position)
       if @conflict != nil
-        @conflict.attr +=1
-        shifta(@classe, attr, @conflict.attr)
+        @conflict.posizione_sottomenu+=1
+        shifta(@classe, @conflict.posizione_sottomenu)
       end
-    end
   end
 
   private
