@@ -7,6 +7,7 @@ class Language
   field :nome, type: String
   field :link_bandiera, type: String
   has_mongoid_attached_file :bandiera,
+                            :preserve_files => true,
                             :url => "/database/img/:fingerprint.:extension"#,
                             #:styles => {
                             #            :original => '470x174!'

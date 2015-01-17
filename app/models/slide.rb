@@ -8,6 +8,7 @@ class Slide
   #default_scope -> { order_by(:numero => :asc) }
   field :link_slide, type:String
   has_mongoid_attached_file :slide,  
+                            :preserve_files => true,
                             :url => "/database/img/:fingerprint.:extension"
   validates_attachment_content_type :slide, :content_type => ["image/jpg", "image/jpeg", "image/png", "image/gif"]
 end
