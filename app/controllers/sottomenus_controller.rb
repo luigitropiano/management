@@ -26,27 +26,28 @@ class SottomenusController < ApplicationController
   # POST /sottomenus
   # POST /sottomenus.json
   def create
-    @sottomenu = @menu.sottomenus.build(sottomenu_params)
-
     respond_to do |format|
-      if @sottomenu.save
         if params[:apply_all] == "applica a tutti"
             Hotel.each do |h|
                 @menu1 = h.menus.find_by(id_menu_principale: @menu.id_menu_principale)
-                if @menu1.sottomenus.build(menu_params).save #uso if come try in android
+                @sottomenu1 = @menu1.sottomenus.build(menu_params) #uso if come try in android
+                if @sottomenu1.save
                 else
                     format.html { render :new }
-                    format.json { render json: @menu.errors, status: :unprocessable_entity }
+                    format.json { render json: @sottomenu1.errors, status: :unprocessable_entity }
                 end
             end
+        else #se ho premuto create invece di applica a tutti
+            @sottomenu = @menu.sottomenus.build(sottomenu_params)
+            if @sottomenu.save
+            else
+                format.html { render :new }
+                format.json { render json: @sottomenu.errors, status: :unprocessable_entity }
+            end
         end
-       #format.html { redirect_to [@hotel, @menu, @sottomenu], notice: 'Sottomenu was successfully created.' }
+        # se sono arrivato qui non ho avuto errori allora:
         format.html { redirect_to hotel_menu_sottomenus_url(@hotel, @menu) }
         format.json { render :show, status: :created, location: @sottomenu }
-      else
-        format.html { render :new }
-        format.json { render json: @sottomenu.errors, status: :unprocessable_entity }
-      end
     end
   end
 
@@ -54,32 +55,40 @@ class SottomenusController < ApplicationController
   # PATCH/PUT /sottomenus/1.json
   def update
     respond_to do |format|
-      if @sottomenu.update_attributes(sottomenu_params)
         if params[:apply_all] == "applica a tutti"
             Hotel.each do |h|
                 @menu1 = h.menus.find_by(id_menu_principale: @menu.id_menu_principale)
                 @sottomenu1 = @menu1.sottomenus.find_by(id_luogo: @sottomenu.id_luogo)
-                if @sottomenu1.update_attributes(sottomenu_params)#uso if per sicurezza come try in android
+                if @sottomenu1.update_attributes(sottomenu_params)#uso if come try in android
                 else
                     format.html { render :new }
-                    format.json { render json: @menu.errors, status: :unprocessable_entity }
+                    format.json { render json: @sottomenu1.errors, status: :unprocessable_entity }
                 end
             end
+        else
+            if @sottomenu.update_attributes(sottomenu_params)
+            else
+                format.html { render :new }
+                format.json { render json: @sottomenu.errors, status: :unprocessable_entity }
+            end
         end
-        #format.html { redirect_to [@hotel, @menu, @sottomenu], notice: 'Sottomenu was successfully updated.' }
         format.html { redirect_to hotel_menu_sottomenus_url(@hotel, @menu) }
         format.json { head :no_content }
-      else
-        format.html { render :edit }
-        format.json { render json: @sottomenu.errors, status: :unprocessable_entity }
-      end
     end
   end
 
   # DELETE /sottomenus/1
   # DELETE /sottomenus/1.json
   def destroy
-    @sottomenu.destroy
+    if params[:apply_all] == "applica a tutti"
+        @id_sottomenu = @sottomenu.id_luogo #salvo l'id che se no andrebbe perso al destroy
+        Hotel.each do |h|
+           @menu1 = h.menus.find_by(id_menu_principale: @menu.id_menu_principale)
+           @menu1.sottomenus.find_by(id_luogo: @id_sottomenu).destroy
+        end
+    else 
+        @sottomenu.destroy
+    end
     respond_to do |format|
       format.html { redirect_to hotel_menu_sottomenus_url(@hotel, @menu) }
       format.json { head :no_content }

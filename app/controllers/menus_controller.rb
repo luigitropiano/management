@@ -26,25 +26,27 @@ class MenusController < ApplicationController
   # POST /menus
   # POST /menus.json
   def create
-    @menu = @hotel.menus.build(menu_params)
     respond_to do |format|
-      if @menu.save
         if params[:apply_all] == "applica a tutti"
             Hotel.each do |h|
-                if h.menus.build(menu_params).save #uso if per sicurezza come fosse try in android
+                @menu1 = h.menus.build(menu_params)
+                if @menu1.save #uso if come fosse try in android
                 else
                     format.html { render :new }
-                    format.json { render json: @menu.errors, status: :unprocessable_entity }
+                    format.json { render json: @menu1.errors, status: :unprocessable_entity }
                 end
             end
+        else #se ho premuto create invece di applica a tutti
+            @menu = @hotel.menus.build(menu_params)
+            if @menu.save
+            else
+                format.html { render :new }
+                format.json { render json: @menu.errors, status: :unprocessable_entity }
+            end
         end
-        #format.html { redirect_to [@hotel, @menu], notice: 'Menu was successfully created.' }
+        # se sono arrivato qui non ho avuto errori allora:
         format.html { redirect_to hotel_menus_url(@hotel) }
         format.json { render :show, status: :created, location: @menu }
-      else
-        format.html { render :new }
-        format.json { render json: @menu.errors, status: :unprocessable_entity }
-      end
     end
   end
 
@@ -52,28 +54,41 @@ class MenusController < ApplicationController
   # PATCH/PUT /menus/1.json
   def update
     respond_to do |format|
-    @nome_menu_vecchio= @menu.id_menu_principale
-      if @menu.update_attributes(menu_params)
         if params[:apply_all] == "applica a tutti"
             Hotel.each do |h|
-                @menu1 = h.menus.find_by(id_menu_principale: @nome_menu_vecchio)
-                @menu1.update_attributes(menu_params)
+                @menu1 = h.menus.find_by(id_menu_principale: @menu.id_menu_principale)
+                if @menu1.update_attributes(menu_params)
+                else
+                    format.html { render :edit }
+                    format.json { render json: @menu1.errors, status: :unprocessable_entity }
+                end 
+            end
+            format.html { redirect_to hotel_menus_url(@hotel) }
+            format.json { head :no_content }
+        else 
+            if @menu.update_attributes(menu_params)
+            else
+                format.html { render :edit }
+                format.json { render json: @menu.errors, status: :unprocessable_entity }
             end
         end
-        #format.html { redirect_to [@hotel, @menu], notice: 'Menu was successfully updated.' }
+        # se sono arrivato qui non ho avuto errori allora:
         format.html { redirect_to hotel_menus_url(@hotel) }
         format.json { head :no_content }
-      else
-        format.html { render :edit }
-        format.json { render json: @menu.errors, status: :unprocessable_entity }
-      end
     end
   end
 
   # DELETE /menus/1
   # DELETE /menus/1.json
   def destroy
-    @menu.destroy
+    if params[:apply_all] == "applica a tutti"
+        @id_menu = @menu.id_menu_principale
+        Hotel.each do |h|
+            h.menus.find_by(id_menu_principale: @id_menu).destroy
+        end
+    else 
+        @menu.destroy
+    end
     respond_to do |format|
       format.html { redirect_to hotel_menus_url(@hotel) }
       format.json { head :no_content }
