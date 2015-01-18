@@ -37,6 +37,7 @@ class MenusController < ApplicationController
                 end
             end
         else #se ho premuto create invece di applica a tutti
+            shifta(@hotel.menus, menu_params[:posizione_menu_principale])
             @menu = @hotel.menus.build(menu_params)
             if @menu.save
             else
@@ -94,6 +95,29 @@ class MenusController < ApplicationController
       format.json { head :no_content }
     end
   end
+
+  def shifta(classe, position) 
+    @position=position.to_i
+    @conflict = classe.find_by(posizione_menu_principale: @position)
+      if @conflict != nil
+        @position += 1
+        shifta(classe, @position)
+        @conflict = classe.find_by(posizione_menu_principale: position.to_i)
+        @conflict.posizione_menu_principale += 1
+        @conflict.save
+      end
+  end
+
+#  def shifta(classe, position) 
+#    @classe=classe
+#    @position=position.to_i
+#    @classe.each do |a|
+#      if a.posizione_menu_principale >= @position
+#        a.posizione_menu_principale += 1
+#        a.save
+#      end
+#    end
+#  end
 
   private
     # Use callbacks to share common setup or constraints between actions.
