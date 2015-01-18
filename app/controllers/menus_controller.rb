@@ -37,7 +37,7 @@ class MenusController < ApplicationController
                 end
             end
         else #se ho premuto create invece di applica a tutti
-            shifta(@hotel.menus, menu_params[:posizione_menu_principale])
+            shifta_on_create(@hotel.menus, menu_params[:posizione_menu_principale])
             @menu = @hotel.menus.build(menu_params)
             if @menu.save
             else
@@ -67,6 +67,7 @@ class MenusController < ApplicationController
             format.html { redirect_to hotel_menus_url(@hotel) }
             format.json { head :no_content }
         else 
+            shifta_on_update(@hotel.menus, @menu.posizione_menu_principale, menu_params[:posizione_menu_principale])
             if @menu.update_attributes(menu_params)
             else
                 format.html { render :edit }
@@ -88,7 +89,7 @@ class MenusController < ApplicationController
             h.menus.find_by(id_menu_principale: @id_menu).destroy
         end
     else 
-        shifta_down(@hotel.menus, @menu.posizione_menu_principale)
+        shifta_on_destroy(@hotel.menus, @menu.posizione_menu_principale)
         @menu.destroy
     end
     respond_to do |format|
@@ -97,12 +98,12 @@ class MenusController < ApplicationController
     end
   end
 
-  def shifta(classe, position) 
+  def shifta_on_create(classe, position) 
     @position=position.to_i
     @conflict = classe.find_by(posizione_menu_principale: @position)
       if @conflict != nil
         @position += 1
-        shifta(classe, @position)
+        shifta_on_create(classe, @position)
         @conflict = classe.find_by(posizione_menu_principale: position.to_i)
         @conflict.posizione_menu_principale += 1
         @conflict.save
@@ -120,14 +121,30 @@ class MenusController < ApplicationController
 #    end
 #  end
 
-  def shifta_down(classe, position) 
+  def shifta_on_update(classe, old_position, new_position) 
+    @old_position = old_position.to_i
+    @new_position = new_position.to_i
+    if @new_position < @old_position
+      shifta_on_create(classe, @new_position)
+    elsif @new_position > @old_position
+      @i = @new_position - @old_position
+      @i.times  {
+      @conflict = classe.find_by(posizione_menu_principale: @old_position + 1)
+      @conflict.posizione_menu_principale = @old_position
+      @conflict.save
+      @old_position += 1
+      }
+    end
+  end
+
+  def shifta_on_destroy(classe, position) 
     @next=position.to_i + 1
     @conflict = classe.find_by(posizione_menu_principale: @next)
       if @conflict != nil
         @position = position.to_i
         @conflict.posizione_menu_principale = @position
         @conflict.save
-        shifta_down(classe, @next)
+        shifta_on_destroy(classe, @next)
       end
   end
 
