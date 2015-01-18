@@ -27,27 +27,29 @@ class MenusController < ApplicationController
   # POST /menus.json
   def create
     respond_to do |format|
-        if params[:apply_all] != nil 
-            Hotel.each do |h|
-                @menu1 = h.menus.build(menu_params)
-                if @menu1.save #uso if come fosse try in android
-                else
-                    format.html { render :new }
-                    format.json { render json: @menu1.errors, status: :unprocessable_entity }
-                end
-            end
-        else #se ho premuto create invece di applica a tutti
-            shifta_on_create(@hotel.menus, menu_params[:posizione_menu_principale])
-            @menu = @hotel.menus.build(menu_params)
-            if @menu.save
-            else
-                format.html { render :new }
-                format.json { render json: @menu.errors, status: :unprocessable_entity }
-            end
+      if params[:apply_all] != nil 
+        Hotel.each do |h|
+          @menu1 = h.menus.build(menu_params)
+          @menu1.posizione_menu_principale = shift_all(h.menus, menu_params[:posizione_menu_principale])
+          @menu1.save
+          if @menu1.save #uso if come fosse try in android
+          else
+            format.html { render :new }
+            format.json { render json: @menu1.errors, status: :unprocessable_entity }
+          end
         end
-        # se sono arrivato qui non ho avuto errori allora:
-        format.html { redirect_to hotel_menus_url(@hotel) }
-        format.json { render :show, status: :created, location: @menu }
+      else #se ho premuto create invece di applica a tutti
+        shifta_on_create(@hotel.menus, menu_params[:posizione_menu_principale])
+        @menu = @hotel.menus.build(menu_params)
+        if @menu.save
+        else
+            format.html { render :new }
+            format.json { render json: @menu.errors, status: :unprocessable_entity }
+        end
+      end
+      # se sono arrivato qui non ho avuto errori allora:
+      format.html { redirect_to hotel_menus_url(@hotel) }
+      format.json { render :show, status: :created, location: @menu }
     end
   end
 
@@ -55,28 +57,28 @@ class MenusController < ApplicationController
   # PATCH/PUT /menus/1.json
   def update
     respond_to do |format|
-        if params[:apply_all] != nil
-            Hotel.each do |h|
-                @menu1 = h.menus.find_by(id_menu_principale: @menu.id_menu_principale)
-                if @menu1.update_attributes(menu_params)
-                else
-                    format.html { render :edit }
-                    format.json { render json: @menu1.errors, status: :unprocessable_entity }
-                end 
-            end
-            format.html { redirect_to hotel_menus_url(@hotel) }
-            format.json { head :no_content }
-        else 
-            shifta_on_update(@hotel.menus, @menu.posizione_menu_principale, menu_params[:posizione_menu_principale])
-            if @menu.update_attributes(menu_params)
-            else
-                format.html { render :edit }
-                format.json { render json: @menu.errors, status: :unprocessable_entity }
-            end
+      if params[:apply_all] != nil
+        Hotel.each do |h|
+          @menu1 = h.menus.find_by(id_menu_principale: @menu.id_menu_principale)
+          if @menu1.update_attributes(menu_params)
+          else
+              format.html { render :edit }
+              format.json { render json: @menu1.errors, status: :unprocessable_entity }
+          end
         end
-        # se sono arrivato qui non ho avuto errori allora:
         format.html { redirect_to hotel_menus_url(@hotel) }
         format.json { head :no_content }
+      else 
+        shifta_on_update(@hotel.menus, @menu.posizione_menu_principale, menu_params[:posizione_menu_principale])
+        if @menu.update_attributes(menu_params)
+        else
+            format.html { render :edit }
+            format.json { render json: @menu.errors, status: :unprocessable_entity }
+        end
+      end
+      # se sono arrivato qui non ho avuto errori allora:
+      format.html { redirect_to hotel_menus_url(@hotel) }
+      format.json { head :no_content }
     end
   end
 
@@ -135,6 +137,17 @@ class MenusController < ApplicationController
         @conflict.save
         shifta_on_destroy(classe, @next)
       end
+  end
+
+  def shift_all(classe, position)
+    @prev = position.to_i - 1
+    @conflict = classe.find_by(posizione_menu_principale: @prev)
+    if @conflict == nil and position.to_i > 0 
+      shift_all(classe, @prev)
+    else
+      shifta_on_create(classe, position.to_i)
+      return position.to_i
+    end
   end
 
   private
