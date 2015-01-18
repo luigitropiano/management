@@ -2,6 +2,7 @@ class Menu
   include Mongoid::Document
   embedded_in :hotel, inverse_of: :menus
   field :id_menu_principale, type: String
+  validates_uniqueness_of :id_menu_principale
   field :posizione_menu_principale, type: Integer
   #default_scope -> {asc(:posizione_menu_principale)}
   #validates_uniqueness_of :posizione_menu_principale
