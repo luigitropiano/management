@@ -40,7 +40,7 @@ class SottomenusController < ApplicationController
                 end
             end
         else #se ho premuto create invece di applica a tutti
-            shifta(@menu.sottomenus, sottomenu_params[:posizione_sottomenu])
+            shifta_on_create(@menu.sottomenus, sottomenu_params[:posizione_sottomenu])
             @sottomenu = @menu.sottomenus.build(sottomenu_params)
             if @sottomenu.save
             else
@@ -69,7 +69,8 @@ class SottomenusController < ApplicationController
                 end
             end
         else
-            if @sottomenu.update_attributes(sottomenu_params)
+            shifta_on_update(@menu.sottomenus, @sottomenu.posizione_sottomenu, sottomenu_params[:posizione_sottomenu])
+            if @sottomenu.update_attributes(sottosottomenu_params)
             else
                 format.html { render :new }
                 format.json { render json: @sottomenu.errors, status: :unprocessable_entity }
@@ -90,6 +91,7 @@ class SottomenusController < ApplicationController
            @menu1.sottomenus.find_by(id_luogo: @id_sottomenu).destroy
         end
     else 
+        shifta_on_destroy(@menu.sottomenus, @sottomenu.posizione_sottomenu)
         @sottomenu.destroy
     end
     respond_to do |format|
@@ -98,15 +100,42 @@ class SottomenusController < ApplicationController
     end
   end
 
-  def shifta(classe, position) 
-    @classe=classe
-    @position=position
-    @conflict = @classe.find_by(posizione_sottomenu: @position)
+  def shifta_on_create(classe, position) 
+    @position=position.to_i
+    @conflict = classe.find_by(posizione_sottomenu: @position)
       if @conflict != nil
-        @temp = @conflict.posizione_sottomenu +1
-        @conflict.posizione_sottomenu+=1
-        shifta(@classe, @temp)
+        @position += 1
+        shifta_on_create(classe, @position)
+        @conflict = classe.find_by(posizione_sottomenu: position.to_i)
+        @conflict.posizione_sottomenu += 1
         @conflict.save
+      end
+  end
+
+  def shifta_on_update(classe, old_position, new_position) 
+    @old_position = old_position.to_i
+    @new_position = new_position.to_i
+    if @new_position < @old_position
+      shifta_on_create(classe, @new_position)
+    elsif @new_position > @old_position
+      @i = @new_position - @old_position
+      @i.times  {
+      @conflict = classe.find_by(posizione_sottomenu: @old_position + 1)
+      @conflict.posizione_sottomenu = @old_position
+      @conflict.save
+      @old_position += 1
+      }
+    end
+  end
+
+  def shifta_on_destroy(classe, position) 
+    @next=position.to_i + 1
+    @conflict = classe.find_by(posizione_sottomenu: @next)
+      if @conflict != nil
+        @position = position.to_i
+        @conflict.posizione_sottomenu = @position
+        @conflict.save
+        shifta_on_destroy(classe, @next)
       end
   end
 
