@@ -27,7 +27,7 @@ class MenusController < ApplicationController
   # POST /menus.json
   def create
     respond_to do |format|
-        if params[:apply_all] == "applica a tutti"
+        if params[:apply_all] != nil 
             Hotel.each do |h|
                 @menu1 = h.menus.build(menu_params)
                 if @menu1.save #uso if come fosse try in android
@@ -55,7 +55,7 @@ class MenusController < ApplicationController
   # PATCH/PUT /menus/1.json
   def update
     respond_to do |format|
-        if params[:apply_all] == "applica a tutti"
+        if params[:apply_all] != nil
             Hotel.each do |h|
                 @menu1 = h.menus.find_by(id_menu_principale: @menu.id_menu_principale)
                 if @menu1.update_attributes(menu_params)
@@ -83,7 +83,7 @@ class MenusController < ApplicationController
   # DELETE /menus/1
   # DELETE /menus/1.json
   def destroy
-    if params[:apply_all] == "applica a tutti"
+    if params[:applica] != nil
         @id_menu = @menu.id_menu_principale
         Hotel.each do |h|
             h.menus.find_by(id_menu_principale: @id_menu).destroy
@@ -109,17 +109,6 @@ class MenusController < ApplicationController
         @conflict.save
       end
   end
-
-#  def shifta(classe, position) 
-#    @classe=classe
-#    @position=position.to_i
-#    @classe.each do |a|
-#      if a.posizione_menu_principale >= @position
-#        a.posizione_menu_principale += 1
-#        a.save
-#      end
-#    end
-#  end
 
   def shifta_on_update(classe, old_position, new_position) 
     @old_position = old_position.to_i
