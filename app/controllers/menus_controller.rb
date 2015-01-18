@@ -88,6 +88,7 @@ class MenusController < ApplicationController
             h.menus.find_by(id_menu_principale: @id_menu).destroy
         end
     else 
+        shifta_down(@hotel.menus, @menu.posizione_menu_principale)
         @menu.destroy
     end
     respond_to do |format|
@@ -118,6 +119,17 @@ class MenusController < ApplicationController
 #      end
 #    end
 #  end
+
+  def shifta_down(classe, position) 
+    @next=position.to_i + 1
+    @conflict = classe.find_by(posizione_menu_principale: @next)
+      if @conflict != nil
+        @position = position.to_i
+        @conflict.posizione_menu_principale = @position
+        @conflict.save
+        shifta_down(classe, @next)
+      end
+  end
 
   private
     # Use callbacks to share common setup or constraints between actions.
