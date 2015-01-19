@@ -32,7 +32,8 @@ class CouponsController < ApplicationController
  
     respond_to do |format|
       if @coupon.save
-        format.html { redirect_to [@element, @coupon], notice: 'Coupon was successfully created.' }
+        #format.html { redirect_to [@element, @coupon], notice: 'Coupon was successfully created.' }
+        format.html { redirect_to element_coupons_url(@element) }
         format.json { render :show, status: :created, location: @coupon }
       else
         format.html { render :new }
@@ -46,7 +47,8 @@ class CouponsController < ApplicationController
   def update
     respond_to do |format|
       if @coupon.update(coupon_params)
-        format.html { redirect_to [@element, @coupon], notice: 'Coupon was successfully updated.' }
+        #format.html { redirect_to [@element, @coupon], notice: 'Coupon was successfully updated.' }
+        format.html { redirect_to element_coupons_url(@element) }
         format.json { render :show, status: :ok, location: @coupon }
       else
         format.html { render :edit }
