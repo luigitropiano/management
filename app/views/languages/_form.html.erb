@@ -21,9 +21,15 @@
         <%= f.text_field :lingua %>
     </div>
   <%end%>
+
+  <% @count = Language.all.count + 1%>
   <div class="field">
-    <%= f.label :numero %><br>
-    <%= f.number_field :numero %>
+    <%= f.label :numero %><br> 
+    <% unless @language.persisted? %>
+      <%= f.number_field :numero, min: 1, max:@count, :value => @count%> 
+    <% else %>
+      <%= f.number_field :numero, min: 1, max:@count, :value => @language.numero%> 
+    <% end %>
   </div>
     <div class="field">
         <%= f.label :nome %><br>
