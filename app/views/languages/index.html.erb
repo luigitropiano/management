@@ -1,5 +1,5 @@
 <div id="titolo_hotel" class="row">
-  <div class="col-md-12 hero-feature">
+  <div class="col-md-12">
     <h2 
       class="sub-header">Elenco Lingue
       <%= link_to 'Aggiungi nuova lingua', new_language_path, :class => "btn btn-success pull-right" %>
@@ -8,17 +8,19 @@
 </div>
 
 <div class="row text-center">
-  <% @languages.each do |language| %>
-    <div class="col-md-3 col-sm-6 hero-feature">
-      <div class="img-rounded">
-        <% if language.bandiera? %>
-        <%= link_to image_tag(language.bandiera.url, size: "80x50"), edit_language_path(language) %>
-        <% else %>
-        <%= link_to image_tag("http://placehold.it/200x100&text=Missing"), edit_language_path(language) %>
-        <% end %>
-        <h4><%= language.numero %></h4> 
-        <h3><%= language.nome %></h3> 
-      </div>
-    </div>
-    <% end %>
+ <% @languages.each do |language| %>
+   <div class="col-md-3 col-sm-6 hero-feature">
+         <h3><%= language.nome %></h3> 
+       <% if language.bandiera? %>
+         <%= image_tag(language.bandiera.url, size: "80x50") %>
+       <% else %>
+         <%= image_tag("http://placehold.it/200x100&text=Missing") %>
+       <% end %>
+         <h4><%= language.numero %></h4> 
+           <p>
+           <a <%= link_to 'Modifica', edit_language_path(language), :class => "btn btn-primary" %> </a>
+           <a <%= link_to 'Elimina', @language, method: :delete, data: { confirm: 'Are you sure?' }, :class => "btn btn-danger" %> </a>
+           </p>
+   </div>
+ <% end %>
 </div>
