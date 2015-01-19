@@ -54,6 +54,16 @@ Rails.application.routes.draw do
 
   get 'element/show'
 
+ #  resources :languages
+
+  get 'language/new'
+
+  get 'language/edit'
+
+  get 'language/delete'
+
+  get 'language/show'
+
   # The priority is based upon order of creation: first created -> highest priority.
   # See how all your routes lay out with "rake routes".
 
