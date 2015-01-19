@@ -1,5 +1,5 @@
 <div class="row">
-  <div class="col-md-12 hero-feature">
+  <div class="col-md-12">
     <h2 
       class="sub-header">Sponsors
         <%= link_to "Torna all'Hotel", hotel_path(@hotel), :class => "btn btn-default pull-right" %>
@@ -10,7 +10,7 @@
 
 
 
-<h4>Piccoli</h4>
+<h3>Piccoli</h3>
 <div class="row text-center">
     <% @sponsors.each do |sponsor| %>
       <% if sponsor.dimensione == "s" %>
@@ -27,7 +27,7 @@
     <% end %> 
 </div>
 
-<h4>Medi</h4>
+<h3>Medi</h3>
 <div class="row text-center">
     <% @sponsors.each do |sponsor| %>
       <% if sponsor.dimensione == "m" %>
@@ -44,7 +44,7 @@
     <% end %> 
 </div>
 
-<h4>Grandi</h4>
+<h3>Grandi</h3>
 <div class="row text-center">
     <% @sponsors.each do |sponsor| %>
       <% if sponsor.dimensione == "b" %>
