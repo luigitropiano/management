@@ -12,30 +12,33 @@
   <% end %>
 
   <div class="row">
-      <div class="col-sm-6">
-          <div class="form-group">
-              <div class="field">
-                  <%= f.label :immagine %><br>
-                  <%= f.file_field :immagine %>
-              </div>
-           <%unless @element.persisted? %>
-              <div class="field">
-                  <%= f.label :id_bottone %><br>
-                  <%= f.text_field :id_bottone, :class => "form-control" %>
-              </div>
-          <%end%>
-              <div class="field">
-                  <%= f.label :tipo %><br>
-                  <%= f.select :tipo, options_for_select([["Menu principale", "menu_principale"], ["Bottone di Navigazione", "bottone_navigazione"]]) %>
-              </div>
-              <div class="field">
-                  <%= f.label :link_immagine %><br>
-                  <%= f.text_field :link_immagine, :class => "form-control" %>
-              </div>
-              <div class="actions">
-                  <%= f.submit %>
-              </div>
+    <div class="col-sm-6">
+      <div class="form-group">
+        <div class="field">
+          <%= f.label :immagine %><br>
+          <%= f.file_field :immagine %>
+        </div>
+        <% unless @button.persisted? %>
+          <div class="field">
+            <%= f.label :id_bottone %><br>
+            <%= f.text_field :id_bottone, :class => "form-control" %>
           </div>
+        <% end %>
+        <div class="field">
+          <%= f.label :tipo %><br>
+          <%= f.select :tipo, options_for_select([["Menu principale", "menu_principale"], ["Bottone di Navigazione", "bottone_navigazione"]]) %>
+        </div>
+
+<!-- 
+        <div class="field">
+            <%#= f.label :link_immagine %><br>
+            <%#= f.text_field :link_immagine, :class => "form-control" %>
+        </div>
+-->
+        <div class="actions">
+          <%= f.submit %>
+        </div>
       </div>
+    </div>
   </div>
 <% end %>
