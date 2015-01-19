@@ -27,7 +27,7 @@ class LanguagesController < ApplicationController
   def create
     @language = Language.new(language_params)
     @estensione_bandiera= File.extname(@language.bandiera_file_name)
-    @language.link_bandiera= "img/" + @language.bandiera + @estensione_bandiera
+    @language.link_bandiera= "img/" + @language.bandiera_fingerprint + @estensione_bandiera
  
     respond_to do |format|
       if @language.save
