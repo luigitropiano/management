@@ -14,11 +14,13 @@
     <div class="col-md-3 col-sm-6 hero-feature">
       <div class="img-rounded">
         <% if button.immagine? %>
-        <%= link_to image_tag(button.immagine.url, size: "200x100"), button %>
+        <%= link_to image_tag(button.immagine.url, size: "200x100"), edit_button_path(button) %>
         <% else %>
-        <%= link_to image_tag("http://placehold.it/200x100&text=Missing"), button %>
+        <%= link_to image_tag("http://placehold.it/200x100&text=Missing"), edit_button_path(button) %>
         <% end %>
         <h4><%= button.id_bottone %></h4> 
+        <%= link_to 'Taduci', button_details_path(button), :class => "btn btn-primary" %>
+        <%= link_to 'Elimina', @button, method: :delete, data: { confirm: 'Are you sure?' }, :class => "btn btn-danger" %>
       </div>
     </div>
     <% end %>
@@ -32,11 +34,13 @@
     <div class="col-md-3 col-sm-6 hero-feature">
       <div class="img-rounded">
         <% if button.immagine? %>
-        <%= link_to image_tag(button.immagine.url, size: "200x100"), button %>
+        <%= link_to image_tag(button.immagine.url, size: "200x100"), edit_button_path(button) %>
         <% else %>
-        <%= link_to image_tag("http://placehold.it/200x100&text=Missing"), button %>
+        <%= link_to image_tag("http://placehold.it/200x100&text=Missing"), edit_button_path(button) %>
         <% end %>
         <h4><%= button.id_bottone %></h4> 
+        <%= link_to 'Traduci', button_details_path(button), :class => "btn btn-primary" %>
+        <%= link_to 'Elimina', @button, method: :delete, data: { confirm: 'Are you sure?' }, :class => "btn btn-danger" %>
       </div>
     </div>
     <% end %>
