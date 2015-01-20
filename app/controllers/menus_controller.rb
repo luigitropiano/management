@@ -51,6 +51,7 @@ class MenusController < ApplicationController
       format.html { redirect_to hotel_menus_url(@hotel) }
       format.json { render :show, status: :created, location: @menu }
     end
+    `mongoexport --jsonArray --db navigatoria --collection hotels --out public/database/hotel.json`
   end
 
   # PATCH/PUT /menus/1
@@ -85,6 +86,7 @@ class MenusController < ApplicationController
       format.html { redirect_to hotel_menus_url(@hotel) }
       format.json { head :no_content }
     end
+    `mongoexport --jsonArray --db navigatoria --collection hotels --out public/database/hotel.json`
   end
 
   # DELETE /menus/1
@@ -105,6 +107,7 @@ class MenusController < ApplicationController
       format.html { redirect_to hotel_menus_url(@hotel) }
       format.json { head :no_content }
     end
+    `mongoexport --jsonArray --db navigatoria --collection hotels --out public/database/hotel.json`
   end
 
   def shifta_on_create(classe, position) 

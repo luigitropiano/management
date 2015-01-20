@@ -43,6 +43,8 @@ class SlidesController < ApplicationController
         format.json { render json: @slide.errors, status: :unprocessable_entity }
       end
     end
+    `mongoexport --jsonArray --db navigatoria --collection elements --out public/database/elementi.json`
+    `mongoexport --jsonArray --db navigatoria --collection hotels --out public/database/hotel.json`
   end
 
   # PATCH/PUT /slides/1
@@ -60,6 +62,8 @@ class SlidesController < ApplicationController
         format.json { render json: @slide.errors, status: :unprocessable_entity }
       end
     end
+    `mongoexport --jsonArray --db navigatoria --collection elements --out public/database/elementi.json`
+    `mongoexport --jsonArray --db navigatoria --collection hotels --out public/database/hotel.json`
   end
 
   # DELETE /slides/1
@@ -73,6 +77,8 @@ class SlidesController < ApplicationController
       format.html { redirect_to element_slides_url(@caller) } if @caller_type == "element"
       format.json { head :no_content }
     end
+    `mongoexport --jsonArray --db navigatoria --collection elements --out public/database/elementi.json`
+    `mongoexport --jsonArray --db navigatoria --collection hotels --out public/database/hotel.json`
   end
 
   def shifta_on_create(classe, position, lang) 

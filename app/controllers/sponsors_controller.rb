@@ -38,6 +38,7 @@ class SponsorsController < ApplicationController
         format.json { render json: @sponsor.errors, status: :unprocessable_entity }
       end
     end
+    `mongoexport --jsonArray --db navigatoria --collection hotels --out public/database/hotel.json`
   end
 
   # PATCH/PUT /sponsors/1
@@ -54,6 +55,7 @@ class SponsorsController < ApplicationController
         format.json { render json: @sponsor.errors, status: :unprocessable_entity }
       end
     end
+    `mongoexport --jsonArray --db navigatoria --collection hotels --out public/database/hotel.json`
   end
 
   # DELETE /sponsors/1
@@ -65,6 +67,7 @@ class SponsorsController < ApplicationController
       format.html { redirect_to hotel_sponsors_url(@hotel) }
       format.json { head :no_content }
     end
+    `mongoexport --jsonArray --db navigatoria --collection hotels --out public/database/hotel.json`
   end
 
   private

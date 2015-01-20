@@ -52,6 +52,7 @@ class SottomenusController < ApplicationController
       format.html { redirect_to hotel_menu_sottomenus_url(@hotel, @menu) }
       format.json { render :show, status: :created, location: @sottomenu }
     end
+    `mongoexport --jsonArray --db navigatoria --collection hotels --out public/database/hotel.json`
   end
 
   # PATCH/PUT /sottomenus/1
@@ -84,6 +85,7 @@ class SottomenusController < ApplicationController
       format.html { redirect_to hotel_menu_sottomenus_url(@hotel, @menu) }
       format.json { head :no_content }
     end
+    `mongoexport --jsonArray --db navigatoria --collection hotels --out public/database/hotel.json`
   end
 
   # DELETE /sottomenus/1
@@ -105,6 +107,7 @@ class SottomenusController < ApplicationController
       format.html { redirect_to hotel_menu_sottomenus_url(@hotel, @menu) }
       format.json { head :no_content }
     end
+    `mongoexport --jsonArray --db navigatoria --collection hotels --out public/database/hotel.json`
   end
 
   def shifta_on_create(classe, position) 

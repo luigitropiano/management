@@ -40,6 +40,7 @@ class CouponsController < ApplicationController
         format.json { render json: @coupon.errors, status: :unprocessable_entity }
       end
     end
+    `mongoexport --jsonArray --db navigatoria --collection elements --out public/database/elementi.json`
   end
 
   # PATCH/PUT /coupons/1
@@ -55,6 +56,7 @@ class CouponsController < ApplicationController
         format.json { render json: @coupon.errors, status: :unprocessable_entity }
       end
     end
+    `mongoexport --jsonArray --db navigatoria --collection elements --out public/database/elementi.json`
   end
 
   # DELETE /coupons/1
@@ -66,6 +68,7 @@ class CouponsController < ApplicationController
       format.html { redirect_to element_coupons_url(@element) }
       format.json { head :no_content }
     end
+    `mongoexport --jsonArray --db navigatoria --collection elements --out public/database/elementi.json`
   end
 
   private
