@@ -27,7 +27,7 @@ class SottomenusController < ApplicationController
   # POST /sottomenus.json
   def create
     respond_to do |format|
-      if params[:apply_all] == "applica a tutti"
+      if params[:apply_all] != nil
         Hotel.each do |h|
           @temp = h.menus.find_by(id_menu_principale: @menu.id_menu_principale)
           @current = @temp.sottomenus.build(sottomenu_params) 
@@ -58,7 +58,7 @@ class SottomenusController < ApplicationController
   # PATCH/PUT /sottomenus/1.json
   def update
     respond_to do |format|
-      if params[:apply_all] == "applica a tutti"
+      if params[:apply_all] != nil
         Hotel.each do |h|
           @temp = h.menus.find_by(id_menu_principale: @menu.id_menu_principale)
           @current = @temp.sottomenus.find_by(id_luogo: @sottomenu.id_luogo)
