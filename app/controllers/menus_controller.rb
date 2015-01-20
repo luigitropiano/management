@@ -39,7 +39,7 @@ class MenusController < ApplicationController
           end
         end
       else #se ho premuto create invece di applica a tutti
-        shifta_up(@hotel.menus, menu_params[:posizione_menu_principale])
+        shifta_on_create(@hotel.menus, menu_params[:posizione_menu_principale])
         @menu = @hotel.menus.build(menu_params)
         if @menu.save
         else
@@ -107,12 +107,12 @@ class MenusController < ApplicationController
     end
   end
 
-  def shifta_up(classe, position) 
+  def shifta_on_create(classe, position) 
     @position=position.to_i
     @conflict = classe.find_by(posizione_menu_principale: @position)            # controlla la posizione
       if @conflict != nil                                                       # se non è nil => recursion (controlla quella successiva) 
         @position += 1                                                          # e poi salva lì
-        shifta_up(classe, @position)
+        shifta_on_create(classe, @position)
         @conflict = classe.find_by(posizione_menu_principale: position.to_i)
         @conflict.posizione_menu_principale += 1
         @conflict.save
@@ -123,7 +123,7 @@ class MenusController < ApplicationController
     @old_position = old_position.to_i
     @new_position = new_position.to_i
     if @new_position < @old_position
-      shifta_up(classe, @new_position)  # sposta avanti tutto a partire da new_position
+      shifta_on_create(classe, @new_position)  # sposta avanti tutto a partire da new_position
       shifta_on_destroy(classe, @old_position)  # risposta indietro tutto a partire da old_position
     elsif @new_position > @old_position
       while @old_position < @new_position and classe.find_by(posizione_menu_principale: @old_position + 1) != nil
@@ -144,8 +144,8 @@ class MenusController < ApplicationController
     @conflict = classe.find_by(posizione_menu_principale: @prev)    # controlla posizione precedente
     if @conflict == nil and position.to_i > 0                       # se è nil e maggiore di 0 => recursion
       shifta_last(classe, @prev)
-    else                                                            # quando non è più nil o è 0 shifta_up per sicurezza (nel caso esce subito) 
-      shifta_up(classe, position.to_i)                              # e ritorna la posizione in cui salvare
+    else                                                            # quando non è più nil o è 0 shifta_on_create per sicurezza (nel caso esce subito) 
+      shifta_on_create(classe, position.to_i)                       # e ritorna la posizione in cui salvare
       return position.to_i
     end
   end
