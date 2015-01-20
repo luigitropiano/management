@@ -17,10 +17,15 @@
   </div>
   <%unless @language.persisted? %>
     <div class="field">
-        <%= f.label :lingua %><br>
-        <%= f.text_field :lingua %>
+      <%= f.label "Codice lingua" %><br>
+      <%= f.text_field :lingua, :placeholder => 'es: "it", "en", "fr"..' %>
     </div>
   <%end%>
+
+  <div class="field">
+    <%= f.label :nome %><br>
+    <%= f.text_field :nome, :placeholder => 'es: "Italiano", "English"..' %>
+  </div>
 
   <% @count = Language.all.count + 1%>
   <div class="field">
@@ -31,10 +36,6 @@
       <%= f.number_field :numero, min: 1, max:@count, :value => @language.numero%> 
     <% end %>
   </div>
-    <div class="field">
-        <%= f.label :nome %><br>
-        <%= f.text_field :nome %>
-    </div>
 <!--
   <div class="field">
     <%#= f.label :link_bandiera %><br>
