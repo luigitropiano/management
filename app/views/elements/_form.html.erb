@@ -52,12 +52,12 @@
           
             <div class="field">
               <%= f.label :tipo %><br>
-              <%= f.select :tipo, options_for_select([["Luogo", "luogo"], ["Monumento", "monumento"], ["Trasporto", "trasporto"]]) %>
+              <%= f.select :tipo, options_for_select([["Luogo", "luogo"], ["Monumento", "monumento"], ["Trasporto", "trasporto"]]), {}, :class => "btn btn-default dropdown-toggle" %>
             </div>
 
             <div class="field">
               <%= f.label :dimensione_visuale %><br>
-              <%= f.select :dimensione_visuale, options_for_select([["Piccolo", "s"], ["Grande", "b"]]) %>
+              <%= f.select :dimensione_visuale, options_for_select([["Piccolo", "s"], ["Grande", "b"]]), {}, :class => "btn btn-default dropdown-toggle" %>
             </div>
 
             <div class="field">

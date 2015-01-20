@@ -15,7 +15,7 @@
   <% if @detail.lingua == nil %>
     <div class="field">
       <%= f.label :lingua %><br>
-      <%= f.select :lingua, options_from_collection_for_select(Language.all, :lingua, :nome) %>
+      <%= f.select :lingua, options_from_collection_for_select(Language.all, :lingua, :nome), {}, :class => "btn btn-default dropdown-toggle" %>
     </div>
   <% end %>
 

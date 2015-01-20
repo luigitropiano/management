@@ -49,11 +49,11 @@
               </div>
               <div class="field">
                 <%= f.label :lingua_default_informazioni %>
-                <%= f.select :lingua_default_informazioni, options_from_collection_for_select(Language.all, :lingua, :nome) %>
+                <%= f.select :lingua_default_informazioni, options_from_collection_for_select(Language.all, :lingua, :nome), {}, :class => "btn btn-default dropdown-toggle" %>
               </div>
               <div class="field">
                 <%= f.label :lingua_default_slide %>
-                <%= f.select :lingua_default_slide, options_from_collection_for_select(Language.all, :lingua, :nome) %>
+                <%= f.select :lingua_default_slide, options_from_collection_for_select(Language.all, :lingua, :nome), {}, :class => "btn btn-default dropdown-toggle" %>
               </div>
               <div class="actions">
                 <%= f.submit "Applica", :class => "btn btn-success"%>

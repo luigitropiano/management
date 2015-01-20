@@ -16,7 +16,7 @@
 
   <div class="field">
     <%= f.label :id_luogo %><br>
-    <%= f.select :id_luogo, options_from_collection_for_select(@elementi, :id_elemento, :id_elemento, @sottomenu.id_luogo) %>
+    <%= f.select :id_luogo, options_from_collection_for_select(@elementi, :id_elemento, :id_elemento, @sottomenu.id_luogo), {}, :class => "btn btn-default dropdown-toggle" %>
   </div>
 
   <% @count = @menu.sottomenus.count + 1%>

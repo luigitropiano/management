@@ -17,7 +17,7 @@
   <% @bottoni=Button.all(tipo: "menu_principale")%>
     <div class="field">
       <%= f.label :id_menu_principale %><br>
-      <%= f.select :id_menu_principale, options_from_collection_for_select(@bottoni, :id_bottone, :id_bottone) %>
+      <%= f.select :id_menu_principale, options_from_collection_for_select(@bottoni, :id_bottone, :id_bottone), {}, :class => "btn btn-default dropdown-toggle" %>
     </div>
 
   <% end %>
