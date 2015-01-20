@@ -2,7 +2,7 @@
   <div class="col-md-12">
     <h2 
      class="sub-header"><%= @button.id_bottone %> 
-    <%= link_to 'Elimina Bottone', @button, method: :delete, data: { confirm: 'Are you sure?' }, :class => "btn btn-danger pull-right" %>
+    <%= link_to 'Elimina bottone', @button, method: :delete, data: { confirm: 'Are you sure?' }, :class => "btn btn-danger pull-right" %>
     <%= link_to 'Torna all\'elenco dei bottoni', buttons_path, :class => "btn btn-default pull-right" %>
     </h2>
     <p id="notice" class="alert"><%= notice %></p>
@@ -26,9 +26,9 @@
                     <td><strong>Tipo:</strong></td>
                     <% case @button.tipo %>
                     <% when "menu_principale" %>
-                      <td><%= "Menu Principale" %></td>
+                      <td><%= "Menu principale" %></td>
                     <% when "buttone_navigazione" %>
-                      <td><%= "Bottone di Navigazione" %></td>
+                      <td><%= "Bottone di navigazione" %></td>
                     <% end %>
                 </tr>
 
@@ -44,6 +44,6 @@
 <div class="row">
   <div class="col-sm-12">
     <%= link_to 'Modifica', edit_button_path(@button), :class => "btn btn-default" %>
-    <%= link_to 'Modifica Dettagli', button_details_path(@button), :class => "btn btn-info" %>
+    <%= link_to 'Modifica traduzioni', button_details_path(@button), :class => "btn btn-info" %>
   </div>
 </div>

@@ -112,18 +112,18 @@ class SottomenusController < ApplicationController
 
   def shifta_on_create(classe, position) 
     @position=position.to_i
-    @conflict = classe.find_by(posizione_sottomenu: @position)    # controlla la posizione
-      if @conflict != nil                                         # se non è nil => recursion (controlla quella successiva)
-        @position += 1                                            # e poi salva lì
+    @conflict = classe.find_by(posizione_sottomenu: @position)          # controlla la posizione
+      if @conflict != nil                                               # se non è nil => recursion (controlla quella successiva)
+        @position += 1                                                  # e poi salva lì
         shifta_on_create(classe, @position)
-        @conflict = classe.find_by(posizione_sottomenu: position.to_i)
+        @conflict = classe.find_by(posizione_sottomenu: position.to_i)  # nota: questo position.to_i e' diverso da @position!
         @conflict.posizione_sottomenu += 1
         @conflict.save
       end
   end
 
   def shifta_on_update(classe, old_position, new_position) 
-    @old_position = old_position.to_i
+    @old_position = old_position
     @new_position = new_position.to_i
     if @new_position < @old_position
       shifta_on_create(classe, @new_position)  # sposta avanti tutto a partire da new_position
@@ -154,10 +154,10 @@ class SottomenusController < ApplicationController
   end
 
   def shifta_on_destroy(classe, position) 
-    @next=position.to_i + 1
+    @next=position + 1
     @conflict = classe.find_by(posizione_sottomenu: @next)
       if @conflict != nil
-        @position = position.to_i
+        @position = position
         @conflict.posizione_sottomenu = @position
         @conflict.save
         shifta_on_destroy(classe, @next)
