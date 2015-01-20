@@ -27,26 +27,29 @@ class MenusController < ApplicationController
   # POST /menus.json
   def create
     respond_to do |format|
-        if params[:apply_all] == "applica a tutti"
-            Hotel.each do |h|
-                @menu1 = h.menus.build(menu_params)
-                if @menu1.save #uso if come fosse try in android
-                else
-                    format.html { render :new }
-                    format.json { render json: @menu1.errors, status: :unprocessable_entity }
-                end
-            end
-        else #se ho premuto create invece di applica a tutti
-            @menu = @hotel.menus.build(menu_params)
-            if @menu.save
-            else
-                format.html { render :new }
-                format.json { render json: @menu.errors, status: :unprocessable_entity }
-            end
+      if params[:apply_all] != nil 
+        Hotel.each do |h|
+          @current = h.menus.build(menu_params)
+          @current.posizione_menu_principale = shifta_last(h.menus, menu_params[:posizione_menu_principale])
+          @current.save
+          if @current.save #uso if come fosse try in android
+          else
+            format.html { render :new }
+            format.json { render json: @current.errors, status: :unprocessable_entity }
+          end
         end
-        # se sono arrivato qui non ho avuto errori allora:
-        format.html { redirect_to hotel_menus_url(@hotel) }
-        format.json { render :show, status: :created, location: @menu }
+      else #se ho premuto create invece di applica a tutti
+        shifta_on_create(@hotel.menus, menu_params[:posizione_menu_principale])
+        @menu = @hotel.menus.build(menu_params)
+        if @menu.save
+        else
+            format.html { render :new }
+            format.json { render json: @menu.errors, status: :unprocessable_entity }
+        end
+      end
+      # se sono arrivato qui non ho avuto errori allora:
+      format.html { redirect_to hotel_menus_url(@hotel) }
+      format.json { render :show, status: :created, location: @menu }
     end
   end
 
@@ -54,45 +57,108 @@ class MenusController < ApplicationController
   # PATCH/PUT /menus/1.json
   def update
     respond_to do |format|
-        if params[:apply_all] == "applica a tutti"
-            Hotel.each do |h|
-                @menu1 = h.menus.find_by(id_menu_principale: @menu.id_menu_principale)
-                if @menu1.update_attributes(menu_params)
-                else
-                    format.html { render :edit }
-                    format.json { render json: @menu1.errors, status: :unprocessable_entity }
-                end 
-            end
-            format.html { redirect_to hotel_menus_url(@hotel) }
-            format.json { head :no_content }
-        else 
-            if @menu.update_attributes(menu_params)
-            else
-                format.html { render :edit }
-                format.json { render json: @menu.errors, status: :unprocessable_entity }
-            end
+      if params[:apply_all] != nil
+        Hotel.each do |h|
+          @current = h.menus.find_by(id_menu_principale: @menu.id_menu_principale)
+          if @current != nil
+            @position=shifta_on_update(h.menus, @current.posizione_menu_principale, menu_params[:posizione_menu_principale])
+            @current.posizione_menu_principale = @position
+            @current.update_attributes
+          #if @current.update_attributes(menu_params)
+          #else
+          #    format.html { render :edit }
+          #    format.json { render json: @current.errors, status: :unprocessable_entity }
+          #end
+          end
         end
-        # se sono arrivato qui non ho avuto errori allora:
         format.html { redirect_to hotel_menus_url(@hotel) }
         format.json { head :no_content }
+      else 
+        shifta_on_update(@hotel.menus, @menu.posizione_menu_principale, menu_params[:posizione_menu_principale])
+        if @menu.update_attributes(menu_params)
+        else
+            format.html { render :edit }
+            format.json { render json: @menu.errors, status: :unprocessable_entity }
+        end
+      end
+      # se sono arrivato qui non ho avuto errori allora:
+      format.html { redirect_to hotel_menus_url(@hotel) }
+      format.json { head :no_content }
     end
   end
 
   # DELETE /menus/1
   # DELETE /menus/1.json
   def destroy
-    if params[:apply_all] == "applica a tutti"
+    if params[:applica] != nil
         @id_menu = @menu.id_menu_principale
         Hotel.each do |h|
-            h.menus.find_by(id_menu_principale: @id_menu).destroy
+          @current = h.menus.find_by(id_menu_principale: @id_menu)
+          shifta_on_destroy(h.menus, @current.posizione_menu_principale)
+          @current.destroy
         end
     else 
+        shifta_on_destroy(@hotel.menus, @menu.posizione_menu_principale)
         @menu.destroy
     end
     respond_to do |format|
       format.html { redirect_to hotel_menus_url(@hotel) }
       format.json { head :no_content }
     end
+  end
+
+  def shifta_on_create(classe, position) 
+    @position=position.to_i
+    @conflict = classe.find_by(posizione_menu_principale: @position)            # controlla la posizione
+      if @conflict != nil                                                       # se non è nil => recursion (controlla quella successiva) 
+        @position += 1                                                          # e poi salva lì
+        shifta_on_create(classe, @position)
+        @conflict = classe.find_by(posizione_menu_principale: position.to_i)
+        @conflict.posizione_menu_principale += 1
+        @conflict.save
+      end
+  end
+
+  def shifta_on_update(classe, old_position, new_position) 
+    @old_position = old_position.to_i
+    @new_position = new_position.to_i
+    if @new_position < @old_position
+      shifta_on_create(classe, @new_position)  # sposta avanti tutto a partire da new_position
+      shifta_on_destroy(classe, @old_position)  # risposta indietro tutto a partire da old_position
+    elsif @new_position > @old_position
+      while @old_position < @new_position and classe.find_by(posizione_menu_principale: @old_position + 1) != nil
+        @conflict = classe.find_by(posizione_menu_principale: @old_position + 1)
+        @conflict.posizione_menu_principale = @old_position
+        @conflict.save
+        @old_position += 1
+      end
+      if classe.find_by(posizione_menu_principale: @new_position) == nil
+        return shifta_last(classe, @new_position)
+      end
+    end
+    return @new_position
+  end
+
+  def shifta_last(classe, position)
+    @prev = position.to_i - 1
+    @conflict = classe.find_by(posizione_menu_principale: @prev)    # controlla posizione precedente
+    if @conflict == nil and position.to_i > 0                       # se è nil e maggiore di 0 => recursion
+      shifta_last(classe, @prev)
+    else                                                            # quando non è più nil o è 0 shifta_on_create per sicurezza (nel caso esce subito) 
+      shifta_on_create(classe, position.to_i)                       # e ritorna la posizione in cui salvare
+      return position.to_i
+    end
+  end
+
+  def shifta_on_destroy(classe, position) 
+    @next=position.to_i + 1
+    @conflict = classe.find_by(posizione_menu_principale: @next)
+      if @conflict != nil
+        @position = position.to_i
+        @conflict.posizione_menu_principale = @position
+        @conflict.save
+        shifta_on_destroy(classe, @next)
+      end
   end
 
   private

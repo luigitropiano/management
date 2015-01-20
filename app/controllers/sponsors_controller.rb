@@ -30,7 +30,8 @@ class SponsorsController < ApplicationController
 
     respond_to do |format|
       if @sponsor.save
-        format.html { redirect_to [@hotel, @sponsor], notice: 'Sponsor was successfully created.' }
+        #format.html { redirect_to [@hotel, @sponsor], notice: 'Sponsor was successfully created.' }
+        format.html { redirect_to hotel_sponsors_url(@hotel) }
         format.json { render :show, status: :created, location: @sponsor }
       else
         format.html { render :new }
@@ -44,7 +45,8 @@ class SponsorsController < ApplicationController
   def update
     respond_to do |format|
       if @sponsor.update_attributes(sponsor_params)
-        format.html { redirect_to [@hotel, @sponsor], notice: 'Sponsor was successfully updated.' }
+        #format.html { redirect_to [@hotel, @sponsor], notice: 'Sponsor was successfully updated.' }
+        format.html { redirect_to hotel_sponsors_url(@hotel) }
         #format.json { render :show, status: :ok, location: @sponsor }
         format.json {head :no_content}
       else

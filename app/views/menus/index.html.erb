@@ -3,7 +3,7 @@
     <h2 
       class="sub-header">Menu
         <%= link_to "Nuovo menu", new_hotel_menu_path(@hotel), :class => "btn btn-success pull-right" %>
-        <%= link_to "Torna all'Hotel", hotel_path(@hotel), :class => "btn btn-default pull-right" %>
+        <%= link_to "Torna all'hotel", hotel_path(@hotel), :class => "btn btn-default pull-right" %>
     </h2>
   </div>
 </div>
@@ -23,7 +23,12 @@
             <br>
             <br>
             <a <%= link_to 'Modifica', hotel_menu_sottomenus_path(@hotel, menu), :class => "btn btn-primary" %> </a>
-            <a <%= link_to 'Elimina', [@hotel, menu], method: :delete, data: { confirm: 'Are you sure?' }, :class=> "btn btn-danger" %> </a>
+            <br>
+            <br>
+            <a <%= link_to 'Elimina', [@hotel, menu], method: :delete, data: { confirm: 'Are you sure?' }, :class=> "btn btn-warning" %> </a>
+            <br>
+            <br>
+            <a <%= link_to 'Elimina in tutti', [@hotel, menu], method: :delete, :applica => "apply_all", data: { confirm: 'Are you sure?' }, :class=> "btn btn-danger" %> </a>
             </p>
             </div>
         </div>

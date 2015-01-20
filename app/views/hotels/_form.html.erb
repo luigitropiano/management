@@ -56,7 +56,7 @@
                 <%= f.select :lingua_default_slide, options_from_collection_for_select(Language.all, :lingua, :nome) %>
               </div>
               <div class="actions">
-                <%= f.submit %>
+                <%= f.submit "Applica", :class => "btn btn-success"%>
               </div>
           </div>
       </div>

@@ -4,14 +4,14 @@
         class="sub-header">Dettagli
         <% case @caller_type %>
         <% when "hotel" %>
-          <%= link_to 'Aggiungi Dettagli', new_hotel_detail_path, :class => "btn btn-success pull-right", 'data-no-turbolink' => true  %>
-          <%= link_to "Torna all'Hotel", hotel_path(@caller), :class => "btn btn-default pull-right" %>
+          <%= link_to 'Aggiungi dettagli', new_hotel_detail_path, :class => "btn btn-success pull-right", 'data-no-turbolink' => true  %>
+          <%= link_to "Torna all'hotel", hotel_path(@caller), :class => "btn btn-default pull-right" %>
         <% when "button" %>
-          <%= link_to 'Aggiungi Dettagli', new_button_detail_path, :class => "btn btn-success pull-right", 'data-no-turbolink' => true  %>
-          <%= link_to "Torna Indietro", button_path(@caller), :class => "btn btn-default pull-right" %>
+          <%= link_to 'Aggiungi dettagli', new_button_detail_path, :class => "btn btn-success pull-right", 'data-no-turbolink' => true  %>
+          <%= link_to "Torna indietro", button_path(@caller), :class => "btn btn-default pull-right" %>
         <% when "element" %>
-          <%= link_to 'Aggiungi Dettagli', new_element_detail_path, :class => "btn btn-success pull-right", 'data-no-turbolink' => true  %>
-          <%= link_to "Torna allo Sponsor", element_path(@caller), :class => "btn btn-default pull-right" %>
+          <%= link_to 'Aggiungi dettagli', new_element_detail_path, :class => "btn btn-success pull-right", 'data-no-turbolink' => true  %>
+          <%= link_to "Torna allo sponsor", element_path(@caller), :class => "btn btn-default pull-right" %>
         <% else %>
           <%= puts "I've no idea what to do" %>
         <% end %>

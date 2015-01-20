@@ -19,7 +19,7 @@
          <h4><%= language.numero %></h4> 
            <p>
            <a <%= link_to 'Modifica', edit_language_path(language), :class => "btn btn-primary" %> </a>
-           <a <%= link_to 'Elimina', @language, method: :delete, data: { confirm: 'Are you sure?' }, :class => "btn btn-danger" %> </a>
+           <a <%= link_to 'Elimina', language, method: :delete, data: { confirm: 'Are you sure?' }, :class => "btn btn-danger" %> </a>
            </p>
    </div>
  <% end %>
