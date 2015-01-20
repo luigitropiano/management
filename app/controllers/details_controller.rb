@@ -70,10 +70,10 @@ class DetailsController < ApplicationController
       format.html { redirect_to button_url(@caller) } if @caller_type == "button"
       format.html { redirect_to element_url(@caller) } if @caller_type == "element"
       format.json { head :no_content }
+    end
     `mongoexport --jsonArray --db navigatoria --collection hotels --out public/database/hotel.json`
     `mongoexport --jsonArray --db navigatoria --collection elements --out public/database/elementi.json`
     `mongoexport --jsonArray --db navigatoria --collection buttons --out public/database/bottoni.json`
-    end
   end
 
   private
