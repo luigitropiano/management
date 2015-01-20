@@ -18,8 +18,14 @@
           <div class="caption">
 
           <%#= link_to 'Mostra', hotel_menu_sottomenu_path(@hotel, @menu, sottomenu), :class => "btn btn-primary" %>
+          <%#= link_to 'Sposta', edit_hotel_menu_sottomenu_path(@hotel, @menu, sottomenu), :class => "btn btn-primary" %>
           <%= link_to 'Modifica', edit_hotel_menu_sottomenu_path(@hotel, @menu, sottomenu), :class => "btn btn-primary" %>
-          <%= link_to 'Elimina', [@hotel, @menu, sottomenu], method: :delete, data: { confirm: 'Are you sure?' }, :class => "btn btn-danger" %>
+          <br>
+          <br>
+          <%= link_to 'Elimina', [@hotel, @menu, sottomenu], method: :delete, data: { confirm: 'Are you sure?' }, :class => "btn btn-warning" %>
+          <br>
+          <br>
+          <%= link_to 'Elimina in tutti gli hotel', [@hotel, @menu, sottomenu], method: :delete, :applica => "apply_all", data: { confirm: 'Are you sure?' }, :class=> "btn btn-danger" %>
 
           </div>
         </div>

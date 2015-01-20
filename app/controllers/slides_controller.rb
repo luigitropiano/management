@@ -77,18 +77,18 @@ class SlidesController < ApplicationController
 
   def shifta_on_create(classe, position, lang) 
     @position=position.to_i
-    @conflict = classe.find_by(lang: lang, numero: @position)
-      if @conflict != nil
-        @position += 1
-        shifta_on_create(classe, @position, lang)
-        @conflict = classe.find_by(lang: lang, numero: position.to_i)
+    @conflict = classe.find_by(lang: lang, numero: @position)           # controlla la posizione                                  
+      if @conflict != nil                                               # se non è nil => recursion (controlla quella successiva)
+        @position += 1                                                  # e poi salva lì
+        shifta_on_create(classe, @position, lang)                                                                                 
+        @conflict = classe.find_by(lang: lang, numero: position.to_i)   # nota: questo position.to_i e' diverso da @position!
         @conflict.numero += 1
         @conflict.save
       end
   end
 
   def shifta_on_update(classe, old_position, new_position, lang) 
-    @old_position = old_position.to_i
+    @old_position = old_position
     @new_position = new_position.to_i
     if @new_position < @old_position
       shifta_on_create(classe, @new_position, lang)   # sposta avanti tutto a partire da new_position
@@ -119,10 +119,10 @@ class SlidesController < ApplicationController
   end
 
   def shifta_on_destroy(classe, position, lang) 
-    @next=position.to_i + 1
+    @next=position + 1
     @conflict = classe.find_by(lingua: lang, numero: @next)
       if @conflict != nil
-        @position = position.to_i
+        @position = position
         @conflict.numero = @position
         @conflict.save
         shifta_on_destroy(classe, @next, lang)

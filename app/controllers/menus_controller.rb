@@ -110,17 +110,17 @@ class MenusController < ApplicationController
   def shifta_on_create(classe, position) 
     @position=position.to_i
     @conflict = classe.find_by(posizione_menu_principale: @position)            # controlla la posizione
-      if @conflict != nil                                                       # se non è nil => recursion (controlla quella successiva) 
+      if @conflict != nil                                                       # se non e' nil => recursion (controlla quella successiva) 
         @position += 1                                                          # e poi salva lì
         shifta_on_create(classe, @position)
-        @conflict = classe.find_by(posizione_menu_principale: position.to_i)
+        @conflict = classe.find_by(posizione_menu_principale: position.to_i)    # nota: questo position.to_i e' diverso da @position!
         @conflict.posizione_menu_principale += 1
         @conflict.save
       end
   end
 
   def shifta_on_update(classe, old_position, new_position) 
-    @old_position = old_position.to_i
+    @old_position = old_position
     @new_position = new_position.to_i
     if @new_position < @old_position
       shifta_on_create(classe, @new_position)  # sposta avanti tutto a partire da new_position
@@ -142,19 +142,19 @@ class MenusController < ApplicationController
   def shifta_last(classe, position)
     @prev = position.to_i - 1
     @conflict = classe.find_by(posizione_menu_principale: @prev)    # controlla posizione precedente
-    if @conflict == nil and position.to_i > 0                       # se è nil e maggiore di 0 => recursion
+    if @conflict == nil and position.to_i > 0                       # se e' nil e maggiore di 0 => recursion
       shifta_last(classe, @prev)
-    else                                                            # quando non è più nil o è 0 shifta_on_create per sicurezza (nel caso esce subito) 
+    else                                                            # quando non e' più nil o e' 0 shifta_on_create per sicurezza (nel caso esce subito) 
       shifta_on_create(classe, position.to_i)                       # e ritorna la posizione in cui salvare
       return position.to_i
     end
   end
 
   def shifta_on_destroy(classe, position) 
-    @next=position.to_i + 1
+    @next=position + 1
     @conflict = classe.find_by(posizione_menu_principale: @next)
       if @conflict != nil
-        @position = position.to_i
+        @position = position
         @conflict.posizione_menu_principale = @position
         @conflict.save
         shifta_on_destroy(classe, @next)

@@ -2,7 +2,7 @@
   <div class="col-md-12">
     <h2 
       class="sub-header"><%= @element.id_elemento %>
-      <%= link_to 'Elimina Elemento', @element, method: :delete, data: { confirm: 'Are you sure?' }, :class => "btn btn-danger pull-right" %>
+      <%= link_to 'Elimina elemento', @element, method: :delete, data: { confirm: 'Are you sure?' }, :class => "btn btn-danger pull-right" %>
       <%= link_to 'Torna all\'elenco degli elementi', elements_path, :class => "btn btn-default pull-right" %>
     </h2>
   </div>
@@ -10,10 +10,10 @@
 
 <div class="row">
     <div class="col-sm-12 hero-feature">
-        <%= link_to 'Modifica Elemento', edit_element_path(@element), :class => "btn btn-default" %>
-        <%= link_to 'Modifica Dettagli', element_details_path(@element), :class => "btn btn-info" %>
-        <%= link_to 'Modifica Slides', element_slides_path(@element), :class => "btn btn-success" %>
-        <%= link_to 'Modifica Coupon', element_coupons_path(@element), :class => "btn btn-warning" %>
+        <%= link_to 'Modifica elemento', edit_element_path(@element), :class => "btn btn-default" %>
+        <%= link_to 'Modifica traduzioni', element_details_path(@element), :class => "btn btn-info" %>
+        <%= link_to 'Modifica slides', element_slides_path(@element), :class => "btn btn-success" %>
+        <%= link_to 'Modifica coupon', element_coupons_path(@element), :class => "btn btn-warning" %>
     </div>
 </div>
 

@@ -1,16 +1,16 @@
 <div class="row">
     <div class="col-md-12 hero-feature">
       <h2 
-        class="sub-header">Dettagli
+        class="sub-header">Traduzioni
         <% case @caller_type %>
         <% when "hotel" %>
-          <%= link_to 'Aggiungi dettagli', new_hotel_detail_path, :class => "btn btn-success pull-right", 'data-no-turbolink' => true  %>
+          <%= link_to 'Aggiungi traduzione', new_hotel_detail_path, :class => "btn btn-success pull-right", 'data-no-turbolink' => true  %>
           <%= link_to "Torna all'hotel", hotel_path(@caller), :class => "btn btn-default pull-right" %>
         <% when "button" %>
-          <%= link_to 'Aggiungi dettagli', new_button_detail_path, :class => "btn btn-success pull-right", 'data-no-turbolink' => true  %>
-          <%= link_to "Torna indietro", button_path(@caller), :class => "btn btn-default pull-right" %>
+          <%= link_to 'Aggiungi traduzione', new_button_detail_path, :class => "btn btn-success pull-right", 'data-no-turbolink' => true  %>
+          <%= link_to "Torna indietro", buttons_path(@caller), :class => "btn btn-default pull-right" %>
         <% when "element" %>
-          <%= link_to 'Aggiungi dettagli', new_element_detail_path, :class => "btn btn-success pull-right", 'data-no-turbolink' => true  %>
+          <%= link_to 'Aggiungi traduzione', new_element_detail_path, :class => "btn btn-success pull-right", 'data-no-turbolink' => true  %>
           <%= link_to "Torna allo sponsor", element_path(@caller), :class => "btn btn-default pull-right" %>
         <% else %>
           <%= puts "I've no idea what to do" %>
