@@ -30,7 +30,7 @@ class SottomenusController < ApplicationController
       if params[:apply_all] == "applica a tutti"
         Hotel.each do |h|
           @temp = h.menus.find_by(id_menu_principale: @menu.id_menu_principale)
-          @current = @temp.sottomenus.build(menu_params) 
+          @current = @temp.sottomenus.build(sottomenu_params) 
           @current.posizione_sottomenu = shifta_last(@temp.sottomenus, sottomenu_params[:posizione_sottomenu])
           @current.save
           if @current.save    #uso if come try in android
@@ -63,7 +63,7 @@ class SottomenusController < ApplicationController
           @temp = h.menus.find_by(id_menu_principale: @menu.id_menu_principale)
           @current = @temp.sottomenus.find_by(id_luogo: @sottomenu.id_luogo)
           if @current != nil
-            @position=shifta_on_update(@temp.sottomenus, @current.posizione_sottomenu, menu_params[:posizione_sottomenu])
+            @position=shifta_on_update(@temp.sottomenus, @current.posizione_sottomenu, sottomenu_params[:posizione_sottomenu])
             @current.posizione_sottomenu = @position
             @current.update_attributes
           #if @sottomenu1.update_attributes(sottomenu_params)#uso if come try in android
