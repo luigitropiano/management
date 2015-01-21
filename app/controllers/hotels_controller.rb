@@ -42,6 +42,7 @@ class HotelsController < ApplicationController
     @hotel.menus.each {|p| p._id = BSON::ObjectId.new}
     @hotel.sponsors.each {|p| p._id = BSON::ObjectId.new}
     @hotel.codice_tema = "Grigio"
+    @hotel.details.find_by(lingua: 'it').nome = hotel_params[:id_hotel]
     #Creo link cover dinamico per db
     if @hotel.cover?
         @estensione_cover = File.extname(@hotel.cover_file_name)
