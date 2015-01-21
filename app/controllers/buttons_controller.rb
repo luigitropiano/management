@@ -28,9 +28,7 @@ class ButtonsController < ApplicationController
     @button = Button.new(button_params)
     @estensione_immagine = File.extname(@button.immagine_file_name)
     @button.link_immagine= "img/" + @button.immagine_fingerprint + @estensione_immagine
- 
-    @button.details.new(lingua: 'it')
-    @button.details.find_by(lingua: 'it').nome = button_params[:id_bottone]
+    @button.details.new(lingua: 'it', nome: button_params[:id_bottone])
 
     respond_to do |format|
       if @button.save
