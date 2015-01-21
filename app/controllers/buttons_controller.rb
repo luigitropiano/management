@@ -29,9 +29,12 @@ class ButtonsController < ApplicationController
     @estensione_immagine = File.extname(@button.immagine_file_name)
     @button.link_immagine= "img/" + @button.immagine_fingerprint + @estensione_immagine
  
+    @button.details.new(lingua: 'it')
+    @button.details.find_by(lingua: 'it').nome = button_params[:id_bottone]
+
     respond_to do |format|
       if @button.save
-        format.html { redirect_to @button, notice: 'button was successfully created.' }
+        format.html { redirect_to buttons_url, notice: 'button was successfully created.' }
         format.json { render :show, status: :created, location: @button }
       else
         format.html { render :new }
@@ -51,7 +54,7 @@ class ButtonsController < ApplicationController
         @estensione_immagine = File.extname(@button.immagine_file_name)
         @button.link_immagine= "img/" + @button.immagine_fingerprint + @estensione_immagine
         @button.save
-        format.html { redirect_to @button, notice: 'button was successfully updated.' }
+        format.html { redirect_to buttons_url, notice: 'button was successfully updated.' }
         format.json { render :show, status: :ok, location: @button }
       else
         format.html { render :edit }
@@ -67,7 +70,8 @@ class ButtonsController < ApplicationController
   # DELETE /buttons/1.json
   def destroy
     Hotel.each do |h|
-       h.menus.find_by(id_menu_principale: @button.id_bottone).destroy
+      @temp = h.menus.find_by(id_menu_principale: @button.id_bottone)
+      @temp.destroy if @temp != nil
     end
     @button.destroy
     respond_to do |format|
