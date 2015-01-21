@@ -53,6 +53,7 @@ class LanguagesController < ApplicationController
       if @language.update(language_params)
         @estensione_bandiera= File.extname(@language.bandiera_file_name)
         @language.link_bandiera= "img/" + @language.bandiera_fingerprint + @estensione_bandiera
+        @language.save
         #format.html { redirect_to @language, notice: 'Language was successfully updated.' }
         format.html { redirect_to languages_url }
         format.json { render :show, status: :ok, location: @language }

@@ -50,6 +50,7 @@ class CouponsController < ApplicationController
       if @coupon.update(coupon_params)
         @estensione_coupon = File.extname(@coupon.coupon_file_name)
         @coupon.link_coupon = "img/" + @coupon.coupon_fingerprint + @estensione_coupon
+        @coupon.save
         #format.html { redirect_to [@element, @coupon], notice: 'Coupon was successfully updated.' }
         format.html { redirect_to element_coupons_url(@element) }
         format.json { render :show, status: :ok, location: @coupon }
