@@ -40,9 +40,7 @@ class ElementsController < ApplicationController
     @estensione_map_qr= File.extname(@element.map_qr_file_name)
     @element.link_mappa_qr= "img/" + @element.map_qr_fingerprint + @estensione_map_qr
     @element.id_elemento = element_params[:id_elemento].gsub(/\s/,'_').downcase
-
-    @element.details.new(lingua: 'it')
-    @element.details.find_by(lingua: 'it').nome = element_params[:id_elemento]
+    @element.details.new(lingua: 'it', nome: element_params[:id_elemento])
 
     respond_to do |format|
       if @element.save
