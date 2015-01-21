@@ -56,7 +56,7 @@ class HotelsController < ApplicationController
         @hotel.latitudine= @hotel.coordinates.to_a.last
         #Creo l'id dinamico per db e ngrok
         if @hotel.id_hotel?
-            @hotel.id_hotel = "mi-" + @hotel.id_hotel.gsub(/\s/,'_')
+            @hotel.id_hotel = "mi-" + @hotel.id_hotel.gsub(/\s/,'_').downcase
         end
         if @hotel.save
             format.html { redirect_to @hotel, notice: 'Hotel was successfully created.' }

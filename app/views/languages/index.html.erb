@@ -11,6 +11,7 @@
  <% @languages.each do |language| %>
    <div class="col-md-3 col-sm-6 hero-feature">
          <h3><%= language.nome %></h3> 
+         <h4><%= language.lingua %></h4> 
        <% if language.bandiera? %>
          <%= image_tag(language.bandiera.url, size: "80x50") %>
        <% else %>

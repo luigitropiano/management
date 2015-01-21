@@ -39,7 +39,7 @@ class ElementsController < ApplicationController
     @element.link_web_qr= "img/" + @element.web_qr_fingerprint + @estensione_web_qr
     @estensione_map_qr= File.extname(@element.map_qr_file_name)
     @element.link_mappa_qr= "img/" + @element.map_qr_fingerprint + @estensione_map_qr
-    @element.id_elemento = element_params[:id_elemento].gsub(/\s/,'_')
+    @element.id_elemento = element_params[:id_elemento].gsub(/\s/,'_').downcase
 
     respond_to do |format|
       if @element.save
