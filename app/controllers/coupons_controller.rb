@@ -46,10 +46,10 @@ class CouponsController < ApplicationController
   # PATCH/PUT /coupons/1
   # PATCH/PUT /coupons/1.json
   def update
-    @estensione_coupon = File.extname(@coupon.coupon_file_name)
-    @coupon.link_coupon = "img/" + @coupon.coupon_fingerprint + @estensione_coupon
     respond_to do |format|
       if @coupon.update(coupon_params)
+        @estensione_coupon = File.extname(@coupon.coupon_file_name)
+        @coupon.link_coupon = "img/" + @coupon.coupon_fingerprint + @estensione_coupon
         #format.html { redirect_to [@element, @coupon], notice: 'Coupon was successfully updated.' }
         format.html { redirect_to element_coupons_url(@element) }
         format.json { render :show, status: :ok, location: @coupon }

@@ -48,11 +48,11 @@ class LanguagesController < ApplicationController
   # PATCH/PUT /languages/1
   # PATCH/PUT /languages/1.json
   def update
-    @estensione_bandiera= File.extname(@language.bandiera_file_name)
-    @language.link_bandiera= "img/" + @language.bandiera_fingerprint + @estensione_bandiera
     respond_to do |format|
       shifta_on_update(Language, @language.numero, language_params[:numero])
       if @language.update(language_params)
+        @estensione_bandiera= File.extname(@language.bandiera_file_name)
+        @language.link_bandiera= "img/" + @language.bandiera_fingerprint + @estensione_bandiera
         #format.html { redirect_to @language, notice: 'Language was successfully updated.' }
         format.html { redirect_to languages_url }
         format.json { render :show, status: :ok, location: @language }

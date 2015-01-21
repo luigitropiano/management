@@ -79,10 +79,10 @@ class HotelsController < ApplicationController
   # PATCH/PUT /hotels/1
   # PATCH/PUT /hotels/1.json
   def update
-    @estensione_cover = File.extname(@hotel.cover_file_name)
-    @hotel.link_cover = "img/" + @hotel.cover_fingerprint + @estensione_cover
     respond_to do |format|
       if @hotel.update_attributes(hotel_params)
+        @estensione_cover = File.extname(@hotel.cover_file_name)
+        @hotel.link_cover = "img/" + @hotel.cover_fingerprint + @estensione_cover
         @hotel.longitudine = @hotel.coordinates.to_a.first
         @hotel.latitudine = @hotel.coordinates.to_a.last
         @hotel.save
