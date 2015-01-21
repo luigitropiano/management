@@ -48,6 +48,8 @@ class LanguagesController < ApplicationController
   # PATCH/PUT /languages/1
   # PATCH/PUT /languages/1.json
   def update
+    @estensione_bandiera= File.extname(@language.bandiera_file_name)
+    @language.link_bandiera= "img/" + @language.bandiera_fingerprint + @estensione_bandiera
     respond_to do |format|
       shifta_on_update(Language, @language.numero, language_params[:numero])
       if @language.update(language_params)

@@ -46,6 +46,8 @@ class ButtonsController < ApplicationController
   # PATCH/PUT /buttons/1
   # PATCH/PUT /buttons/1.json
   def update
+    @estensione_immagine = File.extname(@button.immagine_file_name)
+    @hotel.link_immagine= "img/" + @button.immagine_fingerprint + @estensione_immagine
     respond_to do |format|
       if @button.update(button_params)
         format.html { redirect_to @button, notice: 'button was successfully updated.' }
