@@ -19,7 +19,10 @@
         <% else %>
         <%= link_to image_tag("http://placehold.it/200x100&text=Missing"), element %>
         <% end %>
-        <h4><%= element.id_elemento %></h4> 
+        <h4>
+          <%#= element.details.find_by(lingua: 'it').nome if element.details.find_by(lingua: 'it') != nil %>
+          <%= element.id_elemento %>
+        </h4>
       </div>
     </div>
     <% end %>
