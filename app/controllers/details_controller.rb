@@ -37,9 +37,7 @@ class DetailsController < ApplicationController
         format.json { render json: @detail.errors, status: :unprocessable_entity }
       end
     end
-    `mongoexport --jsonArray --db navigatoria --collection hotels --out public/database/hotel.json`
-    `mongoexport --jsonArray --db navigatoria --collection elements --out public/database/elementi.json`
-    `mongoexport --jsonArray --db navigatoria --collection buttons --out public/database/bottoni.json`
+    `mongoexport --jsonArray --db navigatoria --collection hotels --out public/database/hotel.json && mongoexport --jsonArray --db navigatoria --collection elements --out public/database/elementi.json && mongoexport --jsonArray --db navigatoria --collection buttons --out public/database/bottoni.json`
   end
 
   # PATCH/PUT /details/1
@@ -55,9 +53,7 @@ class DetailsController < ApplicationController
         format.json { render json: @detail.errors, status: :unprocessable_entity }
       end
     end
-    `mongoexport --jsonArray --db navigatoria --collection hotels --out public/database/hotel.json`
-    `mongoexport --jsonArray --db navigatoria --collection elements --out public/database/elementi.json`
-    `mongoexport --jsonArray --db navigatoria --collection buttons --out public/database/bottoni.json`
+    `mongoexport --jsonArray --db navigatoria --collection hotels --out public/database/hotel.json && mongoexport --jsonArray --db navigatoria --collection elements --out public/database/elementi.json && mongoexport --jsonArray --db navigatoria --collection buttons --out public/database/bottoni.json`
   end
 
   # DELETE /details/1
@@ -71,6 +67,7 @@ class DetailsController < ApplicationController
       format.html { redirect_to element_url(@caller) } if @caller_type == "element"
       format.json { head :no_content }
     end
+    `mongoexport --jsonArray --db navigatoria --collection hotels --out public/database/hotel.json && mongoexport --jsonArray --db navigatoria --collection elements --out public/database/elementi.json && mongoexport --jsonArray --db navigatoria --collection buttons --out public/database/bottoni.json`
   end
 
   private
@@ -96,7 +93,4 @@ class DetailsController < ApplicationController
           @caller_type = "element"
         end
     end
-    `mongoexport --jsonArray --db navigatoria --collection hotels --out public/database/hotel.json`
-    `mongoexport --jsonArray --db navigatoria --collection elements --out public/database/elementi.json`
-    `mongoexport --jsonArray --db navigatoria --collection buttons --out public/database/bottoni.json`
 end
