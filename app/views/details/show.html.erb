@@ -43,11 +43,11 @@
 
 <% case @caller_type %>
 <% when "hotel" %>
-  <%= link_to 'Modifica', edit_hotel_detail_path(@caller, @detail), :class => "btn btn-info" %> 
+  <%= link_to 'Modifica', edit_hotel_detail_path(@caller, @detail), :class => "btn btn-info", 'data-no-turbolink' => true %> 
 <% when "button" %>
-  <%= link_to 'Modifica', edit_button_detail_path(@caller, @detail), :class => "btn btn-info" %> 
+  <%= link_to 'Modifica', edit_button_detail_path(@caller, @detail), :class => "btn btn-info", 'data-no-turbolink' => true %> 
 <% when "element" %>
-  <%= link_to 'Modifica', edit_element_detail_path(@caller, @detail), :class => "btn btn-info" %> 
+  <%= link_to 'Modifica', edit_element_detail_path(@caller, @detail), :class => "btn btn-info", 'data-no-turbolink' => true %> 
 <% else %>
   <%= puts "I've no idea what to do" %>
 <% end %>
