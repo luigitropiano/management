@@ -50,6 +50,8 @@ class SlidesController < ApplicationController
   # PATCH/PUT /slides/1
   # PATCH/PUT /slides/1.json
   def update
+    @estensione_slide= File.extname(@slide.slide_file_name)
+    @slide.link_slide= "img/" + @slide.slide_fingerprint + @estensione_slide
     shifta_on_update(@caller.slides, @slide.numero, slide_params[:numero], @slide.lingua)
     respond_to do |format|
       if @slide.update_attributes(slide_params)
