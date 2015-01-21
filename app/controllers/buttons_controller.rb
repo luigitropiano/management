@@ -27,7 +27,7 @@ class ButtonsController < ApplicationController
   def create
     @button = Button.new(button_params)
     @estensione_immagine = File.extname(@button.immagine_file_name)
-    @hotel.link_immagine= "img/" + @button.immagine_fingerprint + @estensione_immagine
+    @button.link_immagine= "img/" + @button.immagine_fingerprint + @estensione_immagine
  
     respond_to do |format|
       if @button.save
@@ -49,7 +49,8 @@ class ButtonsController < ApplicationController
     respond_to do |format|
       if @button.update(button_params)
         @estensione_immagine = File.extname(@button.immagine_file_name)
-        @hotel.link_immagine= "img/" + @button.immagine_fingerprint + @estensione_immagine
+        @button.link_immagine= "img/" + @button.immagine_fingerprint + @estensione_immagine
+        @button.save
         format.html { redirect_to @button, notice: 'button was successfully updated.' }
         format.json { render :show, status: :ok, location: @button }
       else

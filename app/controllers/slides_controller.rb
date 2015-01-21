@@ -55,6 +55,7 @@ class SlidesController < ApplicationController
       if @slide.update_attributes(slide_params)
         @estensione_slide= File.extname(@slide.slide_file_name)
         @slide.link_slide= "img/" + @slide.slide_fingerprint + @estensione_slide
+        @slide.save
         #format.html { redirect_to [@caller, @slide], notice: 'Slide was successfully updated.' }
         format.html { redirect_to hotel_slides_url(@caller), notice: 'Slide was successfully updated.' } if @caller_type == "hotel"
         format.html { redirect_to element_slides_url(@caller), notice: 'Slide was successfully updated.' } if @caller_type == "element"
