@@ -103,17 +103,17 @@
               
               <tr>
                 <td><strong>Lingua default informazioni:</strong></td>
-                <td><%= @element.lingua_default_informazioni %></td>
+                <td><%= Language.find_by(lingua: @element.lingua_default_informazioni).nome %></td>
               </tr>
               
               <tr>
                 <td><strong>Lingua default slide:</strong></td>
-                <td><%= @element.lingua_default_slide %></td>
+                <td><%= Language.find_by(lingua: @element.lingua_default_slide).nome %></td>
               </tr>
               
               <tr>
                 <td><strong>Lingua default coupon:</strong></td>
-                <td><%= @element.lingua_default_coupon %></td>
+                <td><%= Language.find_by(lingua: @element.lingua_default_coupon).nome %></td>
               </tr>
             </tbody>
         </table>
