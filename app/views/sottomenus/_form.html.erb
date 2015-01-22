@@ -28,9 +28,6 @@
       <%= f.number_field :posizione_sottomenu, min: 1, max:@count, :value => @sottomenu.posizione_sottomenu %>
     <% end %>
   </div>
-  <div class="actions">
-    <%= f.submit "Applica posizione a tutti", :class => "btn btn-danger", :name => "apply_all"  %>
-  </div>
 
   <div class="field">
     <%= f.label :partner_hotel %><br>
@@ -42,5 +39,8 @@
   </div>
   <div class="actions">
     <%= f.submit "Applica", :class => "btn btn-success"%>
+  </div>
+  <div class="actions">
+    <%= f.submit "Applica posizione a tutti", :name => "apply_all", :class => "btn btn-danger" %>
   </div>
 <% end %>

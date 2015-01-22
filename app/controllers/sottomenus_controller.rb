@@ -91,7 +91,7 @@ class SottomenusController < ApplicationController
   # DELETE /sottomenus/1
   # DELETE /sottomenus/1.json
   def destroy
-    if params[:apply_all] == "applica a tutti"
+    if params[:applica] != nil 
         @id_sottomenu = @sottomenu.id_luogo #salvo l'id che se no andrebbe perso al destroy
         Hotel.each do |h|
            @temp = h.menus.find_by(id_menu_principale: @menu.id_menu_principale)

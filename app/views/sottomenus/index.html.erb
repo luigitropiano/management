@@ -25,7 +25,7 @@
           <%= link_to 'Elimina', [@hotel, @menu, sottomenu], method: :delete, data: { confirm: 'Are you sure?' }, :class => "btn btn-warning" %>
           <br>
           <br>
-          <%= link_to 'Elimina in tutti gli hotel', [@hotel, @menu, sottomenu], method: :delete, :applica => "apply_all", data: { confirm: 'Are you sure?' }, :class=> "btn btn-danger" %>
+          <%= link_to 'Elimina in tutti gli hotel', [@hotel, @menu, sottomenu, :applica => "apply_all"], method: :delete, data: { confirm: 'Are you sure?' }, :class=> "btn btn-danger" %>
 
           </div>
         </div>
