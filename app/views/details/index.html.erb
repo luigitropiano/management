@@ -11,7 +11,7 @@
           <%= link_to "Torna indietro", buttons_path(@caller), :class => "btn btn-default pull-right" %>
         <% when "element" %>
           <%= link_to 'Aggiungi traduzione', new_element_detail_path, :class => "btn btn-success pull-right", 'data-no-turbolink' => true  %>
-          <%= link_to "Torna allo sponsor", element_path(@caller), :class => "btn btn-default pull-right" %>
+          <%= link_to "Torna indietro", element_path(@caller), :class => "btn btn-default pull-right" %>
         <% else %>
           <%= puts "I've no idea what to do" %>
         <% end %>
