@@ -20,8 +20,11 @@
         <%= link_to image_tag("http://placehold.it/200x100&text=Missing"), element %>
         <% end %>
         <h4>
-          <%#= element.details.find_by(lingua: 'it').nome if element.details.find_by(lingua: 'it') != nil %>
+        <% if element.details.find_by(lingua: 'it') != nil %>
+          <%= truncate(element.details.find_by(lingua: 'it').nome, length: 25) %>
+        <% else %>
           <%= element.id_elemento %>
+        <% end %>
         </h4>
       </div>
     </div>
@@ -40,7 +43,13 @@
         <% else %>
         <%= link_to image_tag("http://placehold.it/200x100&text=Missing"), element %>
         <% end %>
-        <h4><%= element.id_elemento %></h4> 
+        <h4>
+        <% if element.details.find_by(lingua: 'it') != nil %>
+          <%= truncate(element.details.find_by(lingua: 'it').nome, length: 25) %>
+        <% else %>
+          <%= element.id_elemento %>
+        <% end %>
+        </h4> 
       </div>
     </div>
     <% end %>
@@ -58,7 +67,13 @@
         <% else %>
         <%= link_to image_tag("http://placehold.it/200x100&text=Missing"), element %>
         <% end %>
-        <h4><%= element.id_elemento %></h4> 
+        <h4>
+        <% if element.details.find_by(lingua: 'it') != nil %>
+          <%= truncate(element.details.find_by(lingua: 'it').nome, length: 25) %>
+        <% else %>
+          <%= element.id_elemento %>
+        <% end %>
+        </h4> 
       </div>
     </div>
     <% end %>
