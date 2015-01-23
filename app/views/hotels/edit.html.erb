@@ -1,7 +1,7 @@
 <div class="row">
     <div class="col-md-12">
       <h2 
-        class="sub-header">Modifica di <%= @hotel.id_hotel %>
+        class="sub-header">Modifica di <%= @hotel.details.find_by(lingua: 'it').nome %>
         <%= link_to 'Torna indietro senza salvare', @hotel, :class => "btn btn-warning pull-right" %>
       </h2>
     </div>
