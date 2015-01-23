@@ -12,7 +12,8 @@
     <% @sottomenus.each do |sottomenu| %>
       <div class="col-6 col-sm-6 col-lg-3">
         <div class="thumbnail">
-          <h3><%= sottomenu.id_luogo %></h3>
+          <% @elem= Element.find_by(id_elemento: sottomenu.id_luogo) %>
+          <h4><%= truncate(@elem.details.find_by(lingua: 'it').nome, length: 25) %></h4>
           <h4><%= sottomenu.posizione_sottomenu %></h4>
           <p> Partner: <%= check_box_tag '1', '1', sottomenu.partner_hotel, :disabled => true %>, Sconti: <%= check_box_tag '2', '2', sottomenu.mostra_sconti, :disabled => true %> <p/>
           <div class="caption">

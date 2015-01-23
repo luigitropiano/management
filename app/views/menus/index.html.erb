@@ -14,7 +14,8 @@
     <% @menus.each do |menu| %>
       <div class="col-6 col-sm-6 col-lg-3">
         <div class="thumbnail">
-          <h3><%= menu.id_menu_principale %></h3>
+          <% @button= Button.find_by(id_bottone: menu.id_menu_principale) %>
+          <h4><%= truncate(@button.details.find_by(lingua: 'it').nome, length: 30) %></h4>
           <h4><%= menu.posizione_menu_principale %></h4>
           <div class="caption">
             <p>
