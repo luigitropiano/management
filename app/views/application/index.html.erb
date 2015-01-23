@@ -4,16 +4,34 @@
           <h2 class="sub-header">Ciao, bentornato...</h2>
         </div>
     </div>
-
-
-    <div class="row">
-        <div class="col-sm-12">
-          <%= link_to 'Vai a elementi', elements_path, :class => "btn btn-success" %>
-          <%= link_to 'Vai a hotel', hotels_path, :class => "btn btn-success" %>
-          <%= link_to 'Vai a bottoni menu', buttons_path, :class => "btn btn-success" %>
-          <%= link_to 'Vai a lingue', languages_path, :class => "btn btn-success" %>
-        </div>
+    
+    <div class="row placeholders">
+      <a href=<%= hotels_path %>>
+      <div class="col-xs-6 col-sm-3 placeholder">
+        <img src="hotel.jpg" class="img-responsive" alt="Generic placeholder thumbnail">
+        <h4>Hotel</h4>
+      </div>
+      </a>
+      <a href="<%= elements_path %>">
+      <div class="col-xs-6 col-sm-3 placeholder">
+        <img src="elements.png" class="img-responsive" alt="Generic placeholder thumbnail">
+        <h4>Elementi</h4>
+      </div>
+      </a>
+      <a href="<%= buttons_path %>">
+      <div class="col-xs-6 col-sm-3 placeholder">
+        <img src="buttons.png" class="img-responsive" alt="Generic placeholder thumbnail">
+        <h4>Bottoni menu</h4>
+      </div>
+      </a>
+      <a href="<%= languages_path %>">
+      <div class="col-xs-6 col-sm-3 placeholder">
+        <img src="lingue.png" class="img-responsive" alt="Generic placeholder thumbnail">
+        <h4>Lingue</h4>
+      </div>
+      </a>
     </div>
+
 <% else %>
   <script type="text/javascript">
     window.location.href="/users/sign_in"  // put your correct path in a string here
