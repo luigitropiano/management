@@ -27,7 +27,7 @@ class SlidesController < ApplicationController
   # POST /slides
   # POST /slides.json
   def create
-    shifta_on_create(@caller.slides, slide_params[:numero], slide_params[:lingua])
+    shifta_on_create(@caller.slides, slide_params[:numero], $lingua)
     @slide = @caller.slides.build(slide_params)
     @estensione_slide= File.extname(@slide.slide_file_name)
     @slide.link_slide= "img/" + @slide.slide_fingerprint + @estensione_slide
@@ -86,11 +86,11 @@ class SlidesController < ApplicationController
 
   def shifta_on_create(classe, position, lang) 
     @position=position.to_i
-    @conflict = classe.find_by(lang: lang, numero: @position)           # controlla la posizione                                  
+    @conflict = classe.find_by(lingua: lang, numero: @position)           # controlla la posizione                                  
       if @conflict != nil                                               # se non è nil => recursion (controlla quella successiva)
         @position += 1                                                  # e poi salva lì
         shifta_on_create(classe, @position, lang)                                                                                 
-        @conflict = classe.find_by(lang: lang, numero: position.to_i)   # nota: questo position.to_i e' diverso da @position!
+        @conflict = classe.find_by(lingua: lang, numero: position.to_i)   # nota: questo position.to_i e' diverso da @position!
         @conflict.numero += 1
         @conflict.save
       end
