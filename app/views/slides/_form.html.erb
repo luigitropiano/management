@@ -22,7 +22,7 @@
       <% @count = @caller.slides.where(lingua: params[:lingua]).count + 1%>
       <%= f.number_field :numero, min: 1, max: @count, :value => @count%>
     <% else %>
-      <% @count = @caller.slides.where(lingua: @slide.lingua).count + 1%>
+      <% @count = @caller.slides.where(lingua: @slide.lingua).count%>
       <%= f.number_field :numero, min: 1, max: @count, :value => @slide.numero%>
     <% end %>
   </div>
