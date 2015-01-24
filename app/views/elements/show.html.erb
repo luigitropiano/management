@@ -1,7 +1,7 @@
 <div class="row">
   <div class="col-md-12">
     <h2 
-      class="sub-header"><%= @element.details.find_by(lingua: 'it').nome%>
+      class="sub-header"><%= @element.details.find_by(lingua: 'it').nome if @element.details.find_by(lingua: 'it').nome != nil %>
       <%= link_to 'Elimina elemento', @element, method: :delete, data: { confirm: 'Are you sure?' }, :class => "btn btn-danger pull-right" %>
       <%= link_to 'Torna all\'elenco degli elementi', elements_path, :class => "btn btn-default pull-right" %>
     </h2>
