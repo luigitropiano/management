@@ -20,6 +20,7 @@
               <%= f.text_field :id_elemento %>
             </div>
            <%end%>
+           <%if @element.tipo != 'trasporto' %>
             <div class="field">
               <%= f.label :cover %><br>
               <%= f.file_field :cover %>
@@ -39,6 +40,7 @@
               <%= f.label :sponsor_large %><br>
               <%= f.file_field :sponsor_large %>
             </div>
+          <%end%>
           
             <div class="field">
               <%= f.label :web_qr%><br>

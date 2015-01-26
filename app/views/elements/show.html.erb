@@ -26,6 +26,7 @@
                   <td><%= @element.id_elemento %></td>
               </tr>
               
+              <% if @element.tipo != 'trasporto' %>
               <tr>
                 <td><strong>Cover:</strong></td>
                 <td><%= image_tag @element.cover.url %></td>
@@ -45,6 +46,7 @@
                 <td><strong>Sponsor Large:</strong></td>
                 <td><%= image_tag @element.sponsor_large.url %></td>
               </tr>
+            <% end %>
               
               <tr>
                 <td><strong>QR Web:</strong></td>
