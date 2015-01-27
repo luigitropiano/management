@@ -83,16 +83,16 @@
 
             <div class="field">
               <%= f.label :lingua_default_informazioni %><br>
-              <%= f.select :lingua_default_informazioni, options_from_collection_for_select(Language.all, :lingua, :nome), {}, :class => "btn btn-default dropdown-toggle" %>
+              <%= f.select :lingua_default_informazioni, options_from_collection_for_select(Language.all, :lingua, :nome, @element.lingua_default_informazioni), {}, :class => "btn btn-default dropdown-toggle" %>
             </div>
             <div class="field">
               <%= f.label :lingua_default_slide %><br>
-              <%= f.select :lingua_default_slide, options_from_collection_for_select(Language.all, :lingua, :nome), {}, :class => "btn btn-default dropdown-toggle" %>
+              <%= f.select :lingua_default_slide, options_from_collection_for_select(Language.all, :lingua, :nome, @element.lingua_default_slide), {}, :class => "btn btn-default dropdown-toggle" %>
             </div>
 
             <div class="field">
               <%= f.label :lingua_default_coupon %><br>
-              <%= f.select :lingua_default_coupon, options_from_collection_for_select(Language.all, :lingua, :nome), {}, :class => "btn btn-default dropdown-toggle" %>
+              <%= f.select :lingua_default_coupon, options_from_collection_for_select(Language.all, :lingua, :nome, @element.lingua_default_coupon), {}, :class => "btn btn-default dropdown-toggle" %>
             </div>
 
             <div class="actions">
