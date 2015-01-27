@@ -27,18 +27,37 @@ class ElementsController < ApplicationController
   # POST /elements.json
   def create
     @element = Element.new(element_params)
-    @estensione_cover = File.extname(@element.cover_file_name)
-    @element.link_cover = "img/" + @element.cover_fingerprint + @estensione_cover
-    @estensione_sponsor_small= File.extname(@element.sponsor_small_file_name)
-    @element.link_sponsor_small = "img/" + @element.sponsor_small_fingerprint + @estensione_sponsor_small
-    @estensione_sponsor_medium= File.extname(@element.sponsor_medium_file_name)
-    @element.link_sponsor_medium= "img/" + @element.sponsor_medium_fingerprint + @estensione_sponsor_medium
-    @estensione_sponsor_big= File.extname(@element.sponsor_large_file_name)
-    @element.link_sponsor_big= "img/" + @element.sponsor_large_fingerprint + @estensione_sponsor_big
-    @estensione_web_qr= File.extname(@element.web_qr_file_name)
-    @element.link_web_qr= "img/" + @element.web_qr_fingerprint + @estensione_web_qr
-    @estensione_map_qr= File.extname(@element.map_qr_file_name)
-    @element.link_mappa_qr= "img/" + @element.map_qr_fingerprint + @estensione_map_qr
+
+    if @element.cover_fingerprint != nil
+      @estensione_cover = File.extname(@element.cover_file_name)
+      @element.link_cover = "img/" + @element.cover_fingerprint + @estensione_cover
+    end
+
+    if @element.sponsor_small_file_name != nil
+      @estensione_sponsor_small= File.extname(@element.sponsor_small_file_name)
+      @element.link_sponsor_small = "img/" + @element.sponsor_small_fingerprint + @estensione_sponsor_small
+    end
+
+    if @element.sponsor_medium_file_name != nil
+      @estensione_sponsor_medium= File.extname(@element.sponsor_medium_file_name)
+      @element.link_sponsor_medium= "img/" + @element.sponsor_medium_fingerprint + @estensione_sponsor_medium
+    end
+
+    if @element.sponsor_large_file_name != nil
+      @estensione_sponsor_big= File.extname(@element.sponsor_large_file_name)
+      @element.link_sponsor_big= "img/" + @element.sponsor_large_fingerprint + @estensione_sponsor_big
+    end
+
+    if @element.web_qr_file_name != nil
+      @estensione_web_qr= File.extname(@element.web_qr_file_name)
+      @element.link_web_qr= "img/" + @element.web_qr_fingerprint + @estensione_web_qr
+    end
+
+    if @element.map_qr_file_name != nil
+      @estensione_map_qr= File.extname(@element.map_qr_file_name)
+      @element.link_mappa_qr= "img/" + @element.map_qr_fingerprint + @estensione_map_qr
+    end
+
     @element.id_elemento = element_params[:id_elemento].gsub(/\s/,'_').downcase
     @element.details.new(lingua: 'it', nome: element_params[:id_elemento])
 
@@ -64,18 +83,37 @@ class ElementsController < ApplicationController
   def update
    respond_to do |format|
       if @element.update(element_params)
+
+        if @element.cover_fingerprint != nil
         @estensione_cover = File.extname(@element.cover_file_name)
         @element.link_cover = "img/" + @element.cover_fingerprint + @estensione_cover
-        @estensione_sponsor_small= File.extname(@element.sponsor_small_file_name)
-        @element.link_sponsor_small = "img/" + @element.sponsor_small_fingerprint + @estensione_sponsor_small
-        @estensione_sponsor_medium= File.extname(@element.sponsor_medium_file_name)
-        @element.link_sponsor_medium= "img/" + @element.sponsor_medium_fingerprint + @estensione_sponsor_medium
-        @estensione_sponsor_big= File.extname(@element.sponsor_large_file_name)
-        @element.link_sponsor_big= "img/" + @element.sponsor_large_fingerprint + @estensione_sponsor_big
-        @estensione_web_qr= File.extname(@element.web_qr_file_name)
-        @element.link_web_qr= "img/" + @element.web_qr_fingerprint + @estensione_web_qr
-        @estensione_map_qr= File.extname(@element.map_qr_file_name)
-        @element.link_mappa_qr= "img/" + @element.map_qr_fingerprint + @estensione_map_qr
+        end
+
+        if @element.sponsor_small_file_name != nil
+          @estensione_sponsor_small= File.extname(@element.sponsor_small_file_name)
+          @element.link_sponsor_small = "img/" + @element.sponsor_small_fingerprint + @estensione_sponsor_small
+        end
+
+        if @element.sponsor_medium_file_name != nil
+          @estensione_sponsor_medium= File.extname(@element.sponsor_medium_file_name)
+          @element.link_sponsor_medium= "img/" + @element.sponsor_medium_fingerprint + @estensione_sponsor_medium
+        end
+
+        if @element.sponsor_large_file_name != nil
+          @estensione_sponsor_big= File.extname(@element.sponsor_large_file_name)
+          @element.link_sponsor_big= "img/" + @element.sponsor_large_fingerprint + @estensione_sponsor_big
+        end
+
+        if @element.web_qr_file_name != nil
+          @estensione_web_qr= File.extname(@element.web_qr_file_name)
+          @element.link_web_qr= "img/" + @element.web_qr_fingerprint + @estensione_web_qr
+        end
+
+        if @element.map_qr_file_name != nil
+          @estensione_map_qr= File.extname(@element.map_qr_file_name)
+          @element.link_mappa_qr= "img/" + @element.map_qr_fingerprint + @estensione_map_qr
+        end
+
         @element.longitudine = @element.coordinates.to_a.first
         @element.latitudine= @element.coordinates.to_a.last
         @element.save

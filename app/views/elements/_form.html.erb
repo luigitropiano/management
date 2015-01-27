@@ -19,7 +19,12 @@
               <%= f.label "Nome" %><br>
               <%= f.text_field :id_elemento %>
             </div>
+            <div class="field">
+              <%= f.label :tipo %><br>
+              <%= f.select :tipo, options_for_select([["Luogo", "luogo"], ["Monumento", "monumento"], ["Trasporto", "trasporto"]]), {}, :class => "btn btn-default dropdown-toggle" %>
+            </div>
            <%end%>
+           <%if @element.tipo != 'trasporto' %>
             <div class="field">
               <%= f.label :cover %><br>
               <%= f.file_field :cover %>
@@ -39,6 +44,7 @@
               <%= f.label :sponsor_large %><br>
               <%= f.file_field :sponsor_large %>
             </div>
+          <%end%>
           
             <div class="field">
               <%= f.label :web_qr%><br>
@@ -49,15 +55,10 @@
               <%= f.label :map_qr%><br>
               <%= f.file_field :map_qr%>
             </div>
-          
-            <div class="field">
-              <%= f.label :tipo %><br>
-              <%= f.select :tipo, options_for_select([["Luogo", "luogo"], ["Monumento", "monumento"], ["Trasporto", "trasporto"]]), {}, :class => "btn btn-default dropdown-toggle" %>
-            </div>
 
             <div class="field">
               <%= f.label :dimensione_visuale %><br>
-              <%= f.select :dimensione_visuale, options_for_select([["Piccolo", "s"], ["Grande", "b"]]), {}, :class => "btn btn-default dropdown-toggle" %>
+              <%= f.select :dimensione_visuale, options_for_select([["Piccolo", "s"], ["Grande", "b"]], @element.dimensione_visuale), {}, :class => "btn btn-default dropdown-toggle" %>
             </div>
 
             <div class="field">
