@@ -26,6 +26,11 @@
                   <td><%= @element.id_elemento %></td>
               </tr>
               
+              <tr>
+                <td><strong>Tipo:</strong></td>
+                <td><%= @element.tipo.capitalize %></td>
+              </tr>
+              
               <% if @element.tipo != 'trasporto' %>
               <tr>
                 <td><strong>Cover:</strong></td>
@@ -56,11 +61,6 @@
               <tr>
                 <td><strong>QR Map:</strong></td>
                 <td><%= image_tag @element.map_qr.url %></td>
-              </tr>
-              
-              <tr>
-                <td><strong>Tipo:</strong></td>
-                <td><%= @element.tipo.capitalize %></td>
               </tr>
               
               <tr>

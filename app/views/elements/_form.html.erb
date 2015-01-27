@@ -19,6 +19,10 @@
               <%= f.label "Nome" %><br>
               <%= f.text_field :id_elemento %>
             </div>
+            <div class="field">
+              <%= f.label :tipo %><br>
+              <%= f.select :tipo, options_for_select([["Luogo", "luogo"], ["Monumento", "monumento"], ["Trasporto", "trasporto"]]), {}, :class => "btn btn-default dropdown-toggle" %>
+            </div>
            <%end%>
            <%if @element.tipo != 'trasporto' %>
             <div class="field">
@@ -50,11 +54,6 @@
             <div class="field">
               <%= f.label :map_qr%><br>
               <%= f.file_field :map_qr%>
-            </div>
-          
-            <div class="field">
-              <%= f.label :tipo %><br>
-              <%= f.select :tipo, options_for_select([["Luogo", "luogo"], ["Monumento", "monumento"], ["Trasporto", "trasporto"]]), {}, :class => "btn btn-default dropdown-toggle" %>
             </div>
 
             <div class="field">
