@@ -66,11 +66,11 @@
           </tr>
           <tr>
               <td><strong>Lingua default informazioni</strong></td>
-              <td><%= @hotel.lingua_default_informazioni %></td>
+              <td><%= Language.find_by(lingua: @hotel.lingua_default_informazioni).nome %></td>
           </tr>
           <tr>
               <td><strong>Lingua default slide</strong></td>
-              <td><%= @hotel.lingua_default_slide %></td>
+              <td><%= Language.find_by(lingua: @hotel.lingua_default_slide).nome %></td>
           </tr>
       </tbody>
     </table>
