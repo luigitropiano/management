@@ -145,7 +145,7 @@ class MenusController < ApplicationController
   def shifta_last(classe, position)
     @prev = position.to_i - 1
     @conflict = classe.find_by(posizione_menu_principale: @prev)    # controlla posizione precedente
-    if @conflict == nil and position.to_i > 0                       # se e' nil e maggiore di 0 => recursion
+    if @conflict == nil and @prev > 0                       # se e' nil e maggiore di 0 => recursion
       shifta_last(classe, @prev)
     else                                                            # quando non e' più nil o e' 0 shifta_on_create per sicurezza (nel caso esce subito) 
       shifta_on_create(classe, position.to_i)                       # e ritorna la posizione in cui salvare
