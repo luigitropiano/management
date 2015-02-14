@@ -17,7 +17,8 @@
           <% @elem= Element.find_by(id_elemento: sottomenu.id_luogo) %>
           <h4><%= truncate(@elem.details.find_by(lingua: 'it').nome, length: 25) %></h4>
           <h4><%= sottomenu.posizione_sottomenu %></h4>
-          <p> Partner: <%= check_box_tag '1', '1', sottomenu.partner_hotel, :disabled => true %>, Sconti: <%= check_box_tag '2', '2', sottomenu.mostra_sconti, :disabled => true %> <p/>
+          <p> Partner: <%= check_box_tag '1', '1', sottomenu.partner_hotel, :disabled => true %> <p/>
+          <p> Mostra coupon: <%= check_box_tag '2', '2', sottomenu.mostra_sconti, :disabled => true %> <p/>
           <div class="caption">
 
           <%#= link_to 'Mostra', hotel_menu_sottomenu_path(@hotel, @menu, sottomenu), :class => "btn btn-primary" %>
