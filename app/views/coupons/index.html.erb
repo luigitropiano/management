@@ -18,7 +18,7 @@
     <div class="row text-center">
       <% @coupons.each do |coupon| %> 
         <% if lang.lingua == coupon.lingua %>
-          <div class="col-md-3 col-sm-6 hero-feature">
+          <div class="col-md-3 col-sm-6">
             <div class="thumbnail">
               <% if coupon.coupon? %>
                 <%#= image_tag(coupon.coupon.url(:original), size: "80x50") %>
