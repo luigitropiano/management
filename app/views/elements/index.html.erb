@@ -60,7 +60,7 @@
 <div class="row text-center">
     <% @elements.each do |element| %>
       <% if element.tipo == "trasporto" %>
-        <div class="col-md-3 col-sm-6 hero-feature">
+    <div class="col-md-3 col-sm-6 hero-feature">
       <div class="img-rounded">
         <% if element.cover? %>
         <%= link_to image_tag(element.cover.url, size: "200x100"), element %>
