@@ -48,10 +48,16 @@
           <%= f.label :sito %>
           <%= f.text_field :sito, :class => "form-control" %>
         </div>
+        
         <div class="field">
           <%= f.label :lingua_default_informazioni %><br>
-          <%= f.select :lingua_default_informazioni, options_from_collection_for_select(Language.all, :lingua, :nome, @hotel.lingua_default_informazioni), {}, :class => "btn btn-default dropdown-toggle" %>
+            <% if @hotel.persisted? %>
+              <%= f.select :lingua_default_informazioni, options_from_collection_for_select(Language.all, :lingua, :nome, @hotel.lingua_default_informazioni), {}, :class => "btn btn-default dropdown-toggle" %>
+            <% else %>
+              <%= f.select :lingua_default_informazioni, options_from_collection_for_select(Language.all, :lingua, :nome, 'it'), {}, :class => "btn btn-default dropdown-toggle" %>
+            <% end %>
         </div>
+
         <div class="field">
           <%= f.label :lingua_default_slide %><br>
           <%= f.select :lingua_default_slide, options_from_collection_for_select(Language.all, :lingua, :nome, @hotel.lingua_default_slide), {}, :class => "btn btn-default dropdown-toggle" %>
