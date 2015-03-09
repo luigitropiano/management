@@ -82,7 +82,7 @@ class CouponsController < ApplicationController
 
     # Never trust parameters from the scary internet, only allow the white list through.
     def coupon_params
-      params.require(:coupon).permit(:lingua, :link_coupon, :coupon)
+      params.require(:coupon).permit(:lingua, :testo, :link_coupon, :coupon)
     end
 
     def load_element
