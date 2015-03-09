@@ -6,6 +6,8 @@ class Coupon
 
   field :lingua, type: String
   validates_uniqueness_of :lingua
+  field :testo, type: String
+
   field :link_coupon, type: String
   has_mongoid_attached_file :coupon,
                         #:path => ":rails_root/public/database/img/:class/:id/:style/:basename.:extension",
