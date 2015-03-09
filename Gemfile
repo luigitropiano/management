@@ -48,3 +48,4 @@ gem "mongoid-paperclip", :require => "mongoid_paperclip"
 
 gem 'geocoder'
 gem 'tinymce-rails'
+gem 'tinymce-rails-langs'
