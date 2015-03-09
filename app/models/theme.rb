@@ -1,6 +1,6 @@
 class Theme
   include Mongoid::Document
-  field :codice_tema, type: String
+  field :codice_tema, type: Integer
   field :nome_tema, type: String
   field :sfondo_intestazione, type: String
   field :sfondo_corpo, type: String
