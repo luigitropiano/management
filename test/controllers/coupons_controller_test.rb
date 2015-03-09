@@ -18,7 +18,7 @@ class CouponsControllerTest < ActionController::TestCase
 
   test "should create coupon" do
     assert_difference('Coupon.count') do
-      post :create, coupon: { lingua: @coupon.lingua, link_coupon: @coupon.link_coupon }
+      post :create, coupon: { lingua: @coupon.lingua, :testo: @coupon.testo, link_coupon: @coupon.link_coupon }
     end
 
     assert_redirected_to coupon_path(assigns(:coupon))
@@ -35,7 +35,7 @@ class CouponsControllerTest < ActionController::TestCase
   end
 
   test "should update coupon" do
-    patch :update, id: @coupon, coupon: { lingua: @coupon.lingua, link_coupon: @coupon.link_coupon }
+    patch :update, id: @coupon, coupon: { lingua: @coupon.lingua, :testo: @coupon.testo, link_coupon: @coupon.link_coupon }
     assert_redirected_to coupon_path(assigns(:coupon))
   end
 
