@@ -1,4 +1,4 @@
-<%= form_for(@theme) do |f| %>
+<%= simple_form_for(@theme) do |f| %>
   <% if @theme.errors.any? %>
     <div id="error_explanation">
       <h2><%= pluralize(@theme.errors.count, "error") %> prohibited this theme from being saved:</h2>
@@ -20,8 +20,7 @@
     <%= f.text_field :nome_tema %>
   </div>
   <div class="field">
-    <%= f.label :sfondo_intestazione %><br>
-    <%= f.text_field :sfondo_intestazione %>
+    <%= f.input :sfondo_intestazione, as: :minicolors, input_html: {data: {minicolors: {theme: :bootstrap, position: :top_left}}} %>
   </div>
   <div class="field">
     <%= f.label :sfondo_corpo %><br>

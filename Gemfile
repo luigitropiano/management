@@ -51,3 +51,4 @@ gem 'tinymce-rails'
 gem 'tinymce-rails-langs'
 
 gem 'jquery-minicolors-rails'
+gem 'simple_form'
