@@ -1,6 +1,12 @@
-<h1>Editing theme</h1>
+<div class="row">
+    <div class="col-md-12">
+      <h2 
+        class="sub-header">Modifica Tema
+        <%= link_to 'Torna indietro senza salvare', themes_path, :class => "btn btn-warning pull-right" %>
+      </h2>
+    </div>
+</div>
 
 <%= render 'form' %>
 
-<%= link_to 'Show', @theme %> |
-<%= link_to 'Back', themes_path %>
+<%#= link_to 'Show', @theme %> 
