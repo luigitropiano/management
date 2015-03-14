@@ -57,27 +57,51 @@
 
 <p>
   <strong>Pattern intestazione:</strong>
-  <%= @theme.pattern_intestazione %>
+  <%= image_tag @theme.pattern_intestazione %>
 </p>
 
 <p>
   <strong>Pattern corpo:</strong>
-  <%= @theme.pattern_corpo %>
+  <%= image_tag @theme.pattern_corpo %>
 </p>
 
 <p>
   <strong>Pattern sponsor:</strong>
-  <%= @theme.pattern_sponsor %>
+  <%= image_tag @theme.pattern_sponsor %>
 </p>
 
 <p>
   <strong>Pattern bottone:</strong>
-  <%= @theme.pattern_bottone %>
+  <%= image_tag @theme.pattern_bottone %>
 </p>
 
 <p>
   <strong>Pattern info descrizione:</strong>
-  <%= @theme.pattern_info_descrizione %>
+  <%= image_tag @theme.pattern_info_descrizione %>
+</p>
+
+  <strong>Pattern intestazione:</strong>
+  <%= image_tag @theme.intestazione.url %>
+</p>
+
+<p>
+  <strong>Pattern corpo:</strong>
+  <%= image_tag @theme.corpo.url %>
+</p>
+
+<p>
+  <strong>Pattern sponsor:</strong>
+  <%= image_tag @theme.sponsor.url %>
+</p>
+
+<p>
+  <strong>Pattern bottone:</strong>
+  <%= image_tag @theme.bottone.url %>
+</p>
+
+<p>
+  <strong>Pattern info descrizione:</strong>
+  <%= image_tag @theme.info_descrizione.url %>
 </p>
 
 <%= link_to 'Edit', edit_theme_path(@theme) %> |
