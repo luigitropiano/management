@@ -50,26 +50,26 @@
     <%= f.input :sfondo_info_chiare, as: :minicolors, input_html: {:style => 'width: 120px', data: {minicolors: {theme: :bootstrap, position: :left}}} %>
   </div>
   <div class="field">
-    <%= f.label :pattern_intestazione %><br>
-    <%= f.text_field :pattern_intestazione %>
+    <%= f.label :intestazione %><br>
+    <%= f.file_field :intestazione %>
   </div>
   <div class="field">
-    <%= f.label :pattern_corpo %><br>
-    <%= f.text_field :pattern_corpo %>
+    <%= f.label :corpo %><br>
+    <%= f.file_field :corpo %>
   </div>
   <div class="field">
-    <%= f.label :pattern_sponsor %><br>
-    <%= f.text_field :pattern_sponsor %>
+    <%= f.label :sponsor %><br>
+    <%= f.file_field :sponsor %>
   </div>
   <div class="field">
-    <%= f.label :pattern_bottone %><br>
-    <%= f.text_field :pattern_bottone %>
+    <%= f.label :bottone %><br>
+    <%= f.file_field :bottone %>
   </div>
   <div class="field">
-    <%= f.label :pattern_info_descrizione %><br>
-    <%= f.text_field :pattern_info_descrizione %>
+    <%= f.label :info_descrizione %><br>
+    <%= f.file_field :info_descrizione %>
   </div>
   <div class="actions">
-    <%= f.submit %>
+    <%= f.submit "Applica", :class => "btn btn-success"%>
   </div>
 <% end %>

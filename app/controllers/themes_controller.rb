@@ -24,6 +24,32 @@ class ThemesController < ApplicationController
     @theme = Theme.new(theme_params)
     @theme.codice_tema = theme_params[:nome_tema].gsub(/\s/,'_').downcase
     #@theme.codice_tema = Theme.count + 1
+   
+    if @theme.intestazione != nil
+      @intestazione = File.extname(@theme.intestazione_file_name)
+      @theme.pattern_intestazione = "img/" + @theme.intestazione_fingerprint + @intestazione
+    end
+
+    if @theme.corpo != nil
+      @corpo = File.extname(@theme.corpo_file_name)
+      @theme.corpo_intestazione = "img/" + @theme.corpo_fingerprint + @corpo
+    end
+
+    if @theme.sponsor != nil
+      @sponsor = File.extname(@theme.sponsor_file_name)
+      @theme.pattern_sponsor = "img/" + @theme.corpo_fingerprint + @sponsor
+    end
+
+    if @theme.bottone != nil
+      @sponsor = File.extname(@theme.bottone_file_name)
+      @theme.pattern_bottone = "img/" + @theme.bottone_fingerprint + @bottone
+    end
+
+    if @theme.info_descrizione != nil
+      @info_descrizione = File.extname(@theme.info_descrizione_file_name)
+      @theme.pattern_info_descrizione = "img/" + @theme.info_descrizione_fingerprint + @info_descrizione
+    end
+
     @theme.save
     respond_with(@theme)
   end
