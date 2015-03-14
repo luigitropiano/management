@@ -104,5 +104,5 @@
   <%= image_tag @theme.info_descrizione.url %>
 </p>
 
-<%= link_to 'Edit', edit_theme_path(@theme) %> |
+<%= link_to 'Edit', edit_theme_path(@theme), 'data-no-turbolink' => true %> |
 <%= link_to 'Back', themes_path %>
