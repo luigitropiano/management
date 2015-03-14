@@ -25,38 +25,40 @@ class ThemesController < ApplicationController
     @theme.codice_tema = theme_params[:nome_tema].gsub(/\s/,'_').downcase
     #@theme.codice_tema = Theme.count + 1
    
-    if @theme.intestazione != nil
+    if @theme.intestazione_file_name != nil
       @intestazione = File.extname(@theme.intestazione_file_name)
       @theme.pattern_intestazione = "img/" + @theme.intestazione_fingerprint + @intestazione
     end
 
-    if @theme.corpo != nil
+    if @theme.corpo_file_name != nil
       @corpo = File.extname(@theme.corpo_file_name)
       @theme.corpo_intestazione = "img/" + @theme.corpo_fingerprint + @corpo
     end
 
-    if @theme.sponsor != nil
+    if @theme.sponsor_file_name != nil
       @sponsor = File.extname(@theme.sponsor_file_name)
       @theme.pattern_sponsor = "img/" + @theme.corpo_fingerprint + @sponsor
     end
 
-    if @theme.bottone != nil
+    if @theme.bottone_file_name != nil
       @sponsor = File.extname(@theme.bottone_file_name)
       @theme.pattern_bottone = "img/" + @theme.bottone_fingerprint + @bottone
     end
 
-    if @theme.info_descrizione != nil
+    if @theme.info_descrizione_file_name != nil
       @info_descrizione = File.extname(@theme.info_descrizione_file_name)
       @theme.pattern_info_descrizione = "img/" + @theme.info_descrizione_fingerprint + @info_descrizione
     end
 
     @theme.save
-    respond_with(@theme)
+    #respond_with(@theme)
+    redirect_to themes_url
   end
 
   def update
     @theme.update(theme_params)
-    respond_with(@theme)
+    #respond_with(@theme)
+    redirect_to themes_url
   end
 
   def destroy
