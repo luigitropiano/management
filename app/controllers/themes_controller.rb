@@ -55,6 +55,6 @@ class ThemesController < ApplicationController
     end
 
     def theme_params
-      params.require(:theme).permit(:codice_tema, :nome_tema, :sfondo_intestazione, :sfondo_corpo, :sfondo_sponsor, :gradiente_bottone_1, :gradiente_bottone_2, :gradiente_bottone_3, :sfondo_scritta_bottone, :sfondo_info_descrizione, :sfondo_info_chiare, :pattern_intestazione, :pattern_intestazione_file_name, :pattern_intestazione_content_type, :pattern_intestazione_file_size, :pattern_intestazione_fingerprint, :pattern_intestazione_updated_at, :pattern_corpo, :pattern_corpo_file_name, :pattern_corpo_content_type, :pattern_corpo_file_size, :pattern_corpo_fingerprint, :pattern_corpo_updated_at, :pattern_sponsor, :pattern_sponsor_file_name, :pattern_sponsor_content_type, :pattern_sponsor_file_size, :pattern_sponsor_fingerprint, :pattern_sponsor_updated_at, :pattern_bottone, :pattern_bottone_file_name, :pattern_bottone_content_type, :pattern_bottone_file_size, :pattern_bottone_fingerprint, :pattern_bottone_updated_at, :pattern_info_descrizione, :pattern_info_descrizione_content_type, :pattern_info_descrizione_file_size, :pattern_info_descrizione_fingerprint, :pattern_info_descrizione_updated_at)
+      params.require(:theme).permit(:codice_tema, :nome_tema, :sfondo_intestazione, :sfondo_corpo, :sfondo_sponsor, :gradiente_bottone_1, :gradiente_bottone_2, :gradiente_bottone_3, :sfondo_scritta_bottone, :sfondo_info_descrizione, :sfondo_info_chiare, :pattern_intestazione, :pattern_corpo, :pattern_sponsor, :pattern_bottone, :pattern_info_descrizione)
     end
 end
