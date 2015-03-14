@@ -20,7 +20,9 @@
         <% end %>
         <h4><%= button.id_bottone %></h4> 
         <%= link_to 'Traduci', button_details_path(button), :class => "btn btn-primary" %>
+	<% if button.id_bottone != "comune_milano" %>
         <%= link_to 'Elimina', button, method: :delete, data: { confirm: 'Are you sure?' }, :class => "btn btn-danger" %>
+	<% end %>
       </div>
     </div>
     <% end %>

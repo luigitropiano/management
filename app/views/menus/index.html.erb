@@ -26,10 +26,12 @@
             <a <%= link_to 'Modifica', hotel_menu_sottomenus_path(@hotel, menu), :class => "btn btn-primary" %> </a>
             <br>
             <br>
+	    <% if menu.id_menu_principale!= "comune_milano" %> 
             <a <%= link_to 'Elimina', [@hotel, menu], method: :delete, data: { confirm: 'Are you sure?' }, :class=> "btn btn-warning" %> </a>
             <br>
             <br>
             <a <%= link_to 'Elimina in tutti gli hotel', [@hotel, menu, :applica => "apply_all"], method: :delete, data: { confirm: 'Are you sure?' }, :class=> "btn btn-danger" %> </a>
+	    <% end %>
             </p>
             </div>
         </div>
