@@ -30,12 +30,7 @@
           <%= f.label :indirizzo%>
           <%= f.text_field :indirizzo, :class => "form-control" %>
         </div>
-<!--
-        <div class="field">
-          <%#= f.label :codice_tema %>
-          <%#= f.text_field :codice_tema, :class => "form-control" %>
-        </div>
--->
+
         <div class="field">
           <%= f.label :telefono %>
           <%= f.text_field :telefono, :class => "form-control" %>
@@ -49,6 +44,11 @@
           <%= f.text_field :sito, :class => "form-control" %>
         </div>
         
+        <div class="field">
+          <%= f.label :codice_tema %><br>
+          <%= f.select :codice_tema, options_from_collection_for_select(Theme.all, :codice_tema, :nome_tema), {}, :class => "btn btn-default dropdown-toggle" %>
+        </div>
+
         <div class="field">
           <%= f.label :lingua_default_informazioni %><br>
             <% if @hotel.persisted? %>

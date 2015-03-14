@@ -22,7 +22,8 @@ class ThemesController < ApplicationController
 
   def create
     @theme = Theme.new(theme_params)
-    @theme.codice_tema = Theme.count + 1
+    @theme.codice_tema = theme_params[:nome_tema].gsub(/\s/,'_').downcase
+    #@theme.codice_tema = Theme.count + 1
     @theme.save
     respond_with(@theme)
   end
@@ -33,21 +34,21 @@ class ThemesController < ApplicationController
   end
 
   def destroy
-    shifta_on_destroy(Theme, @theme.codice_tema)
+    #shifta_on_destroy(Theme, @theme.codice_tema)
     @theme.destroy
     respond_with(@theme)
   end
 
-  def shifta_on_destroy(classe, position) 
-    @next=position + 1
-    @conflict = classe.find_by(codice_tema: @next)
-      if @conflict != nil
-        @position = position
-        @conflict.codice_tema = @position
-        @conflict.save
-        shifta_on_destroy(classe, @next)
-      end
-  end
+  #def shifta_on_destroy(classe, position) 
+  #  @next=position + 1
+  #  @conflict = classe.find_by(codice_tema: @next)
+  #    if @conflict != nil
+  #      @position = position
+  #      @conflict.codice_tema = @position
+  #      @conflict.save
+  #      shifta_on_destroy(classe, @next)
+  #    end
+  #end
 
   private
     def set_theme

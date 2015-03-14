@@ -4,15 +4,15 @@ class Hotel
   field :id_hotel, type: String
   validates_uniqueness_of :id_hotel
   default_scope -> {asc(:id_hotel)}
-  field :codice_tema, type: String, default: ->{ "Grigio" }
+  field :codice_tema, type: String
   field :link_cover, type: String
   field :latitudine, type: Float
   field :longitudine, type: Float
   field :telefono, type: String
   field :mail, type: String
   field :sito, type: String
-  field :lingua_default_informazioni, type: String, default: ->{ "en" }
-  field :lingua_default_slide, type: String, default: ->{ "en" }
+  field :lingua_default_informazioni
+  field :lingua_default_slide
   field :coordinates, :type => Array
   field :indirizzo, type: String
   include Geocoder::Model::Mongoid
