@@ -93,28 +93,15 @@ class ThemesController < ApplicationController
 
     # Export the json file after the language creation
     `mongoexport --jsonArray --db navigatoria --collection themes --out public/database/temi.json`
-
   end
 
   def destroy
-    #shifta_on_destroy(Theme, @theme.codice_tema)
     @theme.destroy
     respond_with(@theme)
 
     # Export the json file after the language creation
     `mongoexport --jsonArray --db navigatoria --collection themes --out public/database/temi.json`
   end
-
-  #def shifta_on_destroy(classe, position) 
-  #  @next=position + 1
-  #  @conflict = classe.find_by(codice_tema: @next)
-  #    if @conflict != nil
-  #      @position = position
-  #      @conflict.codice_tema = @position
-  #      @conflict.save
-  #      shifta_on_destroy(classe, @next)
-  #    end
-  #end
 
   private
     def set_theme
