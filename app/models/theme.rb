@@ -2,6 +2,8 @@ class Theme
   include Mongoid::Document
   include Mongoid::Paperclip
   field :codice_tema, type: String
+  validates_uniqueness_of :codice_tema
+  default_scope -> {asc(:codice_tema)}
   field :nome_tema, type: String
   field :sfondo_intestazione, type: String
   field :sfondo_corpo, type: String
@@ -43,5 +45,5 @@ class Theme
                             :url => "/database/img/:fingerprint.:extension"
   validates_attachment_content_type :info_descrizione, :content_type => ["image/jpg", "image/jpeg", "image/png", "image/gif"]
 
-  validates_presence_of :codice_tema
+  validates_presence_of :codice_tema, :nome_tema
 end
