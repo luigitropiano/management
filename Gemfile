@@ -22,7 +22,7 @@ gem 'jbuilder', '~> 2.0'
 gem 'sdoc', '~> 0.4.0',          group: :doc
 
 # Include mongoid for MongoDB
-gem 'mongoid', '~> 4.0.0'
+gem 'mongoid', '~> 4.0.2'
 
 # Include Devise for authentication
 gem 'devise', '~> 3.4.1'
