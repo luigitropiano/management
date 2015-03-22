@@ -1,4 +1,15 @@
-<p id="notice"><%= notice %></p>
+<div class="row">
+  <div class="col-md-12">
+    <h2 
+      class="sub-header"><%= @theme.nome_tema %>
+      <%#= link_to 'Elimina', @theme, method: :delete, data: { confirm: 'Are you sure?' }, :class => "btn btn-danger pull-right" %>
+      <%= link_to 'Modifica', edit_theme_path(@theme), :class => "btn btn-primary pull-right", 'data-no-turbolink' => true %>
+      <%= link_to 'Torna indietro', themes_path, :class => "btn btn-default pull-right"  %>
+    </h2>
+  </div>
+</div>
+
+<%= simple_form_for(@theme) do |f| %>
 
 <p>
   <strong>Codice tema:</strong>
@@ -6,103 +17,75 @@
 </p>
 
 <p>
-  <strong>Nome tema:</strong>
-  <%= @theme.nome_tema %>
+  <%= f.input :sfondo_intestazione, as: :minicolors, input_html: {:style => 'width: 120px', data: {minicolors: {theme: :bootstrap, position: :left}}, :disabled => true} %>
 </p>
 
 <p>
-  <strong>Sfondo intestazione:</strong>
-  <%= @theme.sfondo_intestazione %>
+  <%= f.input :sfondo_corpo, as: :minicolors, input_html: {:style => 'width: 120px', data: {minicolors: {theme: :bootstrap, position: :left}}, :disabled => true} %>
 </p>
 
 <p>
-  <strong>Sfondo corpo:</strong>
-  <%= @theme.sfondo_corpo %>
+  <%= f.input :sfondo_sponsor, as: :minicolors, input_html: {:style => 'width: 120px', data: {minicolors: {theme: :bootstrap, position: :left}}, :disabled => true} %>
 </p>
 
 <p>
-  <strong>Sfondo sponsor:</strong>
-  <%= @theme.sfondo_sponsor %>
+  <%= f.input :gradiente_bottone_1, as: :minicolors, input_html: {:style => 'width: 120px', data: {minicolors: {theme: :bootstrap, position: :left}}, :disabled => true} %>
 </p>
 
 <p>
-  <strong>Gradiente bottone 1:</strong>
-  <%= @theme.gradiente_bottone_1 %>
+  <%= f.input :gradiente_bottone_2, as: :minicolors, input_html: {:style => 'width: 120px', data: {minicolors: {theme: :bootstrap, position: :left}}, :disabled => true} %>
 </p>
 
 <p>
-  <strong>Gradiente bottone 2:</strong>
-  <%= @theme.gradiente_bottone_2 %>
+  <%= f.input :gradiente_bottone_3, as: :minicolors, input_html: {:style => 'width: 120px', data: {minicolors: {theme: :bootstrap, position: :left}}, :disabled => true} %>
 </p>
 
 <p>
-  <strong>Gradiente bottone 3:</strong>
-  <%= @theme.gradiente_bottone_3 %>
+  <%= f.input :sfondo_scritta_bottone, as: :minicolors, input_html: {:style => 'width: 120px', data: {minicolors: {theme: :bootstrap, position: :left}}, :disabled => true} %>
 </p>
 
 <p>
-  <strong>Sfondo scritta bottone:</strong>
-  <%= @theme.sfondo_scritta_bottone %>
+  <%= f.input :sfondo_info_descrizione, as: :minicolors, input_html: {:style => 'width: 120px', data: {minicolors: {theme: :bootstrap, position: :left}}, :disabled => true} %>
 </p>
 
 <p>
-  <strong>Sfondo info descrizione:</strong>
-  <%= @theme.sfondo_info_descrizione %>
+  <%= f.input :sfondo_info_chiare, as: :minicolors, input_html: {:style => 'width: 120px', data: {minicolors: {theme: :bootstrap, position: :left}}, :disabled => true} %>
 </p>
 
-<p>
-  <strong>Sfondo info chiare:</strong>
-  <%= @theme.sfondo_info_chiare %>
-</p>
-
-<p>
-  <strong>Pattern intestazione:</strong>
-  <%= @theme.pattern_intestazione %>
-</p>
-
-<p>
-  <strong>Pattern corpo:</strong>
-  <%= @theme.pattern_corpo %>
-</p>
-
-<p>
-  <strong>Pattern sponsor:</strong>
-  <%= @theme.pattern_sponsor %>
-</p>
-
-<p>
-  <strong>Pattern bottone:</strong>
-  <%= @theme.pattern_bottone %>
-</p>
-
-<p>
-  <strong>Pattern info descrizione:</strong>
-  <%= @theme.pattern_info_descrizione %>
-</p>
+<hr>
 
   <strong>Pattern intestazione:</strong>
+  <br>
+  <%#= @theme.pattern_intestazione %>
   <%= image_tag @theme.intestazione.url %>
 </p>
 
 <p>
   <strong>Pattern corpo:</strong>
+  <br>
+  <%#= @theme.pattern_corpo %>
   <%= image_tag @theme.corpo.url %>
 </p>
 
 <p>
   <strong>Pattern sponsor:</strong>
+  <br>
+  <%#= @theme.pattern_sponsor %>
   <%= image_tag @theme.sponsor.url %>
 </p>
 
 <p>
   <strong>Pattern bottone:</strong>
+  <br>
+  <%#= @theme.pattern_bottone %>
   <%= image_tag @theme.bottone.url %>
 </p>
 
 <p>
   <strong>Pattern info descrizione:</strong>
+  <br>
+  <%#= @theme.pattern_info_descrizione %>
   <%= image_tag @theme.info_descrizione.url %>
 </p>
 
-<%= link_to 'Edit', edit_theme_path(@theme), 'data-no-turbolink' => true %> |
-<%= link_to 'Back', themes_path %>
+<% end %>

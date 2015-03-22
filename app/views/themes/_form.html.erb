@@ -49,24 +49,32 @@
   <div class="field">
     <%= f.input :sfondo_info_chiare, as: :minicolors, input_html: {:style => 'width: 120px', data: {minicolors: {theme: :bootstrap, position: :left}}} %>
   </div>
+
+  <hr>
+
   <div class="field">
     <%= f.label :intestazione %><br>
+    <%#= image_tag @theme.intestazione.url %>
     <%= f.file_field :intestazione %>
   </div>
   <div class="field">
     <%= f.label :corpo %><br>
+    <%#= image_tag @theme.corpo.url %>
     <%= f.file_field :corpo %>
   </div>
   <div class="field">
     <%= f.label :sponsor %><br>
+    <%#= image_tag @theme.sponsor.url %>
     <%= f.file_field :sponsor %>
   </div>
   <div class="field">
     <%= f.label :bottone %><br>
+    <%#= image_tag @theme.bottone.url %>
     <%= f.file_field :bottone %>
   </div>
   <div class="field">
     <%= f.label :info_descrizione %><br>
+    <%#= image_tag @theme.info_descrizione.url %>
     <%= f.file_field :info_descrizione %>
   </div>
   <div class="actions">

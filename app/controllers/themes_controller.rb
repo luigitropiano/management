@@ -51,8 +51,8 @@ class ThemesController < ApplicationController
     end
 
     @theme.save
-    #respond_with(@theme)
-    redirect_to themes_url
+    respond_with(@theme)
+    #redirect_to themes_url
     
     # Export the json file after the language creation
     `mongoexport --jsonArray --db navigatoria --collection themes --out public/database/temi.json`
