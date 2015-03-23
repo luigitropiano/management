@@ -49,4 +49,6 @@ gem "mongoid-paperclip", :require => "mongoid_paperclip"
 gem 'geocoder'
 gem 'tinymce-rails'
 gem 'tinymce-rails-langs'
-gem 'colors-rails', '~> 0.0.4'
+
+gem 'jquery-minicolors-rails'
+gem 'simple_form'

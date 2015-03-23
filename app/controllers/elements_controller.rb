@@ -28,7 +28,7 @@ class ElementsController < ApplicationController
   def create
     @element = Element.new(element_params)
 
-    if @element.cover_fingerprint != nil
+    if @element.cover_file_name != nil
       @estensione_cover = File.extname(@element.cover_file_name)
       @element.link_cover = "img/" + @element.cover_fingerprint + @estensione_cover
     end

@@ -1,4 +1,4 @@
-<%= form_for(@theme) do |f| %>
+<%= simple_form_for(@theme) do |f| %>
   <% if @theme.errors.any? %>
     <div id="error_explanation">
       <h2><%= pluralize(@theme.errors.count, "error") %> prohibited this theme from being saved:</h2>
@@ -11,167 +11,76 @@
     </div>
   <% end %>
 
+<!--
   <div class="field">
-    <%= f.label :codice_tema %><br>
-    <%= f.text_field :codice_tema %>
+    <%#= f.label :codice_tema %><br>
+    <%#= f.number_field :codice_tema %>
   </div>
+-->
+
   <div class="field">
     <%= f.label :nome_tema %><br>
     <%= f.text_field :nome_tema %>
   </div>
   <div class="field">
-    <%= f.label :sfondo_intestazione %><br>
-    <%= f.text_field :sfondo_intestazione %>
+    <%= f.input :sfondo_intestazione, as: :minicolors, input_html: {:style => 'width: 120px', data: {minicolors: {theme: :bootstrap, position: :left}}} %>
   </div>
   <div class="field">
-    <%= f.label :sfondo_corpo %><br>
-    <%= f.text_field :sfondo_corpo %>
+    <%= f.input :sfondo_corpo, as: :minicolors, input_html: {:style => 'width: 120px', data: {minicolors: {theme: :bootstrap, position: :left}}} %>
   </div>
   <div class="field">
-    <%= f.label :sfondo_sponsor %><br>
-    <%= f.text_field :sfondo_sponsor %>
+    <%= f.input :sfondo_sponsor, as: :minicolors, input_html: {:style => 'width: 120px', data: {minicolors: {theme: :bootstrap, position: :left}}} %>
   </div>
   <div class="field">
-    <%= f.label :gradiente_bottone_1 %><br>
-    <%= f.text_field :gradiente_bottone_1 %>
+    <%= f.input :gradiente_bottone_1, as: :minicolors, input_html: {:style => 'width: 120px', data: {minicolors: {theme: :bootstrap, position: :left}}} %>
   </div>
   <div class="field">
-    <%= f.label :gradiente_bottone_2 %><br>
-    <%= f.text_field :gradiente_bottone_2 %>
+    <%= f.input :gradiente_bottone_2, as: :minicolors, input_html: {:style => 'width: 120px', data: {minicolors: {theme: :bootstrap, position: :left}}} %>
   </div>
   <div class="field">
-    <%= f.label :gradiente_bottone_3 %><br>
-    <%= f.text_field :gradiente_bottone_3 %>
+    <%= f.input :gradiente_bottone_3, as: :minicolors, input_html: {:style => 'width: 120px', data: {minicolors: {theme: :bootstrap, position: :left}}} %>
   </div>
   <div class="field">
-    <%= f.label :sfondo_scritta_bottone %><br>
-    <%= f.text_field :sfondo_scritta_bottone %>
+    <%= f.input :sfondo_scritta_bottone, as: :minicolors, input_html: {:style => 'width: 120px', data: {minicolors: {theme: :bootstrap, position: :left}}} %>
   </div>
   <div class="field">
-    <%= f.label :sfondo_info_descrizione %><br>
-    <%= f.text_field :sfondo_info_descrizione %>
+    <%= f.input :sfondo_info_descrizione, as: :minicolors, input_html: {:style => 'width: 120px', data: {minicolors: {theme: :bootstrap, position: :left}}} %>
   </div>
   <div class="field">
-    <%= f.label :sfondo_info_chiare %><br>
-    <%= f.text_field :sfondo_info_chiare %>
+    <%= f.input :sfondo_info_chiare, as: :minicolors, input_html: {:style => 'width: 120px', data: {minicolors: {theme: :bootstrap, position: :left}}} %>
+  </div>
+
+  <hr>
+
+  <div class="field">
+    <%= f.label :intestazione %><br>
+    <%#= image_tag @theme.intestazione.url %>
+    <%= f.file_field :intestazione %>
   </div>
   <div class="field">
-    <%= f.label :pattern_intestazione %><br>
-    <%= f.text_field :pattern_intestazione %>
+    <%= f.label :corpo %><br>
+    <%#= image_tag @theme.corpo.url %>
+    <%= f.file_field :corpo %>
   </div>
   <div class="field">
-    <%= f.label :pattern_intestazione_file_name %><br>
-    <%= f.text_field :pattern_intestazione_file_name %>
+    <%= f.label :sponsor %><br>
+    <%#= image_tag @theme.sponsor.url %>
+    <%= f.file_field :sponsor %>
   </div>
   <div class="field">
-    <%= f.label :pattern_intestazione_content_type %><br>
-    <%= f.text_field :pattern_intestazione_content_type %>
+    <%= f.label :bottone %><br>
+    <%#= image_tag @theme.bottone.url %>
+    <%= f.file_field :bottone %>
   </div>
   <div class="field">
-    <%= f.label :pattern_intestazione_file_size %><br>
-    <%= f.text_field :pattern_intestazione_file_size %>
+    <%= f.label :info_descrizione %><br>
+    <%#= image_tag @theme.info_descrizione.url %>
+    <%= f.file_field :info_descrizione %>
   </div>
-  <div class="field">
-    <%= f.label :pattern_intestazione_fingerprint %><br>
-    <%= f.text_field :pattern_intestazione_fingerprint %>
-  </div>
-  <div class="field">
-    <%= f.label :pattern_intestazione_updated_at %><br>
-    <%= f.text_field :pattern_intestazione_updated_at %>
-  </div>
-  <div class="field">
-    <%= f.label :pattern_corpo %><br>
-    <%= f.text_field :pattern_corpo %>
-  </div>
-  <div class="field">
-    <%= f.label :pattern_corpo_file_name %><br>
-    <%= f.text_field :pattern_corpo_file_name %>
-  </div>
-  <div class="field">
-    <%= f.label :pattern_corpo_content_type %><br>
-    <%= f.text_field :pattern_corpo_content_type %>
-  </div>
-  <div class="field">
-    <%= f.label :pattern_corpo_file_size %><br>
-    <%= f.text_field :pattern_corpo_file_size %>
-  </div>
-  <div class="field">
-    <%= f.label :pattern_corpo_fingerprint %><br>
-    <%= f.text_field :pattern_corpo_fingerprint %>
-  </div>
-  <div class="field">
-    <%= f.label :pattern_corpo_updated_at %><br>
-    <%= f.text_field :pattern_corpo_updated_at %>
-  </div>
-  <div class="field">
-    <%= f.label :pattern_sponsor %><br>
-    <%= f.text_field :pattern_sponsor %>
-  </div>
-  <div class="field">
-    <%= f.label :pattern_sponsor_file_name %><br>
-    <%= f.text_field :pattern_sponsor_file_name %>
-  </div>
-  <div class="field">
-    <%= f.label :pattern_sponsor_content_type %><br>
-    <%= f.text_field :pattern_sponsor_content_type %>
-  </div>
-  <div class="field">
-    <%= f.label :pattern_sponsor_file_size %><br>
-    <%= f.text_field :pattern_sponsor_file_size %>
-  </div>
-  <div class="field">
-    <%= f.label :pattern_sponsor_fingerprint %><br>
-    <%= f.text_field :pattern_sponsor_fingerprint %>
-  </div>
-  <div class="field">
-    <%= f.label :pattern_sponsor_updated_at %><br>
-    <%= f.text_field :pattern_sponsor_updated_at %>
-  </div>
-  <div class="field">
-    <%= f.label :pattern_bottone %><br>
-    <%= f.text_field :pattern_bottone %>
-  </div>
-  <div class="field">
-    <%= f.label :pattern_bottone_file_name %><br>
-    <%= f.text_field :pattern_bottone_file_name %>
-  </div>
-  <div class="field">
-    <%= f.label :pattern_bottone_content_type %><br>
-    <%= f.text_field :pattern_bottone_content_type %>
-  </div>
-  <div class="field">
-    <%= f.label :pattern_bottone_file_size %><br>
-    <%= f.text_field :pattern_bottone_file_size %>
-  </div>
-  <div class="field">
-    <%= f.label :pattern_bottone_fingerprint %><br>
-    <%= f.text_field :pattern_bottone_fingerprint %>
-  </div>
-  <div class="field">
-    <%= f.label :pattern_bottone_updated_at %><br>
-    <%= f.text_field :pattern_bottone_updated_at %>
-  </div>
-  <div class="field">
-    <%= f.label :pattern_info_descrizione %><br>
-    <%= f.text_field :pattern_info_descrizione %>
-  </div>
-  <div class="field">
-    <%= f.label :pattern_info_descrizione_content_type %><br>
-    <%= f.text_field :pattern_info_descrizione_content_type %>
-  </div>
-  <div class="field">
-    <%= f.label :pattern_info_descrizione_file_size %><br>
-    <%= f.text_field :pattern_info_descrizione_file_size %>
-  </div>
-  <div class="field">
-    <%= f.label :pattern_info_descrizione_fingerprint %><br>
-    <%= f.text_field :pattern_info_descrizione_fingerprint %>
-  </div>
-  <div class="field">
-    <%= f.label :pattern_info_descrizione_updated_at %><br>
-    <%= f.text_field :pattern_info_descrizione_updated_at %>
-  </div>
+
+  <hr>
+
   <div class="actions">
-    <%= f.submit %>
+    <%= f.submit "Applica", :class => "btn btn-success"%>
   </div>
 <% end %>

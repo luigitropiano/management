@@ -1,6 +1,6 @@
 <% if user_signed_in? %>
     <div class="row">
-        <div class="col-md-12 hero-feature">
+        <div class="col-md-12">
           <h2 class="sub-header">Ciao, bentornato...</h2>
         </div>
     </div>
@@ -22,6 +22,12 @@
       <div class="col-xs-6 col-sm-3 placeholder">
         <img src="buttons.png" class="img-responsive" alt="Generic placeholder thumbnail">
         <h4>Bottoni Menu</h4>
+      </div>
+      </a>
+      <a href=<%= themes_path %>>
+      <div class="col-xs-6 col-sm-3 placeholder">
+        <img src="themes.png" class="img-responsive" alt="Generic placeholder thumbnail">
+        <h4>Temi</h4>
       </div>
       </a>
       <a href="<%= languages_path %>">
