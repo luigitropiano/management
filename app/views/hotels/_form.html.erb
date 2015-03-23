@@ -46,7 +46,7 @@
         
         <div class="field">
           <%= f.label :codice_tema %><br>
-          <%= f.select :codice_tema, options_from_collection_for_select(Theme.all, :codice_tema, :nome_tema), {}, :class => "btn btn-default dropdown-toggle" %>
+          <%= f.select :codice_tema, options_from_collection_for_select(Theme.all, :codice_tema, :nome_tema, @hotel.codice_tema), {}, :class => "btn btn-default dropdown-toggle" %>
         </div>
 
         <div class="field">
