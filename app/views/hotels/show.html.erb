@@ -30,10 +30,6 @@
               <td><strong>Nome Hotel</strong></td>
               <td><%= @hotel.id_hotel %></td>
           </tr>
-          <tr>
-              <td><strong>Codice Tema</strong></td>
-              <td><%= @hotel.codice_tema %></td>
-          </tr>
 <!--
           <tr>
               <td><strong>Link Cover</strong></td>
@@ -63,6 +59,10 @@
           <tr>
               <td><strong>Sito Web</strong></td>
               <td><%= @hotel.sito %></td>
+          </tr>
+          <tr>
+              <td><strong>Tema visualizzato</strong></td>
+              <td><%= Theme.find_by(codice_tema: @hotel.codice_tema).nome_tema %></td>
           </tr>
           <tr>
               <td><strong>Lingua default informazioni</strong></td>
