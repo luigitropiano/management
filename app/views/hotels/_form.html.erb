@@ -20,10 +20,12 @@
           <%= f.label :cover %><br>
           <%= f.file_field :cover %>
         </div>
+        <%unless @hotel.persisted? %>
           <div class="field">
             <%= f.label "Nome hotel"%>
             <%= f.text_field :id_hotel, :class => "form-control" %>
           </div>
+        <%end%>
         <div class="field">
           <%= f.label :indirizzo%>
           <%= f.text_field :indirizzo, :class => "form-control" %>
