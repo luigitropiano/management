@@ -47,7 +47,7 @@ class SponsorsController < ApplicationController
     respond_to do |format|
       if params[:apply_all] != nil
         Hotel.each do |h|
-          @temp = h.sponsors.find_by(posizione: @sponsor.posizione)
+          @temp = h.sponsors.find_by(dimensione: @sponsor.dimensione, posizione: @sponsor.posizione)
           @temp.id_luogo = sponsor_params[:id_luogo]
           @temp.update_attributes
         end
