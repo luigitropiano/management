@@ -45,14 +45,24 @@ class SponsorsController < ApplicationController
   # PATCH/PUT /sponsors/1.json
   def update
     respond_to do |format|
-      if @sponsor.update_attributes(sponsor_params)
-        #format.html { redirect_to [@hotel, @sponsor], notice: 'Sponsor was successfully updated.' }
+      if params[:apply_all] != nil
+        Hotel.each do |h|
+          @temp = h.sponsors.find_by(posizione: @sponsor.posizione)
+          @temp.id_luogo = sponsor_params[:id_luogo]
+          @temp.update_attributes
+        end
         format.html { redirect_to hotel_sponsors_url(@hotel) }
-        #format.json { render :show, status: :ok, location: @sponsor }
         format.json {head :no_content}
       else
-        format.html { render :edit }
-        format.json { render json: @sponsor.errors, status: :unprocessable_entity }
+      	if @sponsor.update_attributes(sponsor_params)
+      	  #format.html { redirect_to [@hotel, @sponsor], notice: 'Sponsor was successfully updated.' }
+      	  format.html { redirect_to hotel_sponsors_url(@hotel) }
+      	  #format.json { render :show, status: :ok, location: @sponsor }
+      	  format.json {head :no_content}
+      	else
+      	  format.html { render :edit }
+      	  format.json { render json: @sponsor.errors, status: :unprocessable_entity }
+      	end
       end
     end
     `mongoexport --jsonArray --db navigatoria --collection hotels --out public/database/hotel.json`

@@ -13,7 +13,7 @@
 
   <% @elementi=Element.all(tipo: "luogo") # + Element.all(tipo: "monumento")%>
   <div class="field">
-    <%= f.label :id_luogo %><br>
+    <%= f.label "Scegli sponsor" %><br>
     <%= f.select :id_luogo, options_from_collection_for_select(@elementi, :id_elemento, :id_elemento, @sponsor.id_luogo) %>
   </div>
 <!--
@@ -31,5 +31,8 @@
 
   <div class="actions">
     <%= f.submit "Applica", :class => "btn btn-success" %>
+  </div>
+  <div class="actions">
+    <%= f.submit "Applica a tutti", :name => "apply_all", :class => "btn btn-danger" %>
   </div>
 <% end %>
