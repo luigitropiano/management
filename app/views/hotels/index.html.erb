@@ -14,7 +14,7 @@
       <div class="img-rounded">
         <%= link_to image_tag(hotel.cover.url, size: "200x100"), hotel %>
         <%#= hotel.id_hotel %> 
-        <h4><%= truncate(hotel.details.find_by(lingua: 'it').nome, length: 24) %></h4>
+        <h4><%= truncate(hotel.details.find_by(lingua: 'it').nome, length: 20) %></h4>
       </div>
     </div>
   <% end %>
