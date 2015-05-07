@@ -96,8 +96,10 @@ class SottomenusController < ApplicationController
         Hotel.each do |h|
            @temp = h.menus.find_by(id_menu_principale: @menu.id_menu_principale)
            @current = @temp.sottomenus.find_by(id_luogo: @id_sottomenu)
-           shifta_on_destroy(@temp.sottomenus, @current.posizione_sottomenu)
-           @current.destroy
+           if @current != nil
+            shifta_on_destroy(@temp.sottomenus, @current.posizione_sottomenu)
+            @current.destroy
+           end
         end
     else 
         shifta_on_destroy(@menu.sottomenus, @sottomenu.posizione_sottomenu)
