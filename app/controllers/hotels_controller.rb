@@ -84,8 +84,8 @@ class HotelsController < ApplicationController
       if @hotel.update_attributes(hotel_params)
         @estensione_cover = File.extname(@hotel.cover_file_name)
         @hotel.link_cover = "img/" + @hotel.cover_fingerprint + @estensione_cover
-        @hotel.longitudine = @hotel.coordinates.to_a.first
-        @hotel.latitudine = @hotel.coordinates.to_a.last
+        #@hotel.longitudine = @hotel.coordinates.to_a.first
+        #@hotel.latitudine = @hotel.coordinates.to_a.last
         @hotel.save
         format.html { redirect_to @hotel, notice: 'Hotel was successfully updated.' }
         format.json { head :no_content }

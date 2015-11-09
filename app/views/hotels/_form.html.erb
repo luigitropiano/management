@@ -63,6 +63,17 @@
           <%= f.select :lingua_default_slide, options_from_collection_for_select(Language.all, :lingua, :nome, @hotel.lingua_default_slide), {}, :class => "btn btn-default dropdown-toggle" %>
         </div>
 
+        <%if @hotel.persisted? %>
+         <div class="field">
+           <%= f.label :latitudine %>
+           <%= f.text_field :latitudine, :class => "form-control" %>
+         </div>
+         <div class="field">
+           <%= f.label :longitudine %>
+           <%= f.text_field :longitudine, :class => "form-control" %>
+         </div>
+        <%end%>
+
         <hr>
 
         <div class="actions">
