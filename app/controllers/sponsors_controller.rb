@@ -26,6 +26,10 @@ class SponsorsController < ApplicationController
   # POST /sponsors
   # POST /sponsors.json
   def create
+    #Hotel.each.do |h|
+      #@sponsor =h.sponsors.build(sponsor_params)
+      #@sponsor.save
+    #end
     @sponsor = @hotel.sponsors.build(sponsor_params)
 
     respond_to do |format|

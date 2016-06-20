@@ -8,25 +8,26 @@
   </div>
 </div>
 
-
+<!--
 <h3>Laterale alto</h3>
 <div class="row text-center">
-    <% @sponsors.each do |sponsor| %>
-      <% if sponsor.dimensione == "m" && sponsor.posizione == 1%>
+    <%# @sponsors.each do |sponsor| %>
+      <%# if sponsor.dimensione == "m" && sponsor.posizione == 1%>
       <div class="col-6 col-sm-6 col-lg-3 hero-feature">
         <div class="thumbnail">
-          <h4><%= sponsor.id_luogo %></h4>
-          m<%= sponsor.posizione %>
+          <h4><#%= sponsor.id_luogo %></h4>
+          m<%#= sponsor.posizione %>
           <div class="caption">
-            <%= link_to 'Modifica', edit_hotel_sponsor_path(@hotel, sponsor), :class => 'btn btn-primary' %>
+            <%#= link_to 'Modifica', edit_hotel_sponsor_path(@hotel, sponsor), :class => 'btn btn-primary' %>
           </div>
         </div>
       </div>
-      <% end %> 
-    <% end %> 
+      <%# end %> 
+    <%# end %> 
 </div>
+-->
 
-<h3>Laterali centrali</h3>
+<h3>Laterali</h3>
 <div class="row text-center">
     <% @sponsors.each do |sponsor| %>
       <% if sponsor.dimensione == "b" %>
@@ -43,22 +44,24 @@
     <% end %> 
 </div>
 
+<!--
 <h3>Laterale basso</h3>
 <div class="row text-center">
-    <% @sponsors.each do |sponsor| %>
-      <% if sponsor.dimensione == "m" && sponsor.posizione == 2%>
+    <%# @sponsors.each do |sponsor| %>
+      <%# if sponsor.dimensione == "m" && sponsor.posizione == 2%>
       <div class="col-6 col-sm-6 col-lg-3 hero-feature">
         <div class="thumbnail">
-          <h4><%= sponsor.id_luogo %></h4>
-          m<%= sponsor.posizione %>
+          <h4><%#= sponsor.id_luogo %></h4>
+          m<%#= sponsor.posizione %>
           <div class="caption">
-            <%= link_to 'Modifica', edit_hotel_sponsor_path(@hotel, sponsor), :class => 'btn btn-primary' %>
+            <%#= link_to 'Modifica', edit_hotel_sponsor_path(@hotel, sponsor), :class => 'btn btn-primary' %>
           </div>
         </div>
       </div>
-      <% end %> 
-    <% end %> 
+      <%# end %> 
+    <%# end %> 
 </div>
+-->
 
 <h3>Bassi</h3>
 <div class="row text-center">

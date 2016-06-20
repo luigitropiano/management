@@ -38,10 +38,10 @@ class ElementsController < ApplicationController
       @element.link_sponsor_small = "img/" + @element.sponsor_small_fingerprint + @estensione_sponsor_small
     end
 
-    if @element.sponsor_medium_file_name != nil
-      @estensione_sponsor_medium= File.extname(@element.sponsor_medium_file_name)
-      @element.link_sponsor_medium= "img/" + @element.sponsor_medium_fingerprint + @estensione_sponsor_medium
-    end
+#   if @element.sponsor_medium_file_name != nil
+#     @estensione_sponsor_medium= File.extname(@element.sponsor_medium_file_name)
+#     @element.link_sponsor_medium= "img/" + @element.sponsor_medium_fingerprint + @estensione_sponsor_medium
+#   end
 
     if @element.sponsor_large_file_name != nil
       @estensione_sponsor_big= File.extname(@element.sponsor_large_file_name)

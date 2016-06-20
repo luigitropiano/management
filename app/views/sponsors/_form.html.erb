@@ -16,10 +16,11 @@
     <%= f.label "Scegli sponsor" %><br>
     <%= f.select :id_luogo, options_from_collection_for_select(@elementi, :id_elemento, :id_elemento, @sponsor.id_luogo) %>
   </div>
+
 <!--
   <div class="field">
     <%#= f.label :dimensione %><br>
-    <%#= f.select :dimensione, options_for_select([["Piccolo", "s"], ["Medio", "m"], ["Grande", "g"]]) %>
+    <%#= f.select :dimensione, options_for_select([["Piccolo", "s"], ["Medio", "m"], ["Grande", "b"]]) %>
   </div>
   <div class="field">
     <%#= f.label :posizione %><br>

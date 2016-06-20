@@ -23,4 +23,5 @@
 </p>
 
 <%= link_to 'Edit', edit_hotel_sponsor_path(@hotel, @sponsor) %> |
-<%= link_to 'Back', hotel_sponsors_path(@hotel) %>
+<%= link_to 'Back', hotel_sponsors_path(@hotel) %> |
+<%= link_to 'Delete', [@hotel, @sponsor], method: :delete, data: {confirm: 'Are you sure?' } %>
