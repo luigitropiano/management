@@ -58,7 +58,8 @@ class ElementsController < ApplicationController
       @element.link_mappa_qr= "img/" + @element.map_qr_fingerprint + @estensione_map_qr
     end
 
-    @element.id_elemento = element_params[:id_elemento].gsub(/\s/,'_').downcase
+    #@element.id_elemento = element_params[:id_elemento].gsub(/\s/,'_').downcase
+    @element.id_elemento = element_params[:id_elemento].parameterize
     @element.details.new(lingua: 'it', nome: element_params[:id_elemento])
 
     respond_to do |format|
