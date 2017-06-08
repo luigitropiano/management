@@ -59,7 +59,7 @@ class ElementsController < ApplicationController
     end
 
     #@element.id_elemento = element_params[:id_elemento].gsub(/\s/,'_').downcase
-    @element.id_elemento = element_params[:id_elemento].parameterize
+    @element.id_elemento = element_params[:id_elemento].parameterize(sep = '_')
     @element.details.new(lingua: 'it', nome: element_params[:id_elemento])
 
     respond_to do |format|
