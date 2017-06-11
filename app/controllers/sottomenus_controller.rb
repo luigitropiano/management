@@ -29,17 +29,18 @@ class SottomenusController < ApplicationController
     respond_to do |format|
       if params[:apply_all] != nil
         Hotel.each do |h|
-          @temp = h.menus.find_by(id_menu_principale: @menu.id_menu_principale)
-          @current = @temp.sottomenus.build(sottomenu_params) 
-          @current.posizione_sottomenu = shifta_last(@temp.sottomenus, sottomenu_params[:posizione_sottomenu])
-          @current.save
-          if @current.save    #uso if come try in android
-          else
-            format.html { render :new }
-            format.json { render json: @current.errors, status: :unprocessable_entity }
+          @menu_h = h.menus.find_by(id_menu_principale: @menu.id_menu_principale)
+          if @menu_h != nil
+              @sottomenu_h = @menu_h.sottomenus.build(sottomenu_params) 
+              @sottomenu_h.posizione_sottomenu = shifta_last(@menu_h.sottomenus, sottomenu_params[:posizione_sottomenu])
+              if @sottomenu_h.save    #uso if come try in android
+              else
+                  format.html { render :new }
+                  format.json { render json: @current.errors, status: :unprocessable_entity }
+              end
           end
       end
-      else #se ho premuto create invece di applica a tutti
+      else      #se ho premuto create invece di applica a tutti
         shifta_on_create(@menu.sottomenus, sottomenu_params[:posizione_sottomenu])
         @sottomenu = @menu.sottomenus.build(sottomenu_params)
         if @sottomenu.save
@@ -61,26 +62,21 @@ class SottomenusController < ApplicationController
     respond_to do |format|
       if params[:apply_all] != nil
         Hotel.each do |h|
-          @temp = h.menus.find_by(id_menu_principale: @menu.id_menu_principale)
-          @current = @temp.sottomenus.find_by(id_luogo: @sottomenu.id_luogo)
-          if @current != nil
-            @position=shifta_on_update(@temp.sottomenus, @current.posizione_sottomenu, sottomenu_params[:posizione_sottomenu])
-            @current.posizione_sottomenu = @position
-            @current.update_attributes
-          #if @sottomenu1.update_attributes(sottomenu_params)#uso if come try in android
-          #else
-          #  format.html { render :new }
-          #  format.json { render json: @sottomenu1.errors, status: :unprocessable_entity }
-          #end
+          @menu_h = h.menus.find_by(id_menu_principale: @menu.id_menu_principale)
+          if @menu_h != nil
+            @sottomenu_h = @menu_h.sottomenus.find_by(id_luogo: @sottomenu.id_luogo)
+            if @sottomenu_h != nil
+                swap_position(@h_menu.sottomenus, @sottomenu_h.posizione_sottomenu, sottomenu_params[:posizione_sottomenu])
+            end
           end
         end
       else
-        shifta_on_update(@menu.sottomenus, @sottomenu.posizione_sottomenu, sottomenu_params[:posizione_sottomenu])
-        if @sottomenu.update_attributes(sottomenu_params)
-        else
+        swap_position(@menu.sottomenus, @sottomenu.posizione_sottomenu, sottomenu_params[:posizione_sottomenu])
+      end
+      if @sottomenu.update_attributes(sottomenu_params)      #uso if come try in android
+      else
           format.html { render :new }
-          format.json { render json: @sottomenu.errors, status: :unprocessable_entity }
-        end
+          format.json { render json: @current_p.errors, status: :unprocessable_entity }
       end
       format.html { redirect_to hotel_menu_sottomenus_url(@hotel, @menu) }
       format.json { head :no_content }
@@ -124,30 +120,10 @@ class SottomenusController < ApplicationController
       end
   end
 
-  def shifta_on_update(classe, old_position, new_position) 
-    @old_position = old_position
-    @new_position = new_position.to_i
-    if @new_position < @old_position
-      shifta_on_create(classe, @new_position)  # sposta avanti tutto a partire da new_position
-      shifta_on_destroy(classe, @old_position)  # risposta indietro tutto a partire da old_position
-    elsif @new_position > @old_position
-      while @old_position < @new_position and classe.find_by(posizione_sottomenu: @old_position + 1) != nil
-        @conflict = classe.find_by(posizione_sottomenu: @old_position + 1)
-        @conflict.posizione_sottomenu = @old_position
-        @conflict.save
-        @old_position += 1
-      end
-      if classe.find_by(posizione_sottomenu: @new_position) == nil
-        return shifta_last(classe, @new_position)
-      end
-    end
-    return @new_position
-  end
-  
   def shifta_last(classe, position)
     @prev = position.to_i - 1
     @conflict = classe.find_by(posizione_sottomenu: @prev)          # controlla posizione precedente
-    if @conflict == nil and @prev > 0                       # se è nil e maggiore di 0 => recursion
+    if @conflict == nil and @prev > 0                               # se è nil e maggiore di 0 => recursion
       shifta_last(classe, @prev)
     else                                                            # quando non è più nil o è 0 shifta_on_create per sicurezza (nel caso esce subito) 
       shifta_on_create(classe, position.to_i)                       # e ritorna la posizione in cui salvare
@@ -166,6 +142,46 @@ class SottomenusController < ApplicationController
       end
   end
 
+  def swap_position(classe, old_position, new_position)
+      @current, @next, @prev = old_position, old_position + 1, old_position - 1
+      if classe.find_by(posizione_sottomenu: new_position) == nil
+          @position = shifta_last(classe, new_position)
+          classe.find_by(posizione_sottomenu: @current).posizione_sottomenu = @position 
+          shifta_on_destroy(classe, old_position)
+      elsif new_position > old_position
+          while @current != new_position and classe.find_by(posizione_sottomenu: @next) != nil
+              @current_p = classe.find_by(posizione_sottomenu: @current)
+              @next_p = classe.find_by(posizione_sottomenu: @next)
+              @current_p.posizione_sottomenu, @next_p.posizione_sottomenu = @next_p.posizione_sottomenu, @current_p.posizione_sottomenu
+              @current += 1
+              @next = @current + 1
+              if @next_p.update_attributes(sottomenu_params)      #uso if come try in android
+              else
+                format.html { render :new }
+                format.json { render json: @current_p.errors, status: :unprocessable_entity }
+              end
+          end
+      elsif new_position < old_position
+          while @current != new_position and classe.find_by(posizione_sottomenu: @prev) != nil
+              @current_p = classe.find_by(posizione_sottomenu: @current)
+              @prev_p = classe.find_by(posizione_sottomenu: @prev)
+              @current_p.posizione_sottomenu, @prev_p.posizione_sottomenu = @prev_p.posizione_sottomenu, @current_p.posizione_sottomenu
+              @current -= 1
+              @prev = @current - 1
+              if @prev_p.update_attributes(sottomenu_params)      #uso if come try in android
+              else
+                format.html { render :new }
+                format.json { render json: @current_p.errors, status: :unprocessable_entity }
+              end
+          end
+      end
+#      if @curent_p.update_attributes(sottomenu_params)      #uso if come try in android
+#      else
+#          format.html { render :new }
+#          format.json { render json: @current_p.errors, status: :unprocessable_entity }
+#      end
+  end
+
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_sottomenu
@@ -182,3 +198,4 @@ class SottomenusController < ApplicationController
         @menu = @hotel.menus.find(params[:menu_id])
     end
 end
+
