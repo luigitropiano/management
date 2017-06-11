@@ -155,7 +155,7 @@ class SottomenusController < ApplicationController
               @current_p.posizione_sottomenu, @next_p.posizione_sottomenu = @next_p.posizione_sottomenu, @current_p.posizione_sottomenu
               @current += 1
               @next = @current + 1
-              if @next_p.update_attributes(sottomenu_params)      #uso if come try in android
+              if @next_p.save      #uso if come try in android
               else
                 format.html { render :new }
                 format.json { render json: @current_p.errors, status: :unprocessable_entity }
@@ -168,7 +168,7 @@ class SottomenusController < ApplicationController
               @current_p.posizione_sottomenu, @prev_p.posizione_sottomenu = @prev_p.posizione_sottomenu, @current_p.posizione_sottomenu
               @current -= 1
               @prev = @current - 1
-              if @prev_p.update_attributes(sottomenu_params)      #uso if come try in android
+              if @prev_p.save      #uso if come try in android
               else
                 format.html { render :new }
                 format.json { render json: @current_p.errors, status: :unprocessable_entity }
