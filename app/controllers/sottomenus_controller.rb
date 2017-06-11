@@ -66,12 +66,12 @@ class SottomenusController < ApplicationController
           if @menu_h != nil
             @sottomenu_h = @menu_h.sottomenus.find_by(id_luogo: @sottomenu.id_luogo)
             if @sottomenu_h != nil
-                swap_position(@h_menu.sottomenus, @sottomenu_h.posizione_sottomenu, sottomenu_params[:posizione_sottomenu])
+                swap_position(@h_menu.sottomenus, @sottomenu_h.posizione_sottomenu, sottomenu_params[:posizione_sottomenu].to_i)
             end
           end
         end
       else
-        swap_position(@menu.sottomenus, @sottomenu.posizione_sottomenu, sottomenu_params[:posizione_sottomenu])
+          swap_position(@menu.sottomenus, @sottomenu.posizione_sottomenu, sottomenu_params[:posizione_sottomenu].to_i)
       end
       if @sottomenu.update_attributes(sottomenu_params)      #uso if come try in android
       else
