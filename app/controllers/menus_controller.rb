@@ -7,6 +7,13 @@ class MenusController < ApplicationController
   # GET /menus.json
   def index
     @menus = @hotel.menus
+    Hotel.each do |z|
+    @tmpfix = z.menus.where(tipo: nil)
+    @tmpfix.each do |t|
+        t.tipo = "menu_principale"
+        t.save
+    end
+    end
   end
 
   # GET /menus/1
