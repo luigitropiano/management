@@ -2,7 +2,7 @@
     <div class="col-md-12 hero-feature">
         <h2 
          class="sub-header">Menu
-         <%= link_to "Nuovo menu", new_hotel_menu_path(@hotel), :class => "btn btn-success pull-right" %>
+         <%#= link_to "Nuovo menu", new_hotel_menu_path(@hotel), :class => "btn btn-success pull-right" %>
          <%= link_to "Torna all'hotel", hotel_path(@hotel), :class => "btn btn-default pull-right" %>
         </h2>
     </div>
@@ -10,8 +10,9 @@
 
 
 
-<h3>Menu principale</h3>
-<%= link_to "Nuovo menu", new_hotel_menu_path(@hotel, :tipo => "menu_principale"), :class => "btn btn-success pull-right" %>
+<h3>Menu principale
+    <%= link_to "Nuovo menu", new_hotel_menu_path(@hotel, :tipo => "menu_principale"), :class => "btn btn-success pull-right" %>
+</h3>
 <div class="row text-center">
     <% @menus.each do |menu| %>
         <% if menu.tipo == "menu_principale" %>
@@ -43,8 +44,9 @@
     <% end %>
 </div>
 
-<h3>Luoghi di interesse</h3>
-<%= link_to "Nuovo menu", new_hotel_menu_path(@hotel, :tipo => "luogo_interesse"), :class => "btn btn-success pull-right" %>
+<h3>Luoghi di interesse
+    <%= link_to "Nuovo menu", new_hotel_menu_path(@hotel, :tipo => "luogo_interesse"), :class => "btn btn-success pull-right" %>
+</h3>
 <div class="row text-center">
     <% @menus.each do |menu| %>
         <% if menu.tipo == "luogo_interesse" %>
@@ -76,8 +78,9 @@
     <% end %>
 </div>
 
-<h3>Trasporti</h3>
-<%= link_to "Nuovo menu", new_hotel_menu_path(@hotel, :tipo => "trasporto"), :class => "btn btn-success pull-right" %>
+<h3>Trasporti
+    <%= link_to "Nuovo menu", new_hotel_menu_path(@hotel, :tipo => "trasporto"), :class => "btn btn-success pull-right" %>
+</h3>
 <div class="row text-center">
     <% @menus.each do |menu| %>
         <% if menu.tipo == "trasporto" %>
