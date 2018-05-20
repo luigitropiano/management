@@ -17,6 +17,7 @@ class MenusController < ApplicationController
   # GET /menus/new
   def new
     @menu = @hotel.menus.build
+    $tipo = params[:tipo]
   end
 
   # GET /menus/1/edit
@@ -31,6 +32,7 @@ class MenusController < ApplicationController
         Hotel.each do |h|
           @current = h.menus.build(menu_params)
           @current.posizione_menu_principale = shifta_last(h.menus, menu_params[:posizione_menu_principale])
+          @current.tipo = $tipo
           @current.save
           if @current.save #uso if come fosse try in android
           else
@@ -41,6 +43,7 @@ class MenusController < ApplicationController
       else #se ho premuto create invece di applica a tutti
         shifta_on_create(@hotel.menus, menu_params[:posizione_menu_principale])
         @menu = @hotel.menus.build(menu_params)
+        @menu.tipo = $tipo
         if @menu.save
         else
             format.html { render :new }
@@ -62,7 +65,7 @@ class MenusController < ApplicationController
         Hotel.each do |h|
           @current = h.menus.find_by(id_menu_principale: @menu.id_menu_principale)
           if @current != nil
-            @position=shifta_on_update(h.menus, @current.posizione_menu_principale, menu_params[:posizione_menu_principale])
+              @position=shifta_on_update(h.menus, @current.posizione_menu_principale, menu_params[:posizione_menu_principale], @current.tipo)
             @current.posizione_menu_principale = @position
             @current.update_attributes
           #if @current.update_attributes(menu_params)
@@ -75,7 +78,7 @@ class MenusController < ApplicationController
         format.html { redirect_to hotel_menus_url(@hotel) }
         format.json { head :no_content }
       else 
-        shifta_on_update(@hotel.menus, @menu.posizione_menu_principale, menu_params[:posizione_menu_principale])
+          shifta_on_update(@hotel.menus, @menu.posizione_menu_principale, menu_params[:posizione_menu_principale], @current.tipo)
         if @menu.update_attributes(menu_params)
         else
             format.html { render :edit }
@@ -96,11 +99,11 @@ class MenusController < ApplicationController
         @id_menu = @menu.id_menu_principale
         Hotel.each do |h|
           @current = h.menus.find_by(id_menu_principale: @id_menu)
-          shifta_on_destroy(h.menus, @current.posizione_menu_principale)
+          shifta_on_destroy(h.menus, @current.posizione_menu_principale, @current.tipo)
           @current.destroy
         end
     else 
-        shifta_on_destroy(@hotel.menus, @menu.posizione_menu_principale)
+        shifta_on_destroy(@hotel.menus, @menu.posizione_menu_principale, @current.tipo)
         @menu.destroy
     end
     respond_to do |format|
@@ -110,57 +113,57 @@ class MenusController < ApplicationController
     `mongoexport --jsonArray --db navigatoria --collection hotels --out public/database/hotel.json`
   end
 
-  def shifta_on_create(classe, position) 
+  def shifta_on_create(classe, position, tipo) 
     @position=position.to_i
-    @conflict = classe.find_by(posizione_menu_principale: @position)            # controlla la posizione
+    @conflict = classe.find_by(tipo: tipo, posizione_menu_principale: @position)            # controlla la posizione
       if @conflict != nil                                                       # se non e' nil => recursion (controlla quella successiva) 
         @position += 1                                                          # e poi salva lì
-        shifta_on_create(classe, @position)
-        @conflict = classe.find_by(posizione_menu_principale: position.to_i)    # nota: questo position.to_i e' diverso da @position!
+        shifta_on_create(classe, @position, tipo)
+        @conflict = classe.find_by(tipo: tipo, posizione_menu_principale: position.to_i)    # nota: questo position.to_i e' diverso da @position!
         @conflict.posizione_menu_principale += 1
         @conflict.save
       end
   end
 
-  def shifta_on_update(classe, old_position, new_position) 
+  def shifta_on_update(classe, old_position, new_position, tipo) 
     @old_position = old_position
     @new_position = new_position.to_i
     if @new_position < @old_position
-      shifta_on_create(classe, @new_position)  # sposta avanti tutto a partire da new_position
-      shifta_on_destroy(classe, @old_position)  # risposta indietro tutto a partire da old_position
+      shifta_on_create(classe, @new_position, tipo)  # sposta avanti tutto a partire da new_position
+      shifta_on_destroy(classe, @old_position, tipo)  # risposta indietro tutto a partire da old_position
     elsif @new_position > @old_position
-      while @old_position < @new_position and classe.find_by(posizione_menu_principale: @old_position + 1) != nil
-        @conflict = classe.find_by(posizione_menu_principale: @old_position + 1)
+      while @old_position < @new_position and classe.find_by(tipo: tipo, posizione_menu_principale: @old_position + 1) != nil
+        @conflict = classe.find_by(tipo: tipo, posizione_menu_principale: @old_position + 1)
         @conflict.posizione_menu_principale = @old_position
         @conflict.save
         @old_position += 1
       end
-      if classe.find_by(posizione_menu_principale: @new_position) == nil
-        return shifta_last(classe, @new_position)
+      if classe.find_by(tipo: tipo, posizione_menu_principale: @new_position) == nil
+        return shifta_last(classe, @new_position, tipo)
       end
     end
     return @new_position
   end
 
-  def shifta_last(classe, position)
+  def shifta_last(classe, position, tipo)
     @prev = position.to_i - 1
-    @conflict = classe.find_by(posizione_menu_principale: @prev)    # controlla posizione precedente
+    @conflict = classe.find_by(tipo: tipo, posizione_menu_principale: @prev)    # controlla posizione precedente
     if @conflict == nil and @prev > 0                       # se e' nil e maggiore di 0 => recursion
-      shifta_last(classe, @prev)
+      shifta_last(classe, @prev, tipo)
     else                                                            # quando non e' più nil o e' 0 shifta_on_create per sicurezza (nel caso esce subito) 
-      shifta_on_create(classe, position.to_i)                       # e ritorna la posizione in cui salvare
+      shifta_on_create(classe, position.to_i, tipo)                       # e ritorna la posizione in cui salvare
       return position.to_i
     end
   end
 
-  def shifta_on_destroy(classe, position) 
+  def shifta_on_destroy(classe, position, tipo) 
     @next=position + 1
-    @conflict = classe.find_by(posizione_menu_principale: @next)
+    @conflict = classe.find_by(tipo: tipo, posizione_menu_principale: @next)
       if @conflict != nil
         @position = position
         @conflict.posizione_menu_principale = @position
         @conflict.save
-        shifta_on_destroy(classe, @next)
+        shifta_on_destroy(classe, @next, tipo)
       end
   end
 
@@ -172,7 +175,7 @@ class MenusController < ApplicationController
 
     # Never trust parameters from the scary internet, only allow the white list through.
     def menu_params
-      params.require(:menu).permit(:id_menu_principale, :posizione_menu_principale)
+      params.require(:menu).permit(:id_menu_principale, :posizione_menu_principale, :tipo)
     end 
 
     def load_hotel
