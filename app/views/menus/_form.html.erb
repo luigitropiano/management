@@ -22,7 +22,7 @@
 
     <% end %>
 
-    <% @count = @hotel.menus.count%>
+    <% @count = @hotel.menus.where(tipo: params[:tipo]).count%>
     <div class="field">
         <%= f.label :posizione_menu_principale %><br>
         <% if @menu.posizione_menu_principale == nil %>
