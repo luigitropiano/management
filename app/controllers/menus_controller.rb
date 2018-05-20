@@ -41,7 +41,7 @@ class MenusController < ApplicationController
           end
         end
       else #se ho premuto create invece di applica a tutti
-        shifta_on_create(@hotel.menus, menu_params[:posizione_menu_principale])
+        shifta_on_create(@hotel.menus, menu_params[:posizione_menu_principale], $tipo)
         @menu = @hotel.menus.build(menu_params)
         @menu.tipo = $tipo
         if @menu.save
