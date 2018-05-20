@@ -12,7 +12,7 @@
   <% end %>
 
 
-  <% @elementi=Element.all(tipo: "luogo") + Element.all(tipo: "monumento")%>
+  <% @elementi=Element.all(tipo: params[:tipo]) %>
 
   <% unless @sottomenu.persisted? %>
   <div class="field">
