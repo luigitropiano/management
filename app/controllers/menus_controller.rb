@@ -38,7 +38,7 @@ class MenusController < ApplicationController
       if params[:apply_all] != nil 
         Hotel.each do |h|
           @current = h.menus.build(menu_params)
-          @current.posizione_menu_principale = shifta_last(h.menus, menu_params[:posizione_menu_principale])
+          @current.posizione_menu_principale = shifta_last(h.menus, menu_params[:posizione_menu_principale], $tipo)
           @current.tipo = $tipo
           @current.save
           if @current.save #uso if come fosse try in android
