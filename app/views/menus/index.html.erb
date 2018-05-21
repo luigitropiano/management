@@ -1,5 +1,5 @@
 <div class="row">
-    <div class="col-md-12 hero-feature">
+    <div class="col-md-12">
         <h2 
          class="sub-header">Menu
          <%#= link_to "Nuovo menu", new_hotel_menu_path(@hotel), :class => "btn btn-success pull-right" %>
@@ -8,11 +8,11 @@
     </div>
 </div>
 
-
-
 <h3>Menu principale
-    <%= link_to "Nuovo menu", new_hotel_menu_path(@hotel, :tipo => "menu_principale"), :class => "btn btn-success pull-right" %>
+    <% @tipo = "menu_principale" %>
+    <%= link_to "Nuovo menu", new_hotel_menu_path(@hotel, :tipo => @tipo), :class => "btn btn-success pull-right" %>
 </h3>
+<br>
 <div class="row text-center">
     <% @menus.each do |menu| %>
         <% if menu.tipo == "menu_principale" %>
@@ -23,18 +23,18 @@
                     <h4><%= menu.posizione_menu_principale %></h4>
                     <div class="caption">
                         <p>
-                        <a <%= link_to 'Sposta', edit_hotel_menu_path(@hotel, menu), :class => "btn btn-default" %> </a>
+                        <a <%= link_to 'Sposta', edit_hotel_menu_path(@hotel, menu, :tipo => @tipo), :class => "btn btn-default" %> </a>
                         <a <%#= link_to 'Show', hotel_menu_path(@hotel, menu), :class=> "btn btn-default" %> </a>
                         <br>
                         <br>
-                        <a <%= link_to 'Modifica', hotel_menu_sottomenus_path(@hotel, menu), :class => "btn btn-primary" %> </a>
+                        <a <%= link_to 'Modifica', hotel_menu_sottomenus_path(@hotel, menu, :tipo => @tipo), :class => "btn btn-primary" %> </a>
                         <br>
                         <br>
                         <% #if menu.id_menu_principale!= "comune_milano" %> 
-                        <a <%= link_to 'Elimina', [@hotel, menu], method: :delete, data: { confirm: 'Are you sure?' }, :class=> "btn btn-warning" %> </a>
+                        <a <%= link_to 'Elimina', [@hotel, menu, :tipo => @tipo], method: :delete, data: { confirm: 'Are you sure?' }, :class=> "btn btn-warning" %> </a>
                         <br>
                         <br>
-                        <a <%= link_to 'Elimina in tutti gli hotel', [@hotel, menu, :applica => "apply_all"], method: :delete, data: { confirm: 'Are you sure?' }, :class=> "btn btn-danger" %> </a>
+                        <a <%= link_to 'Elimina in tutti gli hotel', [@hotel, menu, :applica => "apply_all", :tipo => @tipo], method: :delete, data: { confirm: 'Are you sure?' }, :class=> "btn btn-danger" %> </a>
                         <%# end %>
                         </p>
                     </div>
@@ -45,8 +45,10 @@
 </div>
 
 <h3>Luoghi di interesse
-    <%= link_to "Nuovo menu", new_hotel_menu_path(@hotel, :tipo => "luogo_interesse"), :class => "btn btn-success pull-right" %>
+    <% @tipo = "luogo_interesse" %>
+    <%= link_to "Nuovo menu", new_hotel_menu_path(@hotel, :tipo => @tipo), :class => "btn btn-success pull-right" %>
 </h3>
+<br>
 <div class="row text-center">
     <% @menus.each do |menu| %>
         <% if menu.tipo == "luogo_interesse" %>
@@ -57,18 +59,18 @@
                     <h4><%= menu.posizione_menu_principale %></h4>
                     <div class="caption">
                         <p>
-                        <a <%= link_to 'Sposta', edit_hotel_menu_path(@hotel, menu), :class => "btn btn-default" %> </a>
+                        <a <%= link_to 'Sposta', edit_hotel_menu_path(@hotel, menu, :tipo => @tipo), :class => "btn btn-default" %> </a>
                         <a <%#= link_to 'Show', hotel_menu_path(@hotel, menu), :class=> "btn btn-default" %> </a>
                         <br>
                         <br>
-                        <a <%= link_to 'Modifica', hotel_menu_sottomenus_path(@hotel, menu), :class => "btn btn-primary" %> </a>
+                        <a <%= link_to 'Modifica', hotel_menu_sottomenus_path(@hotel, menu, :tipo => @tipo), :class => "btn btn-primary" %> </a>
                         <br>
                         <br>
                         <% #if menu.id_menu_principale!= "comune_milano" %> 
-                        <a <%= link_to 'Elimina', [@hotel, menu], method: :delete, data: { confirm: 'Are you sure?' }, :class=> "btn btn-warning" %> </a>
+                        <a <%= link_to 'Elimina', [@hotel, menu, :tipo => @tipo], method: :delete, data: { confirm: 'Are you sure?' }, :class=> "btn btn-warning" %> </a>
                         <br>
                         <br>
-                        <a <%= link_to 'Elimina in tutti gli hotel', [@hotel, menu, :applica => "apply_all"], method: :delete, data: { confirm: 'Are you sure?' }, :class=> "btn btn-danger" %> </a>
+                        <a <%= link_to 'Elimina in tutti gli hotel', [@hotel, menu, :applica => "apply_all", :tipo => @tipo], method: :delete, data: { confirm: 'Are you sure?' }, :class=> "btn btn-danger" %> </a>
                         <%# end %>
                         </p>
                     </div>
@@ -79,8 +81,10 @@
 </div>
 
 <h3>Trasporti
-    <%= link_to "Nuovo menu", new_hotel_menu_path(@hotel, :tipo => "trasporto"), :class => "btn btn-success pull-right" %>
+    <% @tipo = "trasporto" %>
+    <%= link_to "Nuovo menu", new_hotel_menu_path(@hotel, :tipo => @tipo), :class => "btn btn-success pull-right" %>
 </h3>
+<br>
 <div class="row text-center">
     <% @menus.each do |menu| %>
         <% if menu.tipo == "trasporto" %>
@@ -91,18 +95,18 @@
                     <h4><%= menu.posizione_menu_principale %></h4>
                     <div class="caption">
                         <p>
-                        <a <%= link_to 'Sposta', edit_hotel_menu_path(@hotel, menu), :class => "btn btn-default" %> </a>
+                        <a <%= link_to 'Sposta', edit_hotel_menu_path(@hotel, menu, :tipo => @tipo), :class => "btn btn-default" %> </a>
                         <a <%#= link_to 'Show', hotel_menu_path(@hotel, menu), :class=> "btn btn-default" %> </a>
                         <br>
                         <br>
-                        <a <%= link_to 'Modifica', hotel_menu_sottomenus_path(@hotel, menu), :class => "btn btn-primary" %> </a>
+                        <a <%= link_to 'Modifica', hotel_menu_sottomenus_path(@hotel, menu, :tipo => @tipo), :class => "btn btn-primary" %> </a>
                         <br>
                         <br>
                         <% #if menu.id_menu_principale!= "comune_milano" %> 
-                        <a <%= link_to 'Elimina', [@hotel, menu], method: :delete, data: { confirm: 'Are you sure?' }, :class=> "btn btn-warning" %> </a>
+                        <a <%= link_to 'Elimina', [@hotel, menu, :tipo => @tipo], method: :delete, data: { confirm: 'Are you sure?' }, :class=> "btn btn-warning" %> </a>
                         <br>
                         <br>
-                        <a <%= link_to 'Elimina in tutti gli hotel', [@hotel, menu, :applica => "apply_all"], method: :delete, data: { confirm: 'Are you sure?' }, :class=> "btn btn-danger" %> </a>
+                        <a <%= link_to 'Elimina in tutti gli hotel', [@hotel, menu, :applica => "apply_all", :tipo => @tipo], method: :delete, data: { confirm: 'Are you sure?' }, :class=> "btn btn-danger" %> </a>
                         <%# end %>
                         </p>
                     </div>
