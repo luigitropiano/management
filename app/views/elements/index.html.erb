@@ -8,10 +8,10 @@
 </div>
 
 
-<h3>Luoghi</h3>
+<h3>Menu principale</h3>
 <div class="row text-center">
     <% @elements.each do |element| %>
-        <% if element.tipo == "luogo" %>
+        <% if element.tipo == "menu_principale" %>
             <div class="col-md-3 col-sm-6 hero-feature">
                 <div class="img-rounded">
                     <% if element.cover? %>
@@ -32,10 +32,10 @@
     <% end %>
 </div>
 
-<h3>Monumenti</h3>
+<h3>Luoghi di interesse</h3>
 <div class="row text-center">
     <% @elements.each do |element| %>
-        <% if element.tipo == "monumento" %>
+        <% if element.tipo == "luogo_interesse" %>
             <div class="col-md-3 col-sm-6 hero-feature">
                 <div class="img-rounded">
                     <% if element.cover? %>

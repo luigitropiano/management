@@ -21,10 +21,9 @@
             </div>
             <div class="field">
               <%= f.label :tipo %><br>
-              <%= f.select :tipo, options_for_select([["Luogo", "luogo"], ["Monumento", "monumento"], ["Trasporto", "trasporto"]]), {}, :class => "btn btn-default dropdown-toggle" %>
+              <%= f.select :tipo, options_for_select([["Menu principale", "menu_principale"], ["Luogo di interesse", "luogo_interesse"], ["Trasporto", "trasporto"]]), {}, :class => "btn btn-default dropdown-toggle" %>
             </div>
            <%end%>
-           <%if @element.tipo != 'trasporto' %>
             <div class="field">
               <%= f.label :cover %><br>
               <%= f.file_field :cover %>
@@ -44,7 +43,6 @@
               <%= f.label "Sponsor laterale" %><br>
               <%= f.file_field :sponsor_large %>
             </div>
-          <%end%>
           
             <div class="field">
               <%= f.label :web_qr%><br>
