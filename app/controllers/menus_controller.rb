@@ -118,8 +118,10 @@ class MenusController < ApplicationController
             @id_menu = @menu.id_menu_principale
             Hotel.each do |h|
                 @current = h.menus.find_by(id_menu_principale: @id_menu)
-                shifta_on_destroy(h.menus, @current.posizione_menu_principale, @current.tipo)
-                @current.destroy
+                if @current != nil
+                    shifta_on_destroy(h.menus, @current.posizione_menu_principale, @current.tipo)
+                    @current.destroy
+                end
             end
         else 
             shifta_on_destroy(@hotel.menus, @menu.posizione_menu_principale, @menu.tipo)
