@@ -24,6 +24,8 @@ class MenusController < ApplicationController
                 e.save
             end
         end
+        `mongoexport --jsonArray --db navigatoria --collection hotels --out public/database/hotel.json`
+        `mongoexport --jsonArray --db navigatoria --collection elements --out public/database/elements.json`
     end
 
     # GET /menus/1
