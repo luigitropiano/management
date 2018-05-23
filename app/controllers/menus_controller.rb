@@ -25,7 +25,7 @@ class MenusController < ApplicationController
             end
         end
         `mongoexport --jsonArray --db navigatoria --collection hotels --out public/database/hotel.json`
-        `mongoexport --jsonArray --db navigatoria --collection elements --out public/database/elements.json`
+        `mongoexport --jsonArray --db navigatoria --collection elements --out public/database/elementi.json`
     end
 
     # GET /menus/1
@@ -122,7 +122,7 @@ class MenusController < ApplicationController
                 @current.destroy
             end
         else 
-            shifta_on_destroy(@hotel.menus, @menu.posizione_menu_principale, @current.tipo)
+            shifta_on_destroy(@hotel.menus, @menu.posizione_menu_principale, @menu.tipo)
             @menu.destroy
         end
         respond_to do |format|
