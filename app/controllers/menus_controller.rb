@@ -49,14 +49,16 @@ class MenusController < ApplicationController
         respond_to do |format|
             if params[:apply_all] != nil 
                 Hotel.each do |h|
-                    @current = h.menus.build(menu_params)
-                    @current.posizione_menu_principale = shifta_last(h.menus, menu_params[:posizione_menu_principale], $tipo)
-                    @current.tipo = $tipo
-                    @current.save
-                    if @current.save #uso if come fosse try in android
-                    else
-                        format.html { render :new }
-                        format.json { render json: @current.errors, status: :unprocessable_entity }
+                    if h.menus.find_by(id_menu_principale: menu_params[:id_menu_principale]) == nil     # se il menu che si vuole creare non esiste già nell'hotel
+                        @current = h.menus.build(menu_params)
+                        @current.posizione_menu_principale = shifta_last(h.menus, menu_params[:posizione_menu_principale], $tipo)
+                        @current.tipo = $tipo
+                        @current.save
+                        if @current.save #uso if come fosse try in android
+                        else
+                            format.html { render :new }
+                            format.json { render json: @current.errors, status: :unprocessable_entity }
+                        end
                     end
                 end
             else #se ho premuto create invece di applica a tutti
