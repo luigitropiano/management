@@ -7,25 +7,6 @@ class MenusController < ApplicationController
     # GET /menus.json
     def index
         @menus = @hotel.menus
-        Hotel.each do |z|
-            @tmpfix = z.menus.where(tipo: nil)
-            @tmpfix.each do |t|
-                t.tipo = "menu_principale"
-                t.save
-            end
-        end
-        Element.each do |e|
-            if e.tipo == 'luogo'
-                e.tipo = 'menu_principale'
-                e.save
-            end
-            if e.tipo == 'monumento'
-                e.tipo = 'luogo_interesse'
-                e.save
-            end
-        end
-        `mongoexport --jsonArray --db navigatoria --collection hotels --out public/database/hotel.json`
-        `mongoexport --jsonArray --db navigatoria --collection elements --out public/database/elementi.json`
     end
 
     # GET /menus/1
