@@ -4,7 +4,9 @@
        class="sub-header">
         <% @butt = Button.find_by(id_bottone: @menu.id_menu_principale) %>
         <%= @butt.details.find_by(lingua: 'it').nome %>
-        <%= link_to "Aggiungi nuovo", new_hotel_menu_sottomenu_path(@hotel, @menu), :class => "btn btn-success pull-right" %>
+        <%= link_to "Aggiungi trasporto", new_hotel_menu_sottomenu_path(@hotel, @menu, :tipo => "trasporto"), :class => "btn btn-success pull-right" %>
+        <%= link_to "Aggiungi luogo", new_hotel_menu_sottomenu_path(@hotel, @menu, :tipo => "luogo_interesse"), :class => "btn btn-success pull-right" %>
+        <%= link_to "Aggiungi sponsor", new_hotel_menu_sottomenu_path(@hotel, @menu, :tipo => "menu_principale"), :class => "btn btn-success pull-right" %>
         <%= link_to "Torna ai menu", hotel_menus_path(@hotel), :class => "btn btn-default pull-right" %>
     </h2>
   </div>

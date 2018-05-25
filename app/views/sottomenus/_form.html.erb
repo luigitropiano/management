@@ -12,7 +12,7 @@
   <% end %>
 
 
-  <% @elementi=Element.all(tipo: "luogo") + Element.all(tipo: "monumento")%>
+  <% @elementi=Element.all(tipo: params[:tipo]) %>
 
   <% unless @sottomenu.persisted? %>
   <div class="field">
@@ -42,6 +42,6 @@
     <%= f.submit "Applica", :class => "btn btn-success"%>
   </div>
   <div class="actions">
-    <%= f.submit "Applica posizione a tutti", :name => "apply_all", :class => "btn btn-danger" %>
+    <%= f.submit "Applica a tutti", :name => "apply_all", :class => "btn btn-danger" %>
   </div>
 <% end %>

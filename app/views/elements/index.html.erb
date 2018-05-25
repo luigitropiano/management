@@ -3,79 +3,79 @@
         <h2 class="sub-header">
             Luoghi e Trasporti
             <%= link_to 'Aggiungi nuovo elemento', new_element_path, :class => "btn btn-success pull-right"%>
-      </h2>
+        </h2>
     </div>
 </div>
 
 
-<h3>Luoghi</h3>
+<h3>Menu principale</h3>
 <div class="row text-center">
     <% @elements.each do |element| %>
-      <% if element.tipo == "luogo" %>
-        <div class="col-md-3 col-sm-6 hero-feature">
-      <div class="img-rounded">
-        <% if element.cover? %>
-        <%= link_to image_tag(element.cover.url, size: "200x100"), element %>
-        <% else %>
-        <%= link_to image_tag("http://placehold.it/200x100&text=Missing"), element %>
+        <% if element.tipo == "menu_principale" %>
+            <div class="col-md-3 col-sm-6 hero-feature">
+                <div class="img-rounded">
+                    <% if element.cover? %>
+                        <%= link_to image_tag(element.cover.url, size: "200x100"), element %>
+                    <% else %>
+                        <%= link_to image_tag("http://placehold.it/200x100&text=Missing"), element %>
+                    <% end %>
+                    <h4>
+                        <% if element.details.find_by(lingua: 'it') != nil %>
+                            <%= truncate(element.details.find_by(lingua: 'it').nome, length: 25) %>
+                        <% else %>
+                            <%= element.id_elemento %>
+                        <% end %>
+                    </h4>
+                </div>
+            </div>
         <% end %>
-        <h4>
-        <% if element.details.find_by(lingua: 'it') != nil %>
-          <%= truncate(element.details.find_by(lingua: 'it').nome, length: 25) %>
-        <% else %>
-          <%= element.id_elemento %>
-        <% end %>
-        </h4>
-      </div>
-    </div>
-    <% end %>
     <% end %>
 </div>
 
-<h3>Monumenti</h3>
+<h3>Luoghi di interesse</h3>
 <div class="row text-center">
     <% @elements.each do |element| %>
-      <% if element.tipo == "monumento" %>
-        <div class="col-md-3 col-sm-6 hero-feature">
-      <div class="img-rounded">
-        <% if element.cover? %>
-        <%= link_to image_tag(element.cover.url, size: "200x100"), element %>
-        <% else %>
-        <%= link_to image_tag("http://placehold.it/200x100&text=Missing"), element %>
+        <% if element.tipo == "luogo_interesse" %>
+            <div class="col-md-3 col-sm-6 hero-feature">
+                <div class="img-rounded">
+                    <% if element.cover? %>
+                        <%= link_to image_tag(element.cover.url, size: "200x100"), element %>
+                    <% else %>
+                        <%= link_to image_tag("http://placehold.it/200x100&text=Missing"), element %>
+                    <% end %>
+                    <h4>
+                        <% if element.details.find_by(lingua: 'it') != nil %>
+                            <%= truncate(element.details.find_by(lingua: 'it').nome, length: 25) %>
+                        <% else %>
+                            <%= element.id_elemento %>
+                        <% end %>
+                    </h4> 
+                </div>
+            </div>
         <% end %>
-        <h4>
-        <% if element.details.find_by(lingua: 'it') != nil %>
-          <%= truncate(element.details.find_by(lingua: 'it').nome, length: 25) %>
-        <% else %>
-          <%= element.id_elemento %>
-        <% end %>
-        </h4> 
-      </div>
-    </div>
-    <% end %>
     <% end %>
 </div>
 
 <h3>Trasporti</h3>
 <div class="row text-center">
     <% @elements.each do |element| %>
-      <% if element.tipo == "trasporto" %>
-    <div class="col-md-3 col-sm-6 hero-feature">
-      <div class="img-rounded">
-        <% if element.cover? %>
-        <%= link_to image_tag(element.cover.url, size: "200x100"), element %>
-        <% else %>
-        <%= link_to image_tag("http://placehold.it/200x100&text=Missing"), element %>
+        <% if element.tipo == "trasporto" %>
+            <div class="col-md-3 col-sm-6 hero-feature">
+                <div class="img-rounded">
+                    <% if element.cover? %>
+                        <%= link_to image_tag(element.cover.url, size: "200x100"), element %>
+                    <% else %>
+                        <%= link_to image_tag("http://placehold.it/200x100&text=Missing"), element %>
+                    <% end %>
+                    <h4>
+                        <% if element.details.find_by(lingua: 'it') != nil %>
+                            <%= truncate(element.details.find_by(lingua: 'it').nome, length: 25) %>
+                        <% else %>
+                            <%= element.id_elemento %>
+                        <% end %>
+                    </h4> 
+                </div>
+            </div>
         <% end %>
-        <h4>
-        <% if element.details.find_by(lingua: 'it') != nil %>
-          <%= truncate(element.details.find_by(lingua: 'it').nome, length: 25) %>
-        <% else %>
-          <%= element.id_elemento %>
-        <% end %>
-        </h4> 
-      </div>
-    </div>
-    <% end %>
     <% end %>
 </div>

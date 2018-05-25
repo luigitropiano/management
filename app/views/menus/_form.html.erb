@@ -1,43 +1,43 @@
 <%= form_for([@hotel, @menu]) do |f| %>
-  <% if @menu.errors.any? %>
-    <div id="error_explanation">
-      <h2><%= pluralize(@menu.errors.count, "error") %> prohibited this menu from being saved:</h2>
+    <% if @menu.errors.any? %>
+        <div id="error_explanation">
+            <h2><%= pluralize(@menu.errors.count, "error") %> prohibited this menu from being saved:</h2>
 
-      <ul>
-      <% @menu.errors.full_messages.each do |message| %>
-        <li><%= message %></li>
-      <% end %>
-      </ul>
-    </div>
-  <% end %>
-
-
-  <% if @menu.id_menu_principale == nil %>
-
-  <% @bottoni=Button.all(tipo: "menu_principale")%>
-    <div class="field">
-      <%= f.label :id_menu_principale %><br>
-      <%= f.select :id_menu_principale, options_from_collection_for_select(@bottoni, :id_bottone, :id_bottone), {}, :class => "btn btn-default dropdown-toggle" %>
-    </div>
-
-  <% end %>
-
-  <% @count = @hotel.menus.count%>
-  <div class="field">
-    <%= f.label :posizione_menu_principale %><br>
-    <% if @menu.posizione_menu_principale == nil %>
-      <%= f.number_field :posizione_menu_principale, min: 1, max:@count + 1, :value => @count + 1%>
-    <% else %>
-      <%= f.number_field :posizione_menu_principale, min: 1, max:@count, :value => @menu.posizione_menu_principale%>
+            <ul>
+                <% @menu.errors.full_messages.each do |message| %>
+                    <li><%= message %></li>
+                <% end %>
+            </ul>
+        </div>
     <% end %>
-  </div>
 
-  <hr>
 
-  <div class="actions">
-    <%= f.submit "Applica", :class => "btn btn-success"%>
-  </div>
-  <div class="actions">
-    <%= f.submit "Applica a tutti", :name => "apply_all", :class => "btn btn-danger" %>
-  </div>
+    <% if @menu.id_menu_principale == nil %>
+
+        <% @bottoni=Button.all(tipo: params[:tipo])%>
+        <div class="field">
+            <%= f.label :id_menu_principale %><br>
+            <%= f.select :id_menu_principale, options_from_collection_for_select(@bottoni, :id_bottone, :id_bottone), {}, :class => "btn btn-default dropdown-toggle" %>
+        </div>
+
+    <% end %>
+
+    <% @count = @hotel.menus.where(tipo: params[:tipo]).count%>
+    <div class="field">
+        <%= f.label :posizione_menu_principale %><br>
+        <% if @menu.posizione_menu_principale == nil %>
+            <%= f.number_field :posizione_menu_principale, min: 1, max:@count + 1, :value => @count + 1%>
+        <% else %>
+            <%= f.number_field :posizione_menu_principale, min: 1, max:@count, :value => @menu.posizione_menu_principale%>
+        <% end %>
+    </div>
+
+    <hr>
+
+    <div class="actions">
+        <%= f.submit "Applica", :class => "btn btn-success"%>
+    </div>
+    <div class="actions">
+        <%= f.submit "Applica a tutti", :name => "apply_all", :class => "btn btn-danger" %>
+    </div>
 <% end %>
