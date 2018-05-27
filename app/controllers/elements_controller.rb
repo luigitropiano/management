@@ -6,7 +6,7 @@ class ElementsController < ApplicationController
   # GET /elements.json
   def index
     @elements = Element.all
-    #@elements = Element.order_by(:id_elemento => 'asc')
+    # @elements = Element.order_by(:id_elemento => 'asc')
   end
 
   # GET /elements/1
@@ -64,8 +64,8 @@ class ElementsController < ApplicationController
 
     respond_to do |format|
       if @element.save
-        @element.longitudine = @element.coordinates.to_a.first
-        @element.latitudine= @element.coordinates.to_a.last
+        # @element.longitudine = @element.coordinates.to_a.first
+        # @element.latitudine= @element.coordinates.to_a.last
         @element.save
         format.html { redirect_to @element, notice: 'Element was successfully created.' }
         format.json { render :show, status: :created, location: @element }
@@ -115,8 +115,8 @@ class ElementsController < ApplicationController
           @element.link_mappa_qr= "img/" + @element.map_qr_fingerprint + @estensione_map_qr
         end
 
-        @element.longitudine = @element.coordinates.to_a.first
-        @element.latitudine= @element.coordinates.to_a.last
+        #@element.longitudine = @element.coordinates.to_a.first
+        #@element.latitudine = @element.coordinates.to_a.last
         @element.save
         format.html { redirect_to @element, notice: 'Element was successfully updated.' }
         format.json { render :show, status: :ok, location: @element }

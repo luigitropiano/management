@@ -1,120 +1,131 @@
 <%= form_for(@element) do |f| %>
-  <% if @element.errors.any? %>
-    <div id="error_explanation">
-      <h2><%= pluralize(@element.errors.count, "error") %> prohibited this element from being saved:</h2>
+    <% if @element.errors.any? %>
+        <div id="error_explanation">
+            <h2><%= pluralize(@element.errors.count, "error") %> prohibited this element from being saved:</h2>
 
-      <ul>
-      <% @element.errors.full_messages.each do |message| %>
-        <li><%= message %></li>
-      <% end %>
-      </ul>
+            <ul>
+                <% @element.errors.full_messages.each do |message| %>
+                    <li><%= message %></li>
+                <% end %>
+            </ul>
+        </div>
+    <% end %>
+
+    <div class="row">
+        <div class="col-sm-6">
+            <div class="form-group">
+                <%unless @element.persisted? %>
+                    <div class="field">
+                        <%= f.label "Nome" %><br>
+                        <%= f.text_field :id_elemento %>
+                    </div>
+                    <div class="field">
+                        <%= f.label :tipo %><br>
+                        <%= f.select :tipo, options_for_select([["Menu principale", "menu_principale"], ["Luogo di interesse", "luogo_interesse"], ["Trasporto", "trasporto"]]), {}, :class => "btn btn-default dropdown-toggle" %>
+                    </div>
+                <%end%>
+                <div class="field">
+                    <%= f.label :cover %><br>
+                    <%= f.file_field :cover %>
+                </div>
+
+                <div class="field">
+                    <%= f.label "Sponsor basso" %><br>
+                    <%= f.file_field :sponsor_small %>
+                </div>
+                <!--     
+                    <div class="field">
+                    <%#= f.label :sponsor_medium%><br>
+                    <%#= f.file_field :sponsor_medium %>
+                    </div>
+                -->          
+                <div class="field">
+                    <%= f.label "Sponsor laterale" %><br>
+                    <%= f.file_field :sponsor_large %>
+                </div>
+
+                <div class="field">
+                    <%= f.label :web_qr%><br>
+                    <%= f.file_field :web_qr%>
+                </div>
+
+                <div class="field">
+                    <%= f.label :map_qr%><br>
+                    <%= f.file_field :map_qr%>
+                </div>
+
+                <div class="field">
+                    <%= f.label :dimensione_visuale %><br>
+                    <%= f.select :dimensione_visuale, options_for_select([["Piccolo", "s"], ["Grande", "b"]], @element.dimensione_visuale), {}, :class => "btn btn-default dropdown-toggle" %>
+                </div>
+
+                <div class="field">
+                    <%= f.label :indirizzo%>
+                    <%= f.text_field :indirizzo, :class => "form-control" %>
+                </div>
+
+                <div class="field">
+                    <%= f.label :telefono %><br>
+                    <%= f.text_field :telefono %>
+                </div>
+
+                <div class="field">
+                    <%= f.label :mail %><br>
+                    <%= f.text_field :mail %>
+                </div>
+
+                <div class="field">
+                    <%= f.label :sito %><br>
+                    <%= f.text_field :sito %>
+                </div>
+
+                <div class="field">
+                    <%= f.label :lingua_default_informazioni %><br>
+
+                    <% if @element.lingua_default_informazioni != nil %>
+                        <%= f.select :lingua_default_informazioni, options_from_collection_for_select(Language.all, :lingua, :nome, @element.lingua_default_informazioni), {}, :class => "btn btn-default dropdown-toggle" %>
+                    <% else %>
+                        <%= f.select :lingua_default_informazioni, options_from_collection_for_select(Language.all, :lingua, :nome, 'it'), {}, :class => "btn btn-default dropdown-toggle" %>
+                    <% end %>
+                </div>
+
+                <div class="field">
+                    <%= f.label :lingua_default_slide %><br>
+
+                    <% if @element.lingua_default_slide != nil %>
+                        <%= f.select :lingua_default_slide, options_from_collection_for_select(Language.all, :lingua, :nome, @element.lingua_default_slide), {}, :class => "btn btn-default dropdown-toggle" %>
+                    <% else %>
+                        <%= f.select :lingua_default_slide, options_from_collection_for_select(Language.all, :lingua, :nome, 'it'), {}, :class => "btn btn-default dropdown-toggle" %>
+                    <% end %>
+                </div>
+
+                <div class="field">
+                    <%= f.label :lingua_default_coupon %><br>
+
+                    <% if @element.lingua_default_coupon != nil %>
+                        <%= f.select :lingua_default_coupon, options_from_collection_for_select(Language.all, :lingua, :nome, @element.lingua_default_coupon), {}, :class => "btn btn-default dropdown-toggle" %>
+                    <% else %>
+                        <%= f.select :lingua_default_coupon, options_from_collection_for_select(Language.all, :lingua, :nome, 'it'), {}, :class => "btn btn-default dropdown-toggle" %>
+                    <% end %>
+                </div>
+
+                <%if @element.persisted? %>
+                    <div class="field">
+                        <%= f.label :latitudine %>
+                        <%= f.text_field :latitudine, :class => "form-control" %>
+                    </div>
+                    <div class="field">
+                        <%= f.label :longitudine %>
+                        <%= f.text_field :longitudine, :class => "form-control" %>
+                    </div>
+                <%end%>
+
+                <hr>
+
+                <div class="actions">
+                    <%= f.submit "Applica", :class => "btn btn-success" %>
+                </div>
+            </div>
+        </div>
     </div>
-  <% end %>
-
-  <div class="row">
-      <div class="col-sm-6">
-          <div class="form-group">
-           <%unless @element.persisted? %>
-            <div class="field">
-              <%= f.label "Nome" %><br>
-              <%= f.text_field :id_elemento %>
-            </div>
-            <div class="field">
-              <%= f.label :tipo %><br>
-              <%= f.select :tipo, options_for_select([["Menu principale", "menu_principale"], ["Luogo di interesse", "luogo_interesse"], ["Trasporto", "trasporto"]]), {}, :class => "btn btn-default dropdown-toggle" %>
-            </div>
-           <%end%>
-            <div class="field">
-              <%= f.label :cover %><br>
-              <%= f.file_field :cover %>
-            </div>
- 
-            <div class="field">
-              <%= f.label "Sponsor basso" %><br>
-              <%= f.file_field :sponsor_small %>
-            </div>
-<!--     
-            <div class="field">
-              <%#= f.label :sponsor_medium%><br>
-              <%#= f.file_field :sponsor_medium %>
-            </div>
--->          
-            <div class="field">
-              <%= f.label "Sponsor laterale" %><br>
-              <%= f.file_field :sponsor_large %>
-            </div>
-          
-            <div class="field">
-              <%= f.label :web_qr%><br>
-              <%= f.file_field :web_qr%>
-            </div>
-          
-            <div class="field">
-              <%= f.label :map_qr%><br>
-              <%= f.file_field :map_qr%>
-            </div>
-
-            <div class="field">
-              <%= f.label :dimensione_visuale %><br>
-              <%= f.select :dimensione_visuale, options_for_select([["Piccolo", "s"], ["Grande", "b"]], @element.dimensione_visuale), {}, :class => "btn btn-default dropdown-toggle" %>
-            </div>
-
-            <div class="field">
-              <%= f.label :indirizzo%>
-              <%= f.text_field :indirizzo, :class => "form-control" %>
-            </div>
- 
-            <div class="field">
-              <%= f.label :telefono %><br>
-              <%= f.text_field :telefono %>
-            </div>
-
-            <div class="field">
-              <%= f.label :mail %><br>
-              <%= f.text_field :mail %>
-            </div>
-            
-            <div class="field">
-              <%= f.label :sito %><br>
-              <%= f.text_field :sito %>
-            </div>
-
-            <div class="field">
-              <%= f.label :lingua_default_informazioni %><br>
-
-              <% if @element.lingua_default_informazioni != nil %>
-                <%= f.select :lingua_default_informazioni, options_from_collection_for_select(Language.all, :lingua, :nome, @element.lingua_default_informazioni), {}, :class => "btn btn-default dropdown-toggle" %>
-              <% else %>
-                <%= f.select :lingua_default_informazioni, options_from_collection_for_select(Language.all, :lingua, :nome, 'it'), {}, :class => "btn btn-default dropdown-toggle" %>
-              <% end %>
-            </div>
-
-            <div class="field">
-              <%= f.label :lingua_default_slide %><br>
-
-              <% if @element.lingua_default_slide != nil %>
-                <%= f.select :lingua_default_slide, options_from_collection_for_select(Language.all, :lingua, :nome, @element.lingua_default_slide), {}, :class => "btn btn-default dropdown-toggle" %>
-              <% else %>
-                <%= f.select :lingua_default_slide, options_from_collection_for_select(Language.all, :lingua, :nome, 'it'), {}, :class => "btn btn-default dropdown-toggle" %>
-              <% end %>
-            </div>
-
-            <div class="field">
-              <%= f.label :lingua_default_coupon %><br>
-
-              <% if @element.lingua_default_coupon != nil %>
-                <%= f.select :lingua_default_coupon, options_from_collection_for_select(Language.all, :lingua, :nome, @element.lingua_default_coupon), {}, :class => "btn btn-default dropdown-toggle" %>
-              <% else %>
-                <%= f.select :lingua_default_coupon, options_from_collection_for_select(Language.all, :lingua, :nome, 'it'), {}, :class => "btn btn-default dropdown-toggle" %>
-              <% end %>
-            </div>
-
-            <hr>
-
-            <div class="actions">
-              <%= f.submit "Applica", :class => "btn btn-success" %>
-            </div>
-          </div>
-      </div>
-  </div>
 <% end %>
