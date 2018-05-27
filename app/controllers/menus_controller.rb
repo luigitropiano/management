@@ -99,7 +99,7 @@ class MenusController < ApplicationController
                 format.html { redirect_to hotel_menus_url(@hotel) }
                 format.json { head :no_content }
             else 
-                shifta_on_update(@hotel.menus, @menu.posizione_menu_principale, menu_params[:posizione_menu_principale], @current.tipo)
+                shifta_on_update(@hotel.menus, @menu.posizione_menu_principale, menu_params[:posizione_menu_principale], @menu.tipo)
                 if @menu.update_attributes(menu_params)
                 else
                     format.html { render :edit }
