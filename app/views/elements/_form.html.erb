@@ -55,6 +55,11 @@
                 </div>
 
                 <div class="field">
+                    <%= f.label :coupon_qr%><br>
+                    <%= f.file_field :coupon_qr%>
+                </div>
+
+                <div class="field">
                     <%= f.label :dimensione_visuale %><br>
                     <%= f.select :dimensione_visuale, options_for_select([["Piccolo", "s"], ["Grande", "b"]], @element.dimensione_visuale), {}, :class => "btn btn-default dropdown-toggle" %>
                 </div>

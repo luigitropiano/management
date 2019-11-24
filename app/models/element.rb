@@ -20,6 +20,7 @@ class Element
   field :link_sponsor_big, type: String
   field :link_web_qr, type: String
   field :link_mappa_qr, type: String
+  field :link_coupon_qr, type: String
   field :latitudine, type: String
   field :longitudine, type: String
   field :telefono, type: String
@@ -69,6 +70,12 @@ class Element
                             :preserve_files => true,
                             :url => "/database/img/:fingerprint.:extension"
   validates_attachment_content_type :map_qr, :content_type => ["image/jpg", "image/jpeg", "image/png", "image/gif"]
+
+  has_mongoid_attached_file :coupon_qr,
+                            :preserve_files => true,
+                            :url => "/database/img/:fingerprint.:extension"
+  validates_attachment_content_type :coupon_qr, :content_type => ["image/jpg", "image/jpeg", "image/png", "image/gif"]
+
 
   validates_presence_of :id_elemento, :cover, :lingua_default_slide, :indirizzo, :tipo, :lingua_default_informazioni
 end

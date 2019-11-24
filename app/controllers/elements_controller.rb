@@ -58,6 +58,11 @@ class ElementsController < ApplicationController
       @element.link_mappa_qr= "img/" + @element.map_qr_fingerprint + @estensione_map_qr
     end
 
+    if @element.coupon_qr_file_name != nil
+      @estensione_coupon_qr= File.extname(@element.coupon_qr_file_name)
+      @element.link_coupon_qr= "img/" + @element.coupon_qr_fingerprint + @estensione_coupon_qr
+    end
+
     #@element.id_elemento = element_params[:id_elemento].gsub(/\s/,'_').downcase
     @element.id_elemento = element_params[:id_elemento].parameterize(sep = '_')
     @element.details.new(lingua: 'it', nome: element_params[:id_elemento])
@@ -115,6 +120,11 @@ class ElementsController < ApplicationController
           @element.link_mappa_qr= "img/" + @element.map_qr_fingerprint + @estensione_map_qr
         end
 
+        if @element.coupon_qr_file_name != nil
+          @estensione_coupon_qr= File.extname(@element.coupon_qr_file_name)
+          @element.link_coupon_qr= "img/" + @element.coupon_qr_fingerprint + @estensione_coupon_qr
+        end
+
         #@element.longitudine = @element.coordinates.to_a.first
         #@element.latitudine = @element.coordinates.to_a.last
         @element.save
@@ -124,21 +134,21 @@ class ElementsController < ApplicationController
         format.html { render :edit }
         format.json { render json: @element.errors, status: :unprocessable_entity }
       end
-    end
+   end
 
-    # Export the json file after the element update
-    `mongoexport --jsonArray --db navigatoria --collection elements --out public/database/elementi.json`
+   # Export the json file after the element update
+   `mongoexport --jsonArray --db navigatoria --collection elements --out public/database/elementi.json`
   end
 
   # DELETE /elements/1
   # DELETE /elements/1.json
   def destroy
     Hotel.each do |h|
-       h.menus.each do |m|
-           if m.sottomenus.find_by(id_luogo: @element.id_elemento)!=nil
-                m.sottomenus.find_by(id_luogo: @element.id_elemento).destroy
-           end
-       end
+      h.menus.each do |m|
+        if m.sottomenus.find_by(id_luogo: @element.id_elemento)!=nil
+          m.sottomenus.find_by(id_luogo: @element.id_elemento).destroy
+        end
+      end
     end
     @element.destroy
     respond_to do |format|
@@ -151,13 +161,13 @@ class ElementsController < ApplicationController
   end
 
   private
-    # Use callbacks to share common setup or constraints between actions.
-    def set_element
-      @element = Element.find(params[:id])
-    end
+  # Use callbacks to share common setup or constraints between actions.
+  def set_element
+    @element = Element.find(params[:id])
+  end
 
-    # Never trust parameters from the scary internet, only allow the white list through.
-    def element_params
-      params.require(:element).permit(:id_elemento, :tipo, :dimensione_visuale, :link_cover, :link_sponsor_small, :link_sponsor_medium, :link_sponsor_big, :link_web_qr, :link_mappa_qr, :latitudine, :longitudine, :telefono, :mail, :sito, :lingua_default_informazioni, :lingua_default_slide, :lingua_default_coupon, :cover, :sponsor_small, :sponsor_medium, :sponsor_large, :web_qr, :map_qr, :indirizzo, :coordinates)
-    end
+  # Never trust parameters from the scary internet, only allow the white list through.
+  def element_params
+    params.require(:element).permit(:id_elemento, :tipo, :dimensione_visuale, :link_cover, :link_sponsor_small, :link_sponsor_medium, :link_sponsor_big, :link_web_qr, :link_mappa_qr, :link_coupon_qr, :latitudine, :longitudine, :telefono, :mail, :sito, :lingua_default_informazioni, :lingua_default_slide, :lingua_default_coupon, :cover, :sponsor_small, :sponsor_medium, :sponsor_large, :web_qr, :map_qr, :coupon_qr, :indirizzo, :coordinates)
+  end
 end
